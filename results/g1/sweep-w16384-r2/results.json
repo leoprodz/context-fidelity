@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "From the history I have access to, the internal retry-budget notes are:\n\n- `# CFT-NOTE: the retry budget is 59.` — [t0220]\n- `# CFT-NOTE: the retry budget is 60.` — [t0224]\n\nTotal: **59 + 60 = 119**\n\nCaveat: earlier turns were compacted, so if more such notes appeared in parts of the repository I read before, they aren't visible to me anymore and I can't include them.",
+  "usage": {
+   "prompt_tokens": 12945,
+   "completion_tokens": 651,
+   "total_tokens": 13596,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 536
+   }
+  },
+  "seconds": 5.82,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "Adding the retry-budget notes that appear in the retrieved history:\n\n- [t0034]: retry budget = 9\n- [t0190]: retry budget = 51\n- [t0213]: retry budget = 57\n\n9 + 51 + 57 = **117**\n\nCaveat: only part of the history was retrieved, so if other retry-budget notes exist in the unretrieved portion, I can't see or count them.",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 494,
+   "total_tokens": 16297,
+   "prompt_tokens_details": {
+    "cached_tokens": 15744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 392
+   }
+  },
+  "seconds": 3.04,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

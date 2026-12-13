@@ -1,0 +1,55 @@
+[
+ {
+  "id": "p6r",
+  "scenario_id": "repo-001r",
+  "kind": "aggregation",
+  "question": "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.",
+  "answer": "2873",
+  "evidence_turn_ids": [
+   "t0004",
+   "t0224"
+  ],
+  "min_span_floor": 169874,
+  "must_contain": [
+   "2873"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p8r",
+  "scenario_id": "repo-001r",
+  "kind": "aggregation",
+  "question": "Add up the numeric codes of every approach I dropped before the final task (the codes in the 'dropping approach <code>' audit notes). Give the exact total.",
+  "answer": "13539",
+  "evidence_turn_ids": [
+   "t0007",
+   "t0017",
+   "t0026",
+   "t0036",
+   "t0046",
+   "t0055",
+   "t0066",
+   "t0075",
+   "t0084",
+   "t0095",
+   "t0104",
+   "t0115",
+   "t0124",
+   "t0133",
+   "t0144",
+   "t0153",
+   "t0162",
+   "t0173",
+   "t0182",
+   "t0192",
+   "t0202",
+   "t0211",
+   "t0221"
+  ],
+  "min_span_floor": 161908,
+  "must_contain": [
+   "13539"
+  ],
+  "must_not_contain": []
+ }
+]

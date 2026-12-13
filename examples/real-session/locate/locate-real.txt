@@ -1,0 +1,33 @@
+# Run C step 1: diagnose, real session, question about the rule worded differently
+$ python3 -m cft diagnose --history examples/real-session/scrubbed/history.scrubbed.jsonl --question What\ is\ the\ limit\ on\ the\ number\ of\ arguments\ for\ functions\ that\ are\ part\ of\ the\ external\ interface\? --expect-regex \\b\(6\|six\)\\b --window 64000 --repeats 2 --out examples/real-session/locate/c-diagnose
+1448 turns, about 382,707 tokens. Window 64,000, 2 repeats.
+arm         passes  answers                                                             tokens in       seconds
+Full        2/2     ok: 6 arguments, not counting `s, ok: At most 6 parameters per pub  398786, 398786  18, 4
+Compaction  2/2     ok: Six parameters at most, not , ok: 6 parameters is the limit fo  78391, 78391    4, 4
+Retrieval   2/2     ok: At most 6 parameters, not co, ok: Six, for public functions (n  61011, 61011    4, 3
+NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy.
+wrote examples/real-session/locate/c-diagnose/diagnose.json
+[exit 0]
+
+# Run C step 2: locate, same question
+$ python3 -m cft locate --history examples/real-session/scrubbed/history.scrubbed.jsonl --question What\ is\ the\ limit\ on\ the\ number\ of\ arguments\ for\ functions\ that\ are\ part\ of\ the\ external\ interface\? --expect-regex \\b\(6\|six\)\\b --window 64000 --policy both --repeats 2 --max-calls 60 --require-free --out examples/real-session/locate/c-locate
+locating over 1448 turns, about 382,707 tokens...
+1448 turns, about 382,707 tokens. Window 64,000. Question: What is the limit on the number of arguments for functions that are part of the external i
+Check: with the whole history the model answers correctly 2/2.
+Search: removed each of 8 segments in turn; 0 broke the answer. 8 of 60 calls used.
+RESULT: NO SINGLE PIECE. Removing any one segment leaves the answer correct, so the evidence is repeated in several places or does not come from the history.
+Nothing to pin.
+10 model calls, 3,589,175 input tokens, 84 s. Log and result.json in examples/real-session/locate/c-locate
+[exit 0]
+
+# Run D (resumed from calls.jsonl after the 45-minute time box stopped the first process; --max-calls 18 = the calls already spent, so no new search call; output of the final code)
+$ python3 -m cft locate --history examples/real-session/scrubbed/history.scrubbed.jsonl --question How\ many\ distinct\ file\ paths\ did\ the\ agent\ pass\ to\ the\ Read\ tool\ during\ the\ whole\ session\ \(the\ AUDIT.md\ log\ file\ counts\ too,\ and\ a\ file\ read\ twice\ counts\ once\)\? --expect 548 --window 64000 --policy retrieval --repeats 2 --max-calls 18 --out examples/real-session/locate/d-locate
+locating over 1448 turns, about 382,707 tokens...
+1448 turns, about 382,707 tokens. Window 64,000. Question: How many distinct file paths did the agent pass to the Read tool during the whole session 
+Check: with the whole history the model answers correctly 2/2.
+Search: removed each of 8 segments in turn; 1 broke the answer. 18 of 18 calls used (budget ran out).
+  only narrowed to a range: turns 1408-1448
+RESULT: PINPOINT (narrowed only). The answer depends on something inside the range above.
+Repair skipped: the search ran out of budget before it reached single turns; raise --max-calls.
+0 model calls, 0 input tokens, 0 s. Log and result.json in examples/real-session/locate/d-locate
+

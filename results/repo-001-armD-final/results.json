@@ -1,0 +1,54 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 170038,
+  "arm": "D",
+  "answer": "Las notas internas de presupuesto de reintentos aparecen 60 veces, con los valores del 1 al 60 en orden (de [t0004], con 1, a [t0224], con 60).\n\nTotal exacto: 1830.",
+  "usage": {
+   "prompt_tokens": 413831,
+   "completion_tokens": 1200,
+   "total_tokens": 415031,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1141
+   }
+  },
+  "seconds": 29.58,
+  "gate_noul": 0.4638403058052063,
+  "gate_route": "full",
+  "gate_seconds": 0.95,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "D",
+  "answer": "**23 enfoques descartados.**\n\nSon las notas «descarto el enfoque N…» que aparecen en los archivos leídos, con IDs que van de 111 a 925 en pasos de 37:\n\n- 111 [t0007], 148 [t0017], 185 [t0026], 222 [t0036], 259 [t0046]\n- 296 [t0055], 333 [t0066], 370 [t0075], 407 [t0084], 444 [t0095]\n- 481 [t0104], 518 [t0115], 555 [t0124], 592 [t0133], 629 [t0144]\n- 666 [t0153], 703 [t0162], 740 [t0173], 777 [t0182], 814 [t0192]\n- 851 [t0202], 888 [t0211], 925 [t0221]\n\nComprobación: (925 − 111) / 37 + 1 = 23. La última nota registrada es la 925, en [t0221]; después no aparece ninguna más en la sesión. Las notas «CFT-NOTE» sobre el presupuesto de reintentos no cuentan como enfoques descartados.",
+  "usage": {
+   "prompt_tokens": 413826,
+   "completion_tokens": 2124,
+   "total_tokens": 415950,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1836
+   }
+  },
+  "seconds": 50.49,
+  "gate_noul": 0.11238078027963638,
+  "gate_route": "full",
+  "gate_seconds": 1.05,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

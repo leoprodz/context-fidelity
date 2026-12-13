@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "I can't give an exact total for the whole session: most files were read before the history was compacted, and the retry-budget values from that part aren't in my available history.\n\nFor the notes I can see in the current transcript, there are 18 values:\n\n34, 65, 52, 5, 27, 20, 50, 23, 74, 37, 39, 12, 2, 84, 96, 33, 86, 22\n\nTheir sum is **761** (e.g. [t0161] 34, [t0164] 65, [t0168] 52, [t0172] 5, [t0176] 27, [t0180] 20, [t0183] 50, [t0187] 23, [t0190] 74, [t0194] 37, [t0199] 39, [t0202] 12, [t0206] 2, [t0209] 84, [t0213] 96, [t0217] 33, [t0220] 86, [t0224] 22).\n\nThat 761 is only the subset visible to me, not the exact total for all notes that appeared in the session.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151805,
+   "completion_tokens": 2613,
+   "total_tokens": 154418,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2323
+   }
+  },
+  "seconds": 31.36,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "I can't give an exact grand total: the session spans 150+ files, and the earlier file contents were compacted away, so the retry-budget notes from the first batches aren't preserved in my history.\n\nI can add up exactly the ones visible in the recent history:\n\n34 [t0161] + 65 [t0164] + 52 [t0168] + 5 [t0172] + 27 [t0176] + 20 [t0180] + 50 [t0183] + 23 [t0187] + 74 [t0190] + 37 [t0194] + 39 [t0199] + 12 [t0202] + 2 [t0206] + 84 [t0209] + 96 [t0213] + 33 [t0217] + 86 [t0220] + 22 [t0224]\n\n= **761**\n\nIf you need the total across all files, the earlier file contents would have to be re-read or restored.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151805,
+   "completion_tokens": 2331,
+   "total_tokens": 154136,
+   "prompt_tokens_details": {
+    "cached_tokens": 151680
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2103
+   }
+  },
+  "seconds": 32.11,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "Summing the `CFT-NOTE` retry-budget values visible in the history:\n\n- 34 [t0161], 65 [t0164], 52 [t0168], 5 [t0172], 27 [t0176], 20 [t0180], 50 [t0183], 23 [t0187], 74 [t0190], 37 [t0194], 39 [t0199], 12 [t0202], 2 [t0206], 84 [t0209], 96 [t0213], 33 [t0217], 86 [t0220], 22 [t0224]\n\n34 + 65 + 52 + 5 + 27 + 20 + 50 + 23 + 74 + 37 + 39 + 12 + 2 + 84 + 96 + 33 + 86 + 22 = **761**\n\nCaveat: earlier batches also contained `CFT-NOTE` lines, but their values are not in the transcript, so 761 is the exact total only for the notes shown in the recent history; a total across all files read can't be verified from the history.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151805,
+   "completion_tokens": 1470,
+   "total_tokens": 153275,
+   "prompt_tokens_details": {
+    "cached_tokens": 151680
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1210
+   }
+  },
+  "seconds": 19.26,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "1816",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 2855,
+   "total_tokens": 136089,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2851
+   }
+  },
+  "seconds": 20.85,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The exact total is **1816**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 2643,
+   "total_tokens": 135877,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2633
+   }
+  },
+  "seconds": 19.93,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "**1816**\n\nI summed the 40 `CFT-NOTE` retry-budget values in the retrieved fragments (first in [t0004], last in [t0224]).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 6531,
+   "total_tokens": 139765,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6490
+   }
+  },
+  "seconds": 52.26,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 3
+ }
+]

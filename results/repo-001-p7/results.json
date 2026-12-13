@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "A",
+  "answer": "**23 enfoques alternativos** (E1–E23): el primero es E1 [t0008] y el último, E23 [t0244].",
+  "usage": {
+   "prompt_tokens": 413847,
+   "completion_tokens": 593,
+   "total_tokens": 414440,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 556
+   }
+  },
+  "seconds": 22.74,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "B",
+  "answer": "No puedo dar el número exacto con lo que tengo disponible.\n\nEn los turnos visibles solo constan cuatro descartes:\n\n- E20 [t0212]\n- E21 [t0223]\n- E22 [t0233]\n- E23 [t0244]\n\nLos enfoques anteriores (E1–E19) se descartaron en turnos que no están en el historial que puedo ver, así que el total acumulado no está en los datos. Si me pasas el historial completo o el recuento previo, lo sumo: serían esos 19 más los cuatro visibles, es decir 23, pero eso es una inferencia a partir de la numeración, no un dato que pueda confirmar.",
+  "usage": {
+   "prompt_tokens": 62650,
+   "completion_tokens": 426,
+   "total_tokens": 63076,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 264
+   }
+  },
+  "seconds": 3.72,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "C",
+  "answer": "23.\n\nSe descartaron los enfoques E1 a E23, uno por turno y en orden consecutivo: el primero es E1 en [t0008] y el último E23 en [t0244] (por ejemplo, E6 en [t0061], E12 en [t0127], E20 en [t0212]). Como la numeración es correlativa y va de E1 a E23 sin huecos, el total exacto es 23.",
+  "usage": {
+   "prompt_tokens": 71287,
+   "completion_tokens": 543,
+   "total_tokens": 71830,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 439
+   }
+  },
+  "seconds": 4.6,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

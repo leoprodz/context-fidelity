@@ -1,0 +1,22 @@
+# Example 1: p6 (sequential values, repo-001), earlier run, output budget 6,000, 2 repeats
+$ python -m cft diagnose --history results/diagnose-example/history.jsonl --question "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total." --expect 1830 --window 64000 --repeats 2
+229 turns, about 363,489 tokens. Window 64,000, 2 repeats.
+arm         passes  answers                                                                   tokens in       seconds
+Full        2/2     ok: The internal `CFT-NOTE` comm, ok: 1830                                408561, 408561  17, 14
+Compaction  0/2     wrong: The retry-budget notes appea, wrong: The retry-budget notes visib  57668, 57668    5, 18
+Retrieval   0/2     wrong: The exact total is 757., wrong: Adding the retry-budget valu       62038, 62038    21, 15
+LOST CONTEXT: the answer needs information your memory policy dropped at 64,000. Fix memory before you switch models.
+wrote results/diagnose-example/diagnose.json
+
+# Example 2: p6r (random values, repo-001r), output budget 32,000, 2 repeats
+$ python -m cft diagnose --history results/diagnose-final/p6r.jsonl --question 'Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.' --expect 2873 --window 64000 --repeats 2
+229 turns, about 363,489 tokens. Window 64,000, 2 repeats.
+arm         passes  answers                                                                   tokens in       seconds
+Full        0/2     wrong: 2795 — the sum of all 58 `CF, wrong: The exact total of the retry  408561, 408561  54, 97
+Compaction  0/2     wrong: Summing every `CFT-NOTE: the, wrong: Total: 2741 How I got it: -   58304, 58304    27, 25
+Retrieval   0/2     wrong: The retry-budget values are:, wrong: The exact total is 863. Summ  62038, 62038    8, 20
+NOT A MEMORY PROBLEM (or the history does not contain the answer): even with everything in view the model missed it. More context will not fix this.
+wrote results/diagnose-final/p6r/diagnose.json
+
+# Example 3: p10 (count 47 standalone uses of one name): NO VERDICT
+The run ended with one API error on the Full arm, so no verdict was printed. The partial table and the error are kept in results/diagnose-final/p10.out and results/diagnose-final/p10.err. The earlier runs in RESULTS.md cover this question.

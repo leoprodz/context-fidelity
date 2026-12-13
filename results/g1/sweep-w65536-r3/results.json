@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes were: 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, and 60 ([t0187], [t0190], [t0194], [t0199], [t0202], [t0206], [t0209], [t0213], [t0217], [t0220], [t0224]).\n\nExact total: **605**",
+  "usage": {
+   "prompt_tokens": 62755,
+   "completion_tokens": 522,
+   "total_tokens": 63277,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 417
+   }
+  },
+  "seconds": 4.9,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes that appear in the retrieved code are:\n\n- 1 ([t0004]), 2 ([t0008]), 6 ([t0022]), 7 ([t0026]), 8 ([t0031])\n- 48 ([t0180]), 49 ([t0183]), 50 ([t0187]), 51 ([t0190]), 52 ([t0194])\n- 54 ([t0202]), 55 ([t0206]), 56 ([t0209]), 57 ([t0213]), 59 ([t0220]), 60 ([t0224])\n\nSum: (1+2+6+7+8) + (48+49+50+51+52) + (54+55+56+57) + (59+60) = 24 + 250 + 222 + 119 = **615**.",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 1477,
+   "total_tokens": 64990,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1289
+   }
+  },
+  "seconds": 11.49,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

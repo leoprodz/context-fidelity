@@ -1,0 +1,14 @@
+{
+  "source": "d-locate-final/calls.jsonl",
+  "model_calls": 27,
+  "input_tokens": 8370821,
+  "calls_by_kind": {
+    "gate": 2,
+    "ablate": 16,
+    "confirm": 4,
+    "before": 2,
+    "sufficiency": 1,
+    "after": 2
+  },
+  "note": "Sum over every call logged across the three resumed runs of Run D. Three stale records written by a tool bug (repair with an empty pin list) were removed before the final run."
+}

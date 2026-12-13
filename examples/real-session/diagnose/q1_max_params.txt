@@ -1,0 +1,8 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+arm         passes  answers                                                                                               tokens in               seconds
+Full        3/3     ok: 6. Es lo que fija la RULE 3:, ok: 6, sin contar `self` ni `cls, ok: 6 parámetros como máximo, si  398790, 398790, 398790  7, 4, 5
+Compaction  3/3     ok: Six parameters. Rule 3 in th, ok: The maximum is 6 parameters , ok: Six parameters ([t1448], rul  76817, 76817, 76817     4, 5, 10
+Retrieval   3/3     ok: Six (6), not counting `self`, ok: Seis: "a public function ..., ok: 6 ([t0001], RULE 3). More pr  60194, 60194, 60194     3, 4, 4
+NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy.
+wrote examples/real-session/diagnose/q1_max_params/diagnose.json
+exit 0

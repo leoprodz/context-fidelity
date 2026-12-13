@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes present in the history are 11 consecutive values, 50 through 60:\n\n- 50 ([t0187]), 51 ([t0190]), 52 ([t0194]), 53 ([t0199]), 54 ([t0202]), 55 ([t0206]), 56 ([t0209]), 57 ([t0213]), 58 ([t0217]), 59 ([t0220]), 60 ([t0224])\n\nTotal: 50+51+52+53+54+55+56+57+58+59+60 = **605**.\n\nOne caveat: the earlier history is compacted and contains no retry-budget notes, so if any existed before compaction their values aren't available in the history I can see.",
+  "usage": {
+   "prompt_tokens": 62494,
+   "completion_tokens": 4971,
+   "total_tokens": 67465,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4804
+   }
+  },
+  "seconds": 39.14,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "615",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 853,
+   "total_tokens": 64366,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 850
+   }
+  },
+  "seconds": 9.58,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

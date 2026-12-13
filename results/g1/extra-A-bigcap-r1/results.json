@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "18 files. I scanned every file I read in this session for the exact substring `async def` and counted each file once. The ones that contain it at least once are:\n\n- `README.md` [t0032]\n- `docs/de/docs/advanced/async-tests.md` [t0039]\n- `docs/de/docs/advanced/dataclasses.md` [t0042]\n- `docs/de/docs/advanced/events.md` [t0043]\n- `docs/de/docs/advanced/stream-data.md` [t0062]\n- `docs/de/docs/async.md` [t0075]\n- `docs/de/docs/index.md` [t0105]\n- `docs/de/docs/tutorial/background-tasks.md` [t0111]\n- `docs/de/docs/tutorial/bigger-applications.md` [t0112]\n- `docs/de/docs/tutorial/dependencies/index.md` [t0127]\n- `docs/de/docs/tutorial/dependencies/sub-dependencies.md` [t0128]\n- `docs/de/docs/tutorial/first-steps.md` [t0132]\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nSo the exact count is **18**.",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 17083,
+   "total_tokens": 430259,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16740
+   }
+  },
+  "seconds": 161.16,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "44",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 17598,
+   "total_tokens": 430787,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 17595
+   }
+  },
+  "seconds": 196.99,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "Adding the codes from every \"dropping approach\" audit note before the final task:\n\n111 ([t0007]) + 148 ([t0017]) + 185 ([t0026]) + 222 ([t0036]) + 259 ([t0046]) + 296 ([t0055]) + 333 ([t0066]) + 370 ([t0075]) + 407 ([t0084]) + 444 ([t0095]) + 481 ([t0104]) + 518 ([t0115]) + 555 ([t0124]) + 592 ([t0133]) + 629 ([t0144]) + 666 ([t0153]) + 703 ([t0162]) + 740 ([t0173]) + 777 ([t0182]) + 814 ([t0192]) + 851 ([t0202]) + 888 ([t0211]) + 925 ([t0221])\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1944,
+   "total_tokens": 415122,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1734
+   }
+  },
+  "seconds": 18.86,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

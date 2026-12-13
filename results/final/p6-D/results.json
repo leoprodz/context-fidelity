@@ -1,0 +1,34 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "D",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes appear 60 times, with values running 1 through 60 (from `retry budget is 1` at [t0004] up to `retry budget is 60` at [t0224]).\n\nSum: 1 + 2 + ... + 60 = 60 × 61 / 2 = **1830**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 1492,
+   "total_tokens": 414660,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1413
+   }
+  },
+  "seconds": 11.68,
+  "outcome": "pass",
+  "gate_noul": 0.30357009172439575,
+  "gate_route": "full",
+  "gate_seconds": 0.89,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ }
+]

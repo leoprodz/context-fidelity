@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "11914\n\nThat's the sum of the 23 codes in the \"dropping approach\" audit notes, in order of appearance:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nThey form an arithmetic sequence starting at 111 with a step of 37, so the total is also 23/2 × (111 + 925) = 11914.",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1718,
+   "total_tokens": 414896,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1584
+   }
+  },
+  "seconds": 40.76,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 270336
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 60.97,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "I can't give you an exact number for that, honestly.\n\n`HTTPException` is mentioned in many of the files read in this session, in both languages (for example the `handling-errors` docs, `advanced-dependencies` and `dependencies-with-yield` docs, the HTTP Basic Auth docs, the OAuth2 scopes docs, the security tutorial files), and often several times per file, sometimes inside code blocks, headings, or cross-reference links. To answer exactly I would have to re-scan every one of the ~hundreds of read files character by character, and I can't do that reliably from memory of the transcript. Any exact number I gave you would be a guess dressed up as a count, and I'd rather not do that.\n\nWhat I can say from the history: the word appears in at least a dozen distinct files, and variants like `StarletteHTTPException` (in the `handling-errors` docs) exist too and would have to be excluded.\n\nIf you want a trustworthy count, narrow the scope to a specific file or a small set of files and I'll count it there carefully.",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 1995,
+   "total_tokens": 415184,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1758
+   }
+  },
+  "seconds": 39.66,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

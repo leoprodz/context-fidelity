@@ -1,0 +1,7 @@
+p8/B/r1: pass 21.55s
+p8/B/r2: pass 29.01s
+p8/B/r3: pass 23.89s
+p8/C/r1: wrong 44.95s
+p8/C/r2: wrong 25.73s
+p8/C/r3: wrong 23.84s
+wrote ./results/final/p8-BC128

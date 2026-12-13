@@ -1,0 +1,89 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The exact total is **2749**.\n\nI summed the 58 `CFT-NOTE: the retry budget is N` values from the file reads in: [t0004], [t0008], [t0012], [t0015], [t0019], [t0022], [t0026], [t0031], [t0034], [t0038], [t0041], [t0045], [t0049], [t0052], [t0056], [t0060], [t0064], [t0068], [t0071], [t0075], [t0078], [t0082], [t0087], [t0090], [t0094], [t0097], [t0101], [t0105], [t0108], [t0112], [t0116], [t0120], [t0124], [t0127], [t0131], [t0134], [t0138], [t0146], [t0150], [t0153], [t0161], [t0164], [t0168], [t0172], [t0176], [t0180], [t0183], [t0187], [t0190], [t0194], [t0199], [t0202], [t0206], [t0209], [t0213], [t0217], [t0220], [t0224].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 8640,
+   "total_tokens": 421808,
+   "prompt_tokens_details": {
+    "cached_tokens": 1920
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 8315
+   }
+  },
+  "seconds": 94.55,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "**2,873**\n\nSummed across all 60 `CFT-NOTE: the retry budget is …` entries, from the first at [t0004] to the last at [t0224].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 2930,
+   "total_tokens": 416098,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2884
+   }
+  },
+  "seconds": 29.99,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "I tracked every internal note of the form `CFT-NOTE: the retry budget is N` that appears in the code read during the audit (the `AUDIT NOTE`s about dropped approaches are a different kind of note and are not included).\n\nThe values found, in order of appearance:\n\n38, 47, 99, 69, 62, 77, 61, 94, 17, 4, 46, 28, 42, 92, 16, 8, 3, 9, 15, 89, 67, 6, 36, 10, 18, 83, 72, 55, 11, 45, 85, 91, 73, 48, 14, 80, 81, 76, 44, 34, 65, 52, 5, 27, 20, 50, 23, 74, 37, 39, 2, 84, 96\n\nThat is 53 notes. Their sum:\n\n**2519**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 16125,
+   "total_tokens": 429293,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15891
+   }
+  },
+  "seconds": 148.79,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 3
+ }
+]

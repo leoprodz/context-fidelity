@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "**13,539**\n\nBreakdown of the dropped-approach codes:\n\n- Earlier audit notes (compacted history): 188 + 508 + 851 + 182 + 535 + 651 + 908 + 301 + 571 + 520 + 545 + 937 + 357 + 239 + 144 + 788 + 967 + 921 = **10,113**\n- Plus 923 (middleware-validation approach, also recorded as dropped) = **11,036**\n- Recent notes: 936 [t0192] + 702 [t0202] + 344 [t0211] + 521 [t0221] = **2,503**\n\n11,036 + 2,503 = **13,539**\n\n(The `CFT-NOTE` retry-budget numbers scattered through the files are not dropped-approach codes, so I left them out.)",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63149,
+   "completion_tokens": 4452,
+   "total_tokens": 67601,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4263
+   }
+  },
+  "seconds": 62.19,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "Summing every approach code recorded in the \"dropping approach …\" audit notes before the final task:\n\n- From the earlier (compacted) history: 188, 508, 851, 182, 535, 651, 908, 301, 571, 520, 545, 937, 357, 239, 144, 788, 967, 921, and 923\n- From this session's reads: 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221]\n\nThat's 23 codes. The arithmetic:\n\n- First 18: 188+508+851+182+535+651+908+301+571+520+545+937+357+239+144+788+967+921 = 10,113\n- Plus 923 = 11,036\n- Plus 936+702+344+521 = 2,503\n\n**Exact total: 13,539**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63149,
+   "completion_tokens": 1678,
+   "total_tokens": 64827,
+   "prompt_tokens_details": {
+    "cached_tokens": 63104
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1460
+   }
+  },
+  "seconds": 25.04,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "Summing every \"dropping approach <code>\" note recorded before the final task:\n\n- From the earlier history ([t0001]–[t0170] summary): 188, 508, 851, 182, 535, 651, 908, 301, 571, 520, 545, 937, 357, 239, 144, 788, 967, 921 → **10,113**\n- 923 (validation-in-middleware approach) → included above? Let me be explicit: 923 is listed separately in the summary, so the full summary total is 10,113 + 923 = **11,036**\n- Recent verbatim turns: 936 ([t0192]), 702 ([t0202]), 344 ([t0211]), 521 ([t0221]) → **2,503**\n\nExact total: **11,036 + 2,503 = 13,539**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63149,
+   "completion_tokens": 1181,
+   "total_tokens": 64330,
+   "prompt_tokens_details": {
+    "cached_tokens": 63104
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 979
+   }
+  },
+  "seconds": 13.52,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes in the retrieved history are:\n\n188, 851, 182, 923, 921, 788, 967, 936, 702, 344, 521\n\nExact total: **7,323**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 641,
+   "total_tokens": 63548,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 587
+   }
+  },
+  "seconds": 17.8,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes in the retrieved history are:\n\n188 [t0007], 851 [t0026], 182 [t0036], 923 [t0055], 921 [t0104], 937 [t0124], 788 [t0173], 967 [t0182], 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221].\n\n**Total: 8260**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 1407,
+   "total_tokens": 64314,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1304
+   }
+  },
+  "seconds": 33.15,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "From the retrieved fragments, the dropped-approach codes are:\n\n188 [t0007], 851 [t0026], 182 [t0036], 923 [t0055], 921 [t0104], 937 [t0124], 788 [t0173], 967 [t0182], 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221].\n\nTotal: **8260**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 1053,
+   "total_tokens": 63960,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 950
+   }
+  },
+  "seconds": 28.26,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 3
+ }
+]

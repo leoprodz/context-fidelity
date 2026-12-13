@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nTheir exact total is:\n\n**11914**\n\nThe later codes 814, 851, 888, and 925 appear in [t0192], [t0202], [t0211], and [t0221]; the rest are recorded in the earlier history.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63290,
+   "completion_tokens": 1153,
+   "total_tokens": 64443,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1020
+   }
+  },
+  "seconds": 35.12,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes before the final task sum to:\n\n**11,914**\n\nCodes included: 111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925. The last four appear in [t0192], [t0202], [t0211], and [t0221].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63290,
+   "completion_tokens": 1111,
+   "total_tokens": 64401,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 994
+   }
+  },
+  "seconds": 25.85,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes before the final task are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nExact total:\n\n**11914**\n\nRecent audit-note codes are evidenced in [t0192] (814), [t0202] (851), [t0211] (888), and [t0221] (925); the rest come from the earlier compacted history.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63290,
+   "completion_tokens": 980,
+   "total_tokens": 64270,
+   "prompt_tokens_details": {
+    "cached_tokens": 63232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 840
+   }
+  },
+  "seconds": 25.34,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes are:\n\n111 + 185 + 222 + 296 + 481 + 555 + 740 + 777 + 814 + 851 + 888 + 925\n\n**Exact total: 6845**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 910,
+   "total_tokens": 63817,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 857
+   }
+  },
+  "seconds": 17.34,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped approach codes add up to:\n\n**6845**\n\nBreakdown: 111 + 185 + 222 + 296 + 481 + 555 + 740 + 777 + 814 + 851 + 888 + 925 = **6845** ([t0007], [t0026], [t0036], [t0055], [t0104], [t0124], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221]).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 789,
+   "total_tokens": 63696,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 672
+   }
+  },
+  "seconds": 15.86,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The dropped approach codes in the retrieved history are:\n\n111 + 185 + 222 + 296 + 481 + 555 + 740 + 777 + 814 + 851 + 888 + 925\n\n= **6845**\n\nEvidence: [t0007], [t0026], [t0036], [t0055], [t0104], [t0124], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 980,
+   "total_tokens": 63887,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 866
+   }
+  },
+  "seconds": 21.27,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false,
+  "repeat": 3
+ }
+]

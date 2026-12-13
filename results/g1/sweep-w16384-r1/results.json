@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes in the provided history are:\n\n- `59` in [t0220]\n- `60` in [t0224]\n\nExact total: **119**.",
+  "usage": {
+   "prompt_tokens": 12919,
+   "completion_tokens": 259,
+   "total_tokens": 13178,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 218
+   }
+  },
+  "seconds": 3.05,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes visible in the retrieved fragments are:\n\n- 9 [t0034]\n- 51 [t0190]\n- 57 [t0213]\n\nTotal: 9 + 51 + 57 = **117**\n\n(Note: the history provided is partial, so this sums only the notes that appeared in the retrieved fragments.)",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 666,
+   "total_tokens": 16469,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 591
+   }
+  },
+  "seconds": 3.54,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

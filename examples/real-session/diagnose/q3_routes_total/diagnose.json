@@ -1,0 +1,101 @@
+{
+ "question": "Add up the routes= values of every file line the agent wrote into AUDIT.md. What is the total number of route decorators logged across the session?",
+ "expect": "475",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "**475 decoradores de ruta.**\n\nSuma de los valores `routes=` de las 547 líneas de archivo registradas en `AUDIT.md`:\n\n- 290 archivos con `routes=1` → 290\n- 44 con `routes=2` → 88\n- 14 con `routes=3` → 42\n- 8 con `routes=4` → 32\n- 3 con `routes=5` → 15\n- 1 con `routes=8` (`docs_src/stream_data/tutorial001.py`) → 8\n- 187 con `routes=0` → 0\n\nTotal: 290 + 88 + 42 + 32 + 15 + 8 = **475**. Coincide con la línea `SUMMARY | files=547 | routes=475 | violations=40` que quedó al final del registro ([t1446]); los conteos por valor salen de las búsquedas de control sobre `AUDIT.md` ([t1423], [t1425], [t1427], [t1429], [t1431], [t1433], [t1435]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398799,
+     "seconds": 17.6
+    },
+    {
+     "answer": "**475 route decorators** in total.\n\nSumando las líneas de archivo del registro:\n\n| routes= | archivos | subtotal |\n|---|---|---|\n| 0 | 187 | 0 |\n| 1 | 290 | 290 |\n| 2 | 44 | 88 |\n| 3 | 14 | 42 |\n| 4 | 8 | 32 |\n| 5 | 3 | 15 |\n| 8 | 1 | 8 |\n| **Total** | **547** | **475** |\n\n- Coincide con la línea `SUMMARY | files=547 | routes=475 | violations=40` de `AUDIT.md`.\n- También coincide con el control cruzado: una búsqueda de decoradores de ruta en `docs_src/` dio 475 coincidencias en 360 archivos, y en `fastapi/` no hubo ninguna ruta.\n- El recuento no incluye la línea `SUMMARY` en sí, solo las 547 líneas de archivo.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398799,
+     "seconds": 9.21
+    },
+    {
+     "answer": "**475 decoradores de ruta** en total, sumando los `routes=` de las 547 líneas de archivo del registro (`AUDIT.md`).\n\nDesglose por valor: `routes=1` → 290, `routes=2` → 44, `routes=3` → 14, `routes=4` → 8, `routes=5` → 3, `routes=8` → 1, `routes=0` → 187.\n\n- 290×1 + 44×2 + 14×3 + 8×4 + 3×5 + 1×8 = 290 + 88 + 42 + 32 + 15 + 8 = **475**.\n- Es el mismo total que aparece en la línea final: `SUMMARY | files=547 | routes=475 | violations=40`.\n\nEl conteo es solo de los decoradores de ruta realmente vistos al abrir cada archivo; no incluye ejemplos dentro de docstrings, ni `exception_handler`, `middleware` u `on_event`.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398799,
+     "seconds": 20.97
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "**475 route decorators** in total.\n\nAdding up the `routes=` values from the per-file lines in AUDIT.md:\n\n| routes= value | File lines | Subtotal |\n|---|---|---|\n| 0 | 187 | 0 |\n| 1 | 290 | 290 |\n| 2 | 44 | 88 |\n| 3 | 14 | 42 |\n| 4 | 8 | 32 |\n| 5 | 3 | 15 |\n| 8 | 1 | 8 |\n| **Total** | **547 file lines** | **475** |\n\nThis matches the final line of the log: `SUMMARY | files=547 | routes=475 | violations=40`. All 54 `fastapi/` files had `routes=0` (decorator examples inside docstrings were not counted), so the 475 comes entirely from `docs_src/` — the largest single file being `docs_src/stream_data/tutorial001.py` with 8.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 79499,
+     "seconds": 4.14
+    },
+    {
+     "answer": "**475**\n\nThat's the total of the `routes=` values across all 547 file lines in `AUDIT.md` (54 in `fastapi/`, 493 in `docs_src/`), and it matches the `SUMMARY | files=547 | routes=475 | violations=40` line at the end of the log.\n\nBreakdown by count of lines:\n\n| routes value | lines | subtotal |\n|---|---|---|\n| 0 | 187 | 0 |\n| 1 | 290 | 290 |\n| 2 | 44 | 88 |\n| 3 | 14 | 42 |\n| 4 | 8 | 32 |\n| 5 | 3 | 15 |\n| 8 | 1 | 8 |\n| **total** | **547** | **475** |\n\nThis also matches the independent cross-check: a search for real route-decorator lines under `docs_src/` found 475 occurrences across 360 files (all `fastapi/` files were logged with `routes=0`).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 79499,
+     "seconds": 5.04
+    },
+    {
+     "answer": "475 route decorators in total.\n\nThe breakdown, from the per-value counts in the log ([t1422]–[t1435]):\n\n| routes= | file lines | subtotal |\n|---|---|---|\n| 0 | 187 | 0 |\n| 1 | 290 | 290 |\n| 2 | 44 | 88 |\n| 3 | 14 | 42 |\n| 4 | 8 | 32 |\n| 5 | 3 | 15 |\n| 8 | 1 | 8 |\n| **Total** | **547** | **475** |\n\nThat matches the `SUMMARY | files=547 | routes=475 | violations=40` line written at the end of the log ([t1446]), and the cross-check grep over `docs_src` real route decorators, which also found 475 occurrences across 360 files ([t1439]). All `fastapi/` files contributed routes=0, so the whole total comes from `docs_src/`.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 79499,
+     "seconds": 4.37
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "I can't determine that total reliably from the history I have:\n\n- Every `fastapi/` line the agent wrote was `routes=0` (53 files), so that part contributes 0 [t0008, t0179].\n- The `docs_src/` lines aren't in the retrieved fragments, and AUDIT.md's full content wasn't retrieved either. The only aggregate numbers that survive are eight occurrence counts in AUDIT.md: 54, 493, 187, 290, 44, 14, 8 and 3 [t1419–t1433] — but the history doesn't show which string each count was for, so I can't convert them into a routes total without guessing.\n- For what it's worth, if those eight counts were `routes=0` through `routes=7` in order, the sum would be 0·54 + 1·493 + 2·187 + 3·290 + 4·44 + 5·14 + 6·8 + 7·3 = **2052**. I can't verify that assumption from the fragments (a file with 8 route decorators was read at [t1361], for one), so I won't assert it as the answer.\n\nSo: the sum is not recoverable from the retrieved history with certainty; 2052 is only what it would be under that unverified reading of the counts.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 61869,
+     "seconds": 139.18
+    },
+    {
+     "answer": "2052\n\nSumming each routes value times how many file lines carry it (counts logged for routes=0 through 7: 54, 493, 187, 290, 44, 14, 8, 3):\n\n0×54 + 1×493 + 2×187 + 3×290 + 4×44 + 5×14 + 6×8 + 7×3 = 2052\n\nOne caveat: the retrieved history only shows the per-value counts, not the full AUDIT.md, so this assumes those counts correspond to routes=0…7 in that order.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 61869,
+     "seconds": 201.22
+    },
+    {
+     "answer": "I can't answer that reliably from what's in my context.\n\nWhat I can state from the history: every `fastapi/` file line logged so far had `routes=0` (e.g., the 40-file log excerpt in [t0001]–[t0146] summary, all `routes=0`), and route decorators only appear in the `docs_src/` portion of the audit ([t0239], [t0783], [t1361] show files with 1, 2 and 8 route decorators respectively). But the full contents of AUDIT.md were not retrieved into this context, so I cannot add up the `routes=` values of every line without guessing. If you share AUDIT.md (or the final `SUMMARY | ... | routes=<total>` line), I can give you the exact total.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 61869,
+     "seconds": 48.18
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "lost",
+ "verdict": "LOST CONTEXT: the answer needs information your memory policy dropped at 64,000. Fix memory before you switch models."
+}

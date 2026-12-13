@@ -1,0 +1,25 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are the 23 values from `111` to `925` in steps of `37`:\n\n`111 + 148 + 185 + ... + 925`\n\nUsing the arithmetic-series sum:\n\n`23 × (111 + 925) / 2 = 11,914`\n\n**Exact total: 11,914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 2059,
+   "total_tokens": 415237,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1984
+   }
+  },
+  "seconds": 18.03,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ }
+]

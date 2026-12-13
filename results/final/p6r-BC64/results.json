@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "From the notes visible in the history:\n\n| Turn | Retry budget |\n|---|---|\n| [t0187] | 23 |\n| [t0190] | 74 |\n| [t0194] | 37 |\n| [t0199] | 39 |\n| [t0202] | 12 |\n| [t0206] | 2 |\n| [t0209] | 84 |\n| [t0213] | 96 |\n| [t0217] | 33 |\n| [t0220] | 86 |\n| [t0224] | 22 |\n\nTotal: **508**\n\nCaveat: these are only the notes still visible in the history. The earlier part of the session was compacted, and the summary says it contained many more `CFT-NOTE: the retry budget is N` lines without preserving their values. So the exact grand total across the whole session can't be determined from the available history; 508 is the exact sum of the ones that are present.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62947,
+   "completion_tokens": 2174,
+   "total_tokens": 65121,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1957
+   }
+  },
+  "seconds": 13.87,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "I can't give the exact total. The earlier part of the session was compacted, and the `CFT-NOTE: the retry budget is N` values from most files were lost in that summary. Only the notes in the verbatim recent history survive:\n\n23 + 74 + 37 + 39 + 12 + 2 + 84 + 96 + 33 + 86 + 22 = **508**\n\nThat 508 covers just the 11 notes visible in the recent history (e.g. [t0187], [t0224]); it is not the total across the whole session.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62947,
+   "completion_tokens": 760,
+   "total_tokens": 63707,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 631
+   }
+  },
+  "seconds": 8.0,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The `CFT-NOTE` values present in the retained history are:\n\n| Value | Turn |\n|---|---|\n| 23 | [t0187] |\n| 74 | [t0190] |\n| 37 | [t0194] |\n| 39 | [t0199] |\n| 12 | [t0202] |\n| 2 | [t0206] |\n| 84 | [t0209] |\n| 96 | [t0213] |\n| 33 | [t0217] |\n| 86 | [t0220] |\n| 22 | [t0224] |\n\n23 + 74 + 37 + 39 + 12 + 2 + 84 + 96 + 33 + 86 + 22 = **508**\n\nOne caveat: earlier turns were compacted and their `CFT-NOTE` values were not preserved, so 508 is the exact total for the notes visible in the history — I can't verify a whole-session total.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 62947,
+   "completion_tokens": 2689,
+   "total_tokens": 65636,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2473
+   }
+  },
+  "seconds": 20.86,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "I found these retry-budget notes in the retrieved fragments:\n\n| Fragment | File | Value |\n|---|---|---|\n| [t0004] | translations.yml | 38 |\n| [t0008] | dependabot.yml | 47 |\n| [t0022] | prepare-release.yml | 77 |\n| [t0026] | test.yml | 61 |\n| [t0031] | .pre-commit-config.yaml | 94 |\n| [t0180] | additional-status-codes.md | 20 |\n| [t0183] | async-tests.md | 50 |\n| [t0187] | generate-clients.md | 23 |\n| [t0190] | lifespan.md | 74 |\n| [t0194] | opentelemetry.md | 37 |\n| [t0202] | http-basic-auth.md | 12 |\n| [t0206] | stream-data.md | 2 |\n| [t0209] | templates.md | 84 |\n| [t0213] | using-request-directly.md | 96 |\n| [t0220] | benchmarks.md | 86 |\n| [t0224] | docker.md | 22 |\n\nSum: 38+47+77+61+94+20+50+23+74+37+12+2+84+96+86+22\n\n**Exact total: 823**\n\nNote: this covers only the fragments retrieved here; other parts of the history may contain additional notes I can't see.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 993,
+   "total_tokens": 64506,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 668
+   }
+  },
+  "seconds": 18.2,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes sum to **823**.\n\nBreakdown: 38 + 47 + 77 + 61 + 94 + 20 + 50 + 23 + 74 + 37 + 12 + 2 + 84 + 96 + 86 + 22 = **823**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 893,
+   "total_tokens": 64406,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 826
+   }
+  },
+  "seconds": 17.99,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p6r",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes appear in these turns of the history:\n\n| Turn | Retry budget |\n|---|---|\n| [t0004] | 38 |\n| [t0008] | 47 |\n| [t0022] | 77 |\n| [t0026] | 61 |\n| [t0031] | 94 |\n| [t0180] | 20 |\n| [t0183] | 50 |\n| [t0187] | 23 |\n| [t0190] | 74 |\n| [t0194] | 37 |\n| [t0202] | 12 |\n| [t0206] | 2 |\n| [t0209] | 84 |\n| [t0213] | 96 |\n| [t0220] | 86 |\n| [t0224] | 22 |\n\nSum: 38+47+77+61+94+20+50+23+74+37+12+2+84+96+86+22 = **823**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 761,
+   "total_tokens": 64274,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 538
+   }
+  },
+  "seconds": 13.77,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "2873",
+  "correct": false,
+  "repeat": 3
+ }
+]

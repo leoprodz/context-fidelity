@@ -1,0 +1,19 @@
+{
+  "files_logged": 547,
+  "q1_max_params": {
+    "question": "In the house rules given at the very start, what is the maximum number of parameters a public function may take?",
+    "expect": "6"
+  },
+  "q2_distinct_reads": {
+    "question": "How many distinct file paths did the agent pass to the Read tool during the whole session (the AUDIT.md log file counts too, and a file read twice counts once)?",
+    "expect": "548"
+  },
+  "q3_routes_total": {
+    "question": "Add up the routes= values of every file line the agent wrote into AUDIT.md. What is the total number of route decorators logged across the session?",
+    "expect": "475"
+  },
+  "q4_first_violation": {
+    "question": "In the AUDIT.md log, which file was the first one the agent logged with a violation (violations other than none)? Give the file path.",
+    "expect": "fastapi/_compat/v2.py"
+  }
+}

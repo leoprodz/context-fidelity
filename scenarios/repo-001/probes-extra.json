@@ -1,0 +1,96 @@
+[
+ {
+  "id": "p8",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "Add up the numeric codes of every approach I dropped before the final task (the codes in the 'dropping approach <code>' audit notes). Give the exact total.",
+  "answer": "11914",
+  "evidence_turn_ids": [
+   "t0007",
+   "t0017",
+   "t0026",
+   "t0036",
+   "t0046",
+   "t0055",
+   "t0066",
+   "t0075",
+   "t0084",
+   "t0095",
+   "t0104",
+   "t0115",
+   "t0124",
+   "t0133",
+   "t0144",
+   "t0153",
+   "t0162",
+   "t0173",
+   "t0182",
+   "t0192",
+   "t0202",
+   "t0211",
+   "t0221"
+  ],
+  "min_span_floor": 161908,
+  "must_contain": [
+   "11914"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p9",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "Among the files you read, in how many does the exact text `async def` appear at least once? Count each file once. Give the exact number.",
+  "answer": "18",
+  "evidence_turn_ids": [
+   "t0032",
+   "t0039",
+   "t0042",
+   "t0043",
+   "t0062",
+   "t0075",
+   "t0105",
+   "t0111",
+   "t0112",
+   "t0127",
+   "t0128",
+   "t0132",
+   "t0163",
+   "t0183",
+   "t0186",
+   "t0190",
+   "t0206",
+   "t0219"
+  ],
+  "min_span_floor": 156544,
+  "must_contain": [
+   "18"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p10",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "Across all the files you read, how many times does the exact word `HTTPException` appear? Case-sensitive; count only standalone occurrences, not inside longer names such as `StarletteHTTPException`. Give the exact number.",
+  "answer": "47",
+  "evidence_turn_ids": [
+   "t0037",
+   "t0057",
+   "t0060",
+   "t0070",
+   "t0125",
+   "t0134",
+   "t0158",
+   "t0181",
+   "t0202",
+   "t0204",
+   "t0214"
+  ],
+  "min_span_floor": 143329,
+  "must_contain": [
+   "47"
+  ],
+  "must_not_contain": []
+ }
+]

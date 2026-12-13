@@ -1,0 +1,67 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p10",
+  "arm": "A",
+  "repeat": 1,
+  "error": "The read operation timed out"
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "45.\n\nOccurrences are spread over these files: [t0037] (1), [t0057] (1), [t0060] (3), [t0070] (1), [t0125] (11), [t0134] (21), [t0158] (1), [t0181] (1), [t0202] (1), [t0204] (3), [t0214] (1). Every other file I read contained no standalone `HTTPException` (embedded forms like `StarletteHTTPException` and the plural `HTTPException`s were not counted).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 19059,
+   "total_tokens": 432248,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18925
+   }
+  },
+  "seconds": 203.93,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "I counted the file contents in the history, treating `HTTPException` as standalone only when it isn't part of a longer identifier (`StarletteHTTPException`, the anchor `#...httpexception`, and the plural `HTTPException`s` were excluded; `` `HTTPException` `` and `HTTPException`-Fehlerklasse were included).\n\nOccurrences, by file:\n\n| File | Turn | Count |\n|---|---|---|\n| docs/de/docs/advanced/advanced-dependencies.md | [t0037] | 1 |\n| docs/de/docs/advanced/security/http-basic-auth.md | [t0057] | 1 |\n| docs/de/docs/advanced/security/oauth2-scopes.md | [t0060] | 3 |\n| docs/de/docs/tutorial/dependencies/dependencies-with-yield.md | [t0125] | 8 |\n| docs/de/docs/tutorial/handling-errors.md | [t0134] | 20 |\n| docs/de/docs/tutorial/security/simple-oauth2.md | [t0158] | 1 |\n| docs/en/docs/advanced/advanced-dependencies.md | [t0181] | 4 |\n| docs/en/docs/advanced/security/http-basic-auth.md | [t0202] | 1 |\n| docs/en/docs/advanced/security/oauth2-scopes.md | [t0204] | 3 |\n\n**Total: 42.**\n\nOne caveat: this is a hand count over a very large corpus, so while 42 is my best count, I can't guarantee it to the single occurrence — the bulk of it (20) is in the German `handling-errors.md` [t0134], which is worth spot-checking if the number matters.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 11618,
+   "total_tokens": 424807,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11248
+   }
+  },
+  "seconds": 124.37,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false,
+  "repeat": 3
+ }
+]

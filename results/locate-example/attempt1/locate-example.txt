@@ -1,0 +1,24 @@
+# Run A: pinpoint (bundled history + one early house-rule turn), 64K window
+$ python3 -m cft locate --history results/locate-example/pinpoint-history.jsonl --question What is the maximum number of parameters a public function may take in this project? --expect-regex \b11\b --window 64000 --policy both --repeats 2 --max-calls 60 --require-free --out results/locate-example/pinpoint
+locating over 230 turns, about 363,525 tokens...
+230 turns, about 363,525 tokens. Window 64,000. Question: What is the maximum number of parameters a public function may take in this project?
+Check: with the whole history the model answers correctly 2/2.
+Search: removed each of 8 segments in turn; 1 broke the answer. 24 of 60 calls used.
+RESULT: PINPOINT. The answer depends on 1 turn(s):
+  turn 3 (user, 36 tokens): "Project rule for this audit and every change after it: public functions may take at most 11 parameters. Flag anything above that."
+Pins alone plus the question: correct.
+Retrieval at 64,000: selected 1 of 1 load-bearing turn(s). Before the fix 2/2 (already passes; nothing to repair).
+Compaction at 64,000: kept verbatim 0 of 1 load-bearing turn(s); missed 3. Before the fix 2/2 (already passes; nothing to repair).
+
+PIN THESE TURNS: 3
+  3 (user): "Project rule for this audit and every change after it: public functions may take at most 11 parameters. Flag anything above that."
+32 model calls, 10,675,684 input tokens, 231 s. Log and result.json in results/locate-example/pinpoint
+
+# Run B: spread (bundled probe p8r), 64K window, 24 calls
+$ python3 -m cft locate --history results/locate-example/spread-history.jsonl --question Add up the numeric codes of every approach I dropped before the final task (the codes in the 'dropping approach <code>' audit notes). Give the exact total. --expect 13539 --window 64000 --policy retrieval --repeats 2 --max-calls 24 --require-free --out results/locate-example/spread
+locating over 229 turns, about 363,489 tokens...
+229 turns, about 363,489 tokens. Window 64,000. Question: Add up the numeric codes of every approach I dropped before the final task (the codes in t
+Check: with the whole history the model answers correctly 1/2.
+NOT A MEMORY PROBLEM (or the history does not contain the answer): even with everything in view the model missed it. More context will not fix this.
+Nothing to locate.
+

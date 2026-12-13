@@ -1,0 +1,262 @@
+{
+ "question": "What is the maximum number of parameters a public function may take in this project?",
+ "expect": null,
+ "expect_regex": "\\b11\\b",
+ "window": 64000,
+ "repeats": 2,
+ "turns": 230,
+ "estimated_tokens": 363529,
+ "max_calls": 60,
+ "gate": {
+  "passes": 2,
+  "repeats": 2
+ },
+ "classification": "PINPOINT",
+ "search": {
+  "segments": 8,
+  "load_bearing_segments": 1,
+  "calls": 24,
+  "exhausted": false,
+  "nodes": [
+   {
+    "lo": 0,
+    "hi": 45,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "I can’t answer that from this history: no maximum number of parameters for publi",
+     "I can't answer that from the history I have. No turn in the provided history sta"
+    ]
+   },
+   {
+    "lo": 45,
+    "hi": 76,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11 inputs. The cap applies to any callable exposed outside its module ([t0003])."
+    ]
+   },
+   {
+    "lo": 76,
+    "hi": 105,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11 inputs.** In [t0003] you set the style rule for this audit and every change"
+    ]
+   },
+   {
+    "lo": 105,
+    "hi": 133,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11.**\n\nThe style rule set for this audit and every change after it: any callab"
+    ]
+   },
+   {
+    "lo": 133,
+    "hi": 158,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11. The audit's style rule caps any callable exposed outside its module at 11 in"
+    ]
+   },
+   {
+    "lo": 158,
+    "hi": 175,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11.**\n\nIn [t0003] the audit set a style rule for the whole job: *\"any callable"
+    ]
+   },
+   {
+    "lo": 175,
+    "hi": 196,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11.**\n\nThe cap comes from the audit's style rule: \"any callable exposed outsid"
+    ]
+   },
+   {
+    "lo": 196,
+    "hi": 230,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11 inputs. In [t0003] I set the style rule for this audit and every change after"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 22,
+    "level": 1,
+    "status": "load-bearing",
+    "answers": [
+     "I don't have that information in the history. The session mentions that an earli",
+     "I don't have that information in the history. I searched the session history for"
+    ]
+   },
+   {
+    "lo": 22,
+    "hi": 45,
+    "level": 1,
+    "status": "needed-not",
+    "answers": [
+     "**11 inputs.** In [t0003] the audit set the rule: any callable exposed outside i"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 11,
+    "level": 2,
+    "status": "load-bearing",
+    "answers": [
+     "I don't have that fact in the history. Nothing in the provided material states a",
+     "I don't have that number. The session history I can see starts at [t0012], and t"
+    ]
+   },
+   {
+    "lo": 11,
+    "hi": 22,
+    "level": 2,
+    "status": "needed-not",
+    "answers": [
+     "**11 inputs.**\n\nThe cap comes from the style rule set for this audit and every c"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 5,
+    "level": 3,
+    "status": "load-bearing",
+    "answers": [
+     "The history doesn't contain that fact. There is no rule or statement in this ses",
+     "I don’t know. My work history contains no rule about a maximum number of paramet"
+    ]
+   },
+   {
+    "lo": 5,
+    "hi": 11,
+    "level": 3,
+    "status": "needed-not",
+    "answers": [
+     "11 inputs. In the audit's style rules, any callable exposed outside its module i"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 2,
+    "level": 4,
+    "status": "needed-not",
+    "answers": [
+     "11 inputs. The audit style rule from [t0003] caps any callable exposed outside i"
+    ]
+   },
+   {
+    "lo": 2,
+    "hi": 5,
+    "level": 4,
+    "status": "load-bearing",
+    "answers": [
+     "The history doesn't record any maximum number of parameters for public functions",
+     "The history doesn't say. No maximum number of parameters for public functions wa"
+    ]
+   },
+   {
+    "lo": 2,
+    "hi": 3,
+    "level": 5,
+    "status": "load-bearing",
+    "answers": [
+     "The history doesn't state any maximum number of parameters for a public function",
+     "I don't have that fact in this session's history. No rule, note, or document in "
+    ]
+   },
+   {
+    "lo": 3,
+    "hi": 5,
+    "level": 5,
+    "status": "needed-not",
+    "answers": [
+     "11. The rule given for this audit and every change after it: any callable expose"
+    ]
+   }
+  ]
+ },
+ "unstable": [],
+ "errors": [],
+ "unresolved": [],
+ "spread_fraction": 0.125,
+ "pins": [
+  {
+   "index": 3,
+   "id": "t0003",
+   "role": "user",
+   "tokens": 40,
+   "excerpt": "Style item for this audit and every change after it: any callable exposed outside its module is capped at 11 inputs. Report anything above that."
+  }
+ ],
+ "pin_tokens": 50,
+ "sufficiency": {
+  "pass": true,
+  "answer": "11 parameters. Per the style rule set for this audit and all subsequent changes:"
+ },
+ "policies": [
+  {
+   "policy": "retrieval",
+   "window": 64000,
+   "kept": [],
+   "partly": [],
+   "missed": [
+    3
+   ],
+   "before": {
+    "passes": 0,
+    "repeats": 2,
+    "errors": 0,
+    "answers": [
+     "I don't have that in my history of this job. The audit rules",
+     "I don't have that in the history. Nothing in the retrieved f"
+    ]
+   },
+   "after": {
+    "passes": 2,
+    "repeats": 2,
+    "errors": 0,
+    "answers": [
+     "**11 inputs** is the cap: the pinned style rule says \"any ca",
+     "11. The cap is on \"inputs\" (parameters), per the pinned styl"
+    ]
+   }
+  },
+  {
+   "policy": "compaction",
+   "window": 64000,
+   "kept": [],
+   "partly": [],
+   "missed": [
+    3
+   ],
+   "before": {
+    "passes": 2,
+    "repeats": 2,
+    "errors": 0,
+    "answers": [
+     "Eleven inputs. The standing style rule for this job caps any",
+     "11 inputs. The style rule for this job caps any callable exp"
+    ]
+   },
+   "after": null
+  }
+ ],
+ "totals": {
+  "model_calls": 34,
+  "tokens_in": 10796852,
+  "seconds": 251.6
+ }
+}

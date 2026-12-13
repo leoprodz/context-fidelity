@@ -1,0 +1,115 @@
+{
+ "question": "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.",
+ "expect": "1830",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 2,
+ "turns": 229,
+ "estimated_tokens": 363489,
+ "max_calls": 24,
+ "gate": {
+  "passes": 2,
+  "repeats": 2
+ },
+ "classification": "SPREAD",
+ "search": {
+  "segments": 8,
+  "load_bearing_segments": 5,
+  "calls": 14,
+  "exhausted": false,
+  "nodes": [
+   {
+    "lo": 0,
+    "hi": 44,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "1764\n\nThe retry-budget notes run through the history as a contiguous sequence: 1",
+     "The internal retry-budget notes run from 12 ([t0045]) up to 60 ([t0224]), one pe"
+    ]
+   },
+   {
+    "lo": 44,
+    "hi": 75,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "Summing the retry-budget notes I can find in the history: **1,633**.\n\nThe notes ",
+     "**1686**\n\nCalculation: \\((1 + \\dots + 11) + (21 + \\dots + 60) = 66 + 1620 = 1686"
+    ]
+   },
+   {
+    "lo": 75,
+    "hi": 104,
+    "level": 0,
+    "status": "unstable",
+    "answers": [
+     "The retry-budget notes that appear are **1–20** and **28–60**:\n\n- \\(1 + \\dots + ",
+     "The retry-budget notes run from **1** through **60**, so the exact total is:\n\n\\["
+    ]
+   },
+   {
+    "lo": 104,
+    "hi": 132,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "Summing every `CFT-NOTE` retry-budget value that appears in the history (the fir"
+    ]
+   },
+   {
+    "lo": 132,
+    "hi": 157,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "The retry-budget notes present in the history sum to:\n\n**1510**\n\nBreakdown: 1–35",
+     "The retry-budget notes in the session read, in order, **1 through 35**, then **4"
+    ]
+   },
+   {
+    "lo": 157,
+    "hi": 174,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "Adding up the CFT notes visible in the history:\n\n- Notes **1–42**, from [t0004] "
+    ]
+   },
+   {
+    "lo": 174,
+    "hi": 195,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "The retry-budget notes that appeared are **1 through 46** and then **53 through ",
+     "I collected every `CFT-NOTE: the retry budget is N` line from the history and su"
+    ]
+   },
+   {
+    "lo": 195,
+    "hi": 229,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "The retry-budget notes run consecutively from **1** ([t0004]) to **52** ([t0194]",
+     "The retry-budget notes sum to **1378**.\n\nThey appear as `CFT-NOTE` values **1 th"
+    ]
+   }
+  ]
+ },
+ "unstable": [
+  [
+   76,
+   104
+  ]
+ ],
+ "errors": [],
+ "unresolved": [],
+ "spread_fraction": 0.625,
+ "totals": {
+  "model_calls": 16,
+  "tokens_in": 5824042,
+  "seconds": 450.2
+ }
+}

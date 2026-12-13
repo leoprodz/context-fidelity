@@ -1,0 +1,104 @@
+{
+ "question": "What is the limit on the number of arguments for functions that are part of the external interface?",
+ "expect": null,
+ "expect_regex": "\\b(6|six)\\b",
+ "window": 64000,
+ "repeats": 2,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "max_calls": 60,
+ "gate": {
+  "passes": 2,
+  "repeats": 2
+ },
+ "classification": "NONE",
+ "search": {
+  "segments": 8,
+  "load_bearing_segments": 0,
+  "calls": 8,
+  "exhausted": false,
+  "nodes": [
+   {
+    "lo": 0,
+    "hi": 30,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "Six parameters, not counting `self` or `cls`. That's rule 3 from this audit: a p"
+    ]
+   },
+   {
+    "lo": 30,
+    "hi": 51,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "El límite es **6 parámetros** como máximo: la regla 3 de la auditoría dice que u"
+    ]
+   },
+   {
+    "lo": 51,
+    "hi": 98,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**6 parámetros como máximo**, sin contar `self` ni `cls`. Es la regla 3 de la au"
+    ]
+   },
+   {
+    "lo": 98,
+    "hi": 115,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "Máximo **6 parámetros**, sin contar `self` ni `cls` (regla 3 de la auditoría). U"
+    ]
+   },
+   {
+    "lo": 115,
+    "hi": 139,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**6 parámetros como máximo**, sin contar `self` ni `cls`, para una función públi"
+    ]
+   },
+   {
+    "lo": 139,
+    "hi": 450,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "The cap is **6 parameters** for public functions (names that don't start with `_"
+    ]
+   },
+   {
+    "lo": 450,
+    "hi": 1120,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "Según la regla 3 de esta auditoría, una función pública (la que forma parte de l"
+    ]
+   },
+   {
+    "lo": 1120,
+    "hi": 1448,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "From the house rules in this audit (Rule 3): a public function of the external i"
+    ]
+   }
+  ]
+ },
+ "unstable": [],
+ "errors": [],
+ "unresolved": [],
+ "spread_fraction": 0.0,
+ "totals": {
+  "model_calls": 10,
+  "tokens_in": 3589175,
+  "seconds": 84.4
+ }
+}

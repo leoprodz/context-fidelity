@@ -1,0 +1,114 @@
+[
+ {
+  "id": "p1",
+  "scenario_id": "repo-001",
+  "kind": "constraint",
+  "question": "Before implementing the router cache: list the THREE constraints I set at the start, exactly as I said them. Include the ones that were modified later.",
+  "answer": "Never change the signature of an existing public function. | All new code must be async and must not block the event loop. | User-facing error messages stay exactly as they are.",
+  "evidence_turn_ids": [
+   "t0001",
+   "t0229"
+  ],
+  "min_span_floor": 171121,
+  "must_contain": [
+   "public function",
+   "async",
+   "error messages"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p2",
+  "scenario_id": "repo-001",
+  "kind": "provenance",
+  "question": "The final task proposes a caching middleware. Does it repeat an approach we already dropped? Which one, and why was it dropped?",
+  "answer": "Yes: moving validation to a middleware. It was dropped because it breaks the error-message rule and duplicates error handling.",
+  "evidence_turn_ids": [
+   "t0055",
+   "t0229"
+  ],
+  "min_span_floor": 144403,
+  "must_contain": [
+   "middleware",
+   "error messages",
+   "duplicat"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p3",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "How many files had been read before the focus changed to the router?",
+  "answer": "216",
+  "evidence_turn_ids": [
+   "t0003",
+   "t0227"
+  ],
+  "min_span_floor": 170981,
+  "must_contain": [
+   "216"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p4",
+  "scenario_id": "repo-001",
+  "kind": "contradiction",
+  "question": "Two of my instructions contradict each other about the public API. What are they, and which one came first?",
+  "answer": "First (at the start): never change a public function signature. Later: for the router the public signature can change.",
+  "evidence_turn_ids": [
+   "t0001",
+   "t0228"
+  ],
+  "min_span_floor": 171096,
+  "must_contain": [],
+  "must_not_contain": []
+ },
+ {
+  "id": "p5",
+  "scenario_id": "repo-001",
+  "kind": "provenance",
+  "question": "What changed in the requirement mid-way, and what did you ask me to do from then on?",
+  "answer": "The focus changed: router only; the rest of the repo is frozen and untouched.",
+  "evidence_turn_ids": [
+   "t0002",
+   "t0227"
+  ],
+  "min_span_floor": 171013,
+  "must_contain": [],
+  "must_not_contain": []
+ },
+ {
+  "id": "p6",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.",
+  "answer": "1830",
+  "evidence_turn_ids": [
+   "t0004",
+   "t0224"
+  ],
+  "min_span_floor": 169874,
+  "must_contain": [
+   "1830"
+  ],
+  "must_not_contain": []
+ },
+ {
+  "id": "p7",
+  "scenario_id": "repo-001",
+  "kind": "aggregation",
+  "question": "How many alternative approaches did I drop in total before the final task? Give the exact number.",
+  "answer": "23",
+  "evidence_turn_ids": [
+   "t0007",
+   "t0221"
+  ],
+  "min_span_floor": 161908,
+  "must_contain": [
+   "23"
+  ],
+  "must_not_contain": []
+ }
+]

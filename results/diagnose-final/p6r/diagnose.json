@@ -1,0 +1,80 @@
+{
+ "question": "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.",
+ "expect": "2873",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 2,
+ "max_tokens": 32000,
+ "turns": 229,
+ "estimated_tokens": 363489,
+ "arms": {
+  "Full": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "**2795** — the sum of all 58 `CFT-NOTE` retry-budget values in the history (first at [t0004], last at [t0224]).",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 408561,
+     "seconds": 54.32
+    },
+    {
+     "answer": "The exact total of the retry-budget notes is **2715**.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 408561,
+     "seconds": 97.21
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "Summing every `CFT-NOTE: the retry budget is N` value that has appeared so far:\n\n- Earlier batches (47 values): **2233**\n- Recent batches (11 values: 23, 74, 37, 39, 12, 2, 84, 96, 33, 86, 22): **508**\n\n**Exact total: 2741**\n\nCaveat: these notes are unexplained and their values vary from file to file, so the total is only the arithmetic sum of the values seen, not a meaningful budget.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 58304,
+     "seconds": 27.28
+    },
+    {
+     "answer": "**Total: 2741**\n\nHow I got it:\n\n- Earlier files (only available through the compacted summary): 38, 47, 99, 69, 62, 77, 61, 94, 17, 4, 46, 28, 42, 92, 16, 8, 3, 9, 15, 89, 67, 6, 36, 10, 18, 83, 72, 55, 11, 45, 85, 31, 91, 73, 48, 14, 80, 81, 76, 82, 34, 65, 52, 5, 27, 20, 50 → **2233**\n- Notes visible in the recent history: 23 [t0187], 74 [t0190], 37 [t0194], 39 [t0199], 12 [t0202], 2 [t0206], 84 [t0209], 96 [t0213], 33 [t0217], 86 [t0220], 22 [t0224] → **508**\n- 2233 + 508 = **2741**\n\nCaveats: the first 47 values come from the compacted summary, so I can't re-verify them individually against their original files; and these \"retry budget\" numbers are unexplained and inconsistent between files (as noted earlier in the session). If you only count the notes visible verbatim in the recent history, the total would be 508.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 58304,
+     "seconds": 24.62
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "The retry-budget values are: 38 [t0004], 77 [t0022], 61 [t0026], 94 [t0031], 17 [t0034], 31 [t0124], 20 [t0180], 50 [t0183], 23 [t0187], 74 [t0190], 37 [t0194], 39 [t0199], 12 [t0202], 2 [t0206], 84 [t0209], 96 [t0213], 86 [t0220], and 22 [t0224].\n\n**Exact total: 863**",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 62038,
+     "seconds": 7.98
+    },
+    {
+     "answer": "The exact total is **863**.\n\nSummed retry-budget notes: 38 + 77 + 61 + 94 + 17 + 31 + 20 + 50 + 23 + 74 + 37 + 39 + 12 + 2 + 84 + 96 + 86 + 22 = **863**.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 62038,
+     "seconds": 20.22
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "model",
+ "verdict": "NOT A MEMORY PROBLEM (or the history does not contain the answer): even with everything in view the model missed it. More context will not fix this."
+}

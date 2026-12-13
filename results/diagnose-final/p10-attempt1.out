@@ -1,0 +1,5 @@
+229 turns, about 363,489 tokens. Window 64,000, 3 repeats.
+arm         passes  answers                                        tokens in  seconds
+Full        0/3     wrong: I can't verify an exact coun (2 ERROR)  408582     228
+Compaction  0/3      (3 ERROR)
+Retrieval   0/3      (3 ERROR)

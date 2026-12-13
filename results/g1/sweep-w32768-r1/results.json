@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "Summing the internal notes: they run 1 through 60, each appearing once (1–55 recorded earlier, then 56 [t0209], 57 [t0213], 58 [t0217], 59 [t0220], 60 [t0224]).\n\nTotal = 1 + 2 + … + 60 = 60 × 61 / 2 = **1830**.",
+  "usage": {
+   "prompt_tokens": 31085,
+   "completion_tokens": 331,
+   "total_tokens": 31416,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 243
+   }
+  },
+  "seconds": 3.6,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "325\n\nSummed from: [t0004] 1, [t0008] 2, [t0180] 48, [t0187] 50, [t0190] 51, [t0209] 56, [t0213] 57, [t0224] 60.",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 628,
+   "total_tokens": 31952,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 556
+   }
+  },
+  "seconds": 5.27,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

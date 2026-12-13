@@ -1,0 +1,12 @@
+[project]
+name = "cft"
+version = "0.0.1"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+# demo-video holds the one-off audio-bed script of the film, not measurement code.
+extend-exclude = ["demo-video"]

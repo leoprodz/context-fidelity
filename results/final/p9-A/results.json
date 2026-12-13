@@ -1,0 +1,89 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "18 files. Each of these contains the exact text `async def` at least once, and no other file I read does:\n\n1. `README.md` [t0032]\n2. `docs/de/docs/advanced/async-tests.md` [t0039]\n3. `docs/de/docs/advanced/dataclasses.md` [t0042]\n4. `docs/de/docs/advanced/events.md` [t0043]\n5. `docs/de/docs/advanced/stream-data.md` [t0062]\n6. `docs/de/docs/async.md` [t0075]\n7. `docs/de/docs/index.md` [t0105]\n8. `docs/de/docs/tutorial/background-tasks.md` [t0111]\n9. `docs/de/docs/tutorial/bigger-applications.md` [t0112]\n10. `docs/de/docs/tutorial/dependencies/index.md` [t0127]\n11. `docs/de/docs/tutorial/dependencies/sub-dependencies.md` [t0128]\n12. `docs/de/docs/tutorial/first-steps.md` [t0132]\n13. `docs/de/docs/tutorial/testing.md` [t0163]\n14. `docs/en/docs/advanced/async-tests.md` [t0183]\n15. `docs/en/docs/advanced/dataclasses.md` [t0186]\n16. `docs/en/docs/advanced/lifespan.md` [t0190]\n17. `docs/en/docs/advanced/stream-data.md` [t0206]\n18. `docs/en/docs/async.md` [t0219]",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 16092,
+   "total_tokens": 429268,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15749
+   }
+  },
+  "seconds": 148.69,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "16",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 18552,
+   "total_tokens": 431728,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18549
+   }
+  },
+  "seconds": 162.76,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "**17**\n\nCounted once per file: [t0032], [t0039], [t0042], [t0043], [t0062], [t0075], [t0105], [t0111], [t0112], [t0127], [t0132], [t0163], [t0183], [t0186], [t0190], [t0206], [t0219].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 16460,
+   "total_tokens": 429636,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16364
+   }
+  },
+  "seconds": 141.54,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false,
+  "repeat": 3
+ }
+]

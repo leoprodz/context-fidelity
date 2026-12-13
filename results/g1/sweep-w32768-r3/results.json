@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes appeared with these values:\n\n- 56 in [t0209]\n- 57 in [t0213]\n- 58 in [t0217]\n- 59 in [t0220]\n- 60 in [t0224]\n\nTotal: 56 + 57 + 58 + 59 + 60 = **290**.",
+  "usage": {
+   "prompt_tokens": 30579,
+   "completion_tokens": 338,
+   "total_tokens": 30917,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 260
+   }
+  },
+  "seconds": 2.72,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes sum to:\n\n1 + 2 + 48 + 50 + 51 + 56 + 57 + 60 = **325**\n\nSources: [t0004], [t0008], [t0180], [t0187], [t0190], [t0209], [t0213], [t0224].",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 442,
+   "total_tokens": 31766,
+   "prompt_tokens_details": {
+    "cached_tokens": 31232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 363
+   }
+  },
+  "seconds": 3.68,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

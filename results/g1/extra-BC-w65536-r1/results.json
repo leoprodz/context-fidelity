@@ -1,0 +1,140 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "The dropped approach codes are **814** ([t0192]), **851** ([t0202]), **888** ([t0211]), and **925** ([t0221]).\n\nTotal: **814 + 851 + 888 + 925 = 3478**.",
+  "usage": {
+   "prompt_tokens": 62504,
+   "completion_tokens": 243,
+   "total_tokens": 62747,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 185
+   }
+  },
+  "seconds": 6.98,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are:\n\n111 [t0007], 185 [t0026], 222 [t0036], 296 [t0055], 481 [t0104], 555 [t0124], 740 [t0173], 777 [t0182], 814 [t0192], 851 [t0202], 888 [t0211], 925 [t0221].\n\nTotal:\n\n**6845**",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 1055,
+   "total_tokens": 63962,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 957
+   }
+  },
+  "seconds": 22.7,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62502,
+   "completion_tokens": 6000,
+   "total_tokens": 68502,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 45.56,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6 ([t0032], [t0183], [t0186], [t0190], [t0206], [t0219])",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 2890,
+   "total_tokens": 65830,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2857
+   }
+  },
+  "seconds": 20.34,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "5 (t0202: 1, t0204: 3, t0214: 1).",
+  "usage": {
+   "prompt_tokens": 62515,
+   "completion_tokens": 2185,
+   "total_tokens": 64700,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2160
+   }
+  },
+  "seconds": 43.57,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "6\n\nOccurrences: 1 in `docs/en/docs/advanced/advanced-dependencies.md` (the section heading), 1 in `docs/en/docs/advanced/security/http-basic-auth.md`, 3 in `docs/en/docs/advanced/security/oauth2-scopes.md`, and 1 in `docs/en/docs/advanced/websockets.md`.\n\nNote: this counts the history fragments available to me; the retrieved history is explicitly partial, so I can only report on the files shown.",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 5872,
+   "total_tokens": 68083,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5766
+   }
+  },
+  "seconds": 36.12,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

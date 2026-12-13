@@ -1,0 +1,12 @@
+Context Fidelity Test: credits
+
+FastAPI (https://github.com/fastapi/fastapi), MIT license, Copyright (c) 2018 Sebastián Ramírez.
+The bundled scenarios in scenarios/ are generated from FastAPI at commit
+db70c3c1a3369c2a0ae26ceb92239abaf305e17b (scripts/build_seed_scenario.py). The real session in
+examples/real-session/ is a Claude Code run that audited FastAPI at commit
+a11076c7e22a1d756f3641e7e4a8d8b4b886b229. The FastAPI text inside those files keeps its
+original MIT license. The audit notes planted in the scenarios are synthetic.
+
+Delta debugging: A. Zeller and R. Hildebrandt, "Simplifying and Isolating Failure-Inducing
+Input", IEEE Transactions on Software Engineering, 2002. The `locate` command applies the
+idea with "does the answer survive" as the test. No code was taken from that work.

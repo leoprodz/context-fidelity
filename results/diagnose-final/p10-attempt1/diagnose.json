@@ -1,0 +1,54 @@
+{
+ "question": "Across all the files you read, how many times does the exact word `HTTPException` appear? Case-sensitive; count only standalone occurrences, not inside longer names such as `StarletteHTTPException`. Give the exact number.",
+ "expect": "47",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 229,
+ "estimated_tokens": 363489,
+ "arms": {
+  "Full": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "I can't verify an exact count programmatically in this session, so I can't honestly guarantee a precise number. Counting by hand, case-sensitively, as a standalone token (so `StarletteHTTPException` is excluded), I found **46** occurrences of `HTTPException`, spread over 11 documents:\n\n- Advanced dependencies (de [t0037] / en [t0181]): 1 + 1\n- HTTP Basic Auth (de [t0057] / en [t0202]): 1 + 1\n- OAuth2 scopes (de [t0060] / en [t0204]): 3 + 3\n- WebSockets (de [t0070] / en [t0214]): 1 + 1\n- Dependencies with `yield` (de [t0125]): 11\n- Handling errors (de [t0134]): 22\n- Simple OAuth2 (de [t0158]): 1\n\nI'd treat 46 as a best-effort count rather than a verified exact figure.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 408582,
+     "seconds": 227.96
+    }
+   ],
+   "errors": [
+    "The read operation timed out",
+    "The read operation timed out"
+   ]
+  },
+  "Compaction": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [],
+   "errors": [
+    "[Errno 60] Operation timed out",
+    "<urlopen error [Errno 51] Network is unreachable>",
+    "<urlopen error [Errno 51] Network is unreachable>"
+   ]
+  },
+  "Retrieval": {
+   "passes": 0,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [],
+   "errors": [
+    "<urlopen error [Errno 51] Network is unreachable>",
+    "<urlopen error [Errno 51] Network is unreachable>",
+    "<urlopen error [Errno 51] Network is unreachable>"
+   ]
+  }
+ },
+ "verdict_key": null,
+ "verdict": null
+}

@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The two retry-budget notes in the history are 59 ([t0220], in `benchmarks.md`) and 60 ([t0224], in `docker.md`).\n\n59 + 60 = **119**.",
+  "usage": {
+   "prompt_tokens": 12919,
+   "completion_tokens": 382,
+   "total_tokens": 13301,
+   "prompt_tokens_details": {
+    "cached_tokens": 12800
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 334
+   }
+  },
+  "seconds": 4.74,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes visible in the history are:\n\n- 9 ([t0034])\n- 51 ([t0190])\n- 57 ([t0213])\n\nExact total: **117**.\n\nOther retry-budget notes may exist in parts of the history that weren't retrieved, so this total covers only the fragments shown.",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 431,
+   "total_tokens": 16234,
+   "prompt_tokens_details": {
+    "cached_tokens": 15744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 359
+   }
+  },
+  "seconds": 2.83,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

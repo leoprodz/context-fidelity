@@ -1,0 +1,7 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+NO VERDICT: 1 call(s) failed, first: The read operation timed out
+arm         passes  answers                                                                                               tokens in               seconds
+Full        3/3     ok: 6 parámetros como máximo (si, ok: Seis (6) parámetros como máx, ok: 6, not counting `self` or `c  398790, 398790, 398790  8, 2, 4
+Compaction  2/3     ok: 6. Rule 3 of the house rules, ok: Six parameters. Rule 3 of th (1 ERROR)                          76817, 76817            5, 6
+Retrieval   3/3     ok: Six (6), not counting `self`, ok: 6 parámetros como máximo (si, ok: 6 parameters (not counting `  60194, 60194, 60194     4, 4, 2
+exit 1

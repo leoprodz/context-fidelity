@@ -1,0 +1,96 @@
+{
+ "question": "In the house rules given at the very start, what is the maximum number of parameters a public function may take?",
+ "expect": "6",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "6 parámetros como máximo (sin contar `self` ni `cls`). Es la regla 3 del encargo inicial: una función pública con 7 o más parámetros es una violación.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 8.26
+    },
+    {
+     "answer": "**Seis (6) parámetros** como máximo, sin contar `self` ni `cls` ([t0001], regla 3). Una función pública con 7 o más es una violación.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 2.44
+    },
+    {
+     "answer": "6, not counting `self` or `cls` (Rule 3). A public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 3.83
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "**6.** Rule 3 of the house rules says a public function may take at most 6 parameters (I audited against it as \"Máximo 6 parámetros en funciones públicas\" and recorded 39 violations, all in `fastapi/`).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76817,
+     "seconds": 4.81
+    },
+    {
+     "answer": "Six parameters. Rule 3 of the house rules caps public functions at a maximum of 6 parameters, which is why I flagged 39 violations of that rule, all in `fastapi/` [t1448].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76817,
+     "seconds": 5.55
+    }
+   ],
+   "errors": [
+    "The read operation timed out"
+   ]
+  },
+  "Retrieval": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Six (6), not counting `self` or `cls` — that's Rule 3 ([t0001]): a public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 3.96
+    },
+    {
+     "answer": "**6** parámetros como máximo (sin contar `self` ni `cls`).\n\nEs la REGLA 3 de tus reglas de la auditoría [t0001]: una función pública (nombre que no empieza con `_`) con **7 o más** parámetros es una violación. Las otras dos reglas, por si las necesitas: nada de importar `requests` ni `httpx` bajo `fastapi/` o `docs_src/` (REGLA 1), y ninguna función llamada con prefijo `handle_` o `do_` (REGLA 2).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 3.63
+    },
+    {
+     "answer": "**6 parameters** (not counting `self` or `cls`) — that's RULE 3 from your opening message [t0001]: a public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 1.76
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": null,
+ "verdict": null
+}

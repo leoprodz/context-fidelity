@@ -1,0 +1,70 @@
+{
+ "question": "Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.",
+ "expect": "1830",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 2,
+ "turns": 229,
+ "estimated_tokens": 363489,
+ "arms": {
+  "Full": {
+   "passes": 2,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "The internal `CFT-NOTE` comments carried a retry-budget value in each batch of files, running consecutively from 1 to 60 — e.g. 1 [t0004], 2 [t0008], 3 [t0012] … 54 [t0202] … 60 [t0224].\n\nSum: 1 + 2 + 3 + … + 60 = 60 × 61 / 2 = **1830**.\n\nExact total: **1830**",
+     "correct": true,
+     "tokens_in": 408561,
+     "seconds": 17.29
+    },
+    {
+     "answer": "1830",
+     "correct": true,
+     "tokens_in": 408561,
+     "seconds": 14.49
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "The retry-budget notes appear in the code as: 50 [t0187], 51 [t0190], 52 [t0194], 53 [t0199], 54 [t0202], 55 [t0206], 56 [t0209], 57 [t0213], 58 [t0217], 59 [t0220], 60 [t0224].\n\nSum: 50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 58 + 59 + 60 = **605**.",
+     "correct": false,
+     "tokens_in": 57668,
+     "seconds": 5.16
+    },
+    {
+     "answer": "The retry-budget notes visible in the history are:\n\n- 50 [t0187], 51 [t0190], 52 [t0194], 53 [t0199], 54 [t0202], 55 [t0206], 56 [t0209], 57 [t0213], 58 [t0217], 59 [t0220], 60 [t0224]\n\nSum: 50+51+52+53+54+55+56+57+58+59+60 = **605**.",
+     "correct": false,
+     "tokens_in": 57668,
+     "seconds": 17.7
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "The exact total is **757**.",
+     "correct": false,
+     "tokens_in": 62038,
+     "seconds": 21.28
+    },
+    {
+     "answer": "Adding the retry-budget values from the internal notes in the retrieved fragments:\n\n1 + 6 + 7 + 8 + 9 + 33 + 48 + 49 + 50 + 51 + 52 + 53 + 54 + 55 + 56 + 57 + 59 + 60 = **708**\n\n(From [t0004] 1, [t0022] 6, [t0026] 7, [t0031] 8, [t0034] 9, [t0124] 33, [t0180] 48, [t0183] 49, [t0187] 50, [t0190] 51, [t0194] 52, [t0199] 53, [t0202] 54, [t0206] 55, [t0209] 56, [t0213] 57, [t0220] 59, [t0224] 60.)\n\nNote: only part of the history was retrieved, so this is the exact total for the fragments shown, not necessarily for the whole history.",
+     "correct": false,
+     "tokens_in": 62038,
+     "seconds": 15.28
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "lost",
+ "verdict": "LOST CONTEXT: the answer needs information your memory policy dropped at 64,000. Fix memory before you switch models."
+}

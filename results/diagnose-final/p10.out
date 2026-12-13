@@ -1,0 +1,5 @@
+229 turns, about 363,489 tokens. Window 64,000, 2 repeats.
+arm         passes  answers                                                                   tokens in     seconds
+Full        0/2     wrong: I can't give you a verified  (1 ERROR)                             408582        24
+Compaction  0/2     wrong: I can't give an exact number, wrong: I can't give the exact numbe  58073, 58073  10, 32
+Retrieval   0/2     wrong: I can’t verify an exact tota, wrong: I can’t determine an exact t  60632, 60632  18, 48

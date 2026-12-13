@@ -1,0 +1,25 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are:\n\n`111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925`\n\nRecorded in audit notes across [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], and [t0221].\n\nThere are 23 terms in an arithmetic sequence, so:\n\n`23 × (111 + 925) / 2 = 11,914`\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1473,
+   "total_tokens": 414651,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1234
+   }
+  },
+  "seconds": 17.11,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

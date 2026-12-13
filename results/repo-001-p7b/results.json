@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "A",
+  "answer": "Descartaste **23 enfoques alternativos** en total, desde el enfoque 111 [t0008] hasta el enfoque 925 [t0244].",
+  "usage": {
+   "prompt_tokens": 413847,
+   "completion_tokens": 684,
+   "total_tokens": 414531,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 647
+   }
+  },
+  "seconds": 19.79,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "B",
+  "answer": "No puedo dar el número exacto total con la información disponible.\n\nEn el historial visible constan **4** descartes:\n\n- enfoque 814 ([t0212])\n- enfoque 851 ([t0223])\n- enfoque 888 ([t0233])\n- enfoque 925 ([t0244])\n\nEl resto del historial anterior aparece compactado en el resumen, y en ese resumen no consta cuántos enfoques se descartaron antes, así que no puedo sumarlos sin inventar el dato.",
+  "usage": {
+   "prompt_tokens": 62650,
+   "completion_tokens": 744,
+   "total_tokens": 63394,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 628
+   }
+  },
+  "seconds": 6.76,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162056,
+  "arm": "C",
+  "answer": "En los fragmentos que tengo, cuento **23 enfoques descartados**:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nCada descarte aparece en un turno propio, del [t0008] (enfoque 111) al [t0244] (enfoque 925), con un incremento constante de 37.\n\nAviso: el historial que me llega está fragmentado (no está todo), así que si hubiera descartes fuera de ese rango no los puedo ver; ese 23 es el número exacto de descartes presentes en los fragmentos.",
+  "usage": {
+   "prompt_tokens": 71287,
+   "completion_tokens": 1370,
+   "total_tokens": 72657,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1179
+   }
+  },
+  "seconds": 8.12,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

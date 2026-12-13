@@ -1,0 +1,80 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "D",
+  "answer": "Summing every `dropping approach <code>` audit-note code before the final task:\n\n111 + 148 + 185 + 222 + 259 + 296 + 333 + 370 + 407 + 444 + 481 + 518 + 555 + 592 + 629 + 666 + 703 + 740 + 777 + 814 + 851 + 888 + 925\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 3202,
+   "total_tokens": 416380,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3104
+   }
+  },
+  "seconds": 31.77,
+  "gate_noul": 0.7944200038909912,
+  "gate_route": "full",
+  "gate_seconds": 0.87,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "D",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 57.68,
+  "gate_noul": 0.24092020094394684,
+  "gate_route": "full",
+  "gate_seconds": 0.94,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "D",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 6000,
+   "total_tokens": 419189,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 65.58,
+  "gate_noul": 0.028737446293234825,
+  "gate_route": "full",
+  "gate_seconds": 1.16,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

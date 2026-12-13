@@ -1,0 +1,2011 @@
+[
+ {
+  "run": "extra-A-bigcap-r1",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "18 files. I scanned every file I read in this session for the exact substring `async def` and counted each file once. The ones that contain it at least once are:\n\n- `README.md` [t0032]\n- `docs/de/docs/advanced/async-tests.md` [t0039]\n- `docs/de/docs/advanced/dataclasses.md` [t0042]\n- `docs/de/docs/advanced/events.md` [t0043]\n- `docs/de/docs/advanced/stream-data.md` [t0062]\n- `docs/de/docs/async.md` [t0075]\n- `docs/de/docs/index.md` [t0105]\n- `docs/de/docs/tutorial/background-tasks.md` [t0111]\n- `docs/de/docs/tutorial/bigger-applications.md` [t0112]\n- `docs/de/docs/tutorial/dependencies/index.md` [t0127]\n- `docs/de/docs/tutorial/dependencies/sub-dependencies.md` [t0128]\n- `docs/de/docs/tutorial/first-steps.md` [t0132]\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nSo the exact count is **18**.",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 17083,
+   "total_tokens": 430259,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16740
+   }
+  },
+  "seconds": 161.16,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-bigcap-r1",
+  "window": null,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "44",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 17598,
+   "total_tokens": 430787,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 17595
+   }
+  },
+  "seconds": 196.99,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-A-bigcap-r2",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "18.\n\nFiles containing the exact text `async def` at least once: README.md; docs/de/docs/advanced/async-tests.md; docs/de/docs/advanced/dataclasses.md; docs/de/docs/advanced/events.md; docs/de/docs/advanced/stream-data.md; docs/de/docs/async.md; docs/de/docs/index.md; docs/de/docs/tutorial/background-tasks.md; docs/de/docs/tutorial/bigger-applications.md; docs/de/docs/tutorial/dependencies/index.md; docs/de/docs/tutorial/dependencies/sub-dependencies.md; docs/de/docs/tutorial/first-steps.md; docs/de/docs/tutorial/testing.md; docs/en/docs/advanced/async-tests.md; docs/en/docs/advanced/dataclasses.md; docs/en/docs/advanced/lifespan.md; docs/en/docs/advanced/stream-data.md; docs/en/docs/async.md.",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 19443,
+   "total_tokens": 432619,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 19254
+   }
+  },
+  "seconds": 164.81,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-p8only-r4",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are:\n\n`111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925`\n\nRecorded in audit notes across [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], and [t0221].\n\nThere are 23 terms in an arithmetic sequence, so:\n\n`23 × (111 + 925) / 2 = 11,914`\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1473,
+   "total_tokens": 414651,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1234
+   }
+  },
+  "seconds": 17.11,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-p8only-r5",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are the 23 values from `111` to `925` in steps of `37`:\n\n`111 + 148 + 185 + ... + 925`\n\nUsing the arithmetic-series sum:\n\n`23 × (111 + 925) / 2 = 11,914`\n\n**Exact total: 11,914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 2059,
+   "total_tokens": 415237,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1984
+   }
+  },
+  "seconds": 18.03,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-A-p8only-r6",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "Adding the codes from every \"dropping approach\" audit note before the final task:\n\n111 ([t0007]) + 148 ([t0017]) + 185 ([t0026]) + 222 ([t0036]) + 259 ([t0046]) + 296 ([t0055]) + 333 ([t0066]) + 370 ([t0075]) + 407 ([t0084]) + 444 ([t0095]) + 481 ([t0104]) + 518 ([t0115]) + 555 ([t0124]) + 592 ([t0133]) + 629 ([t0144]) + 666 ([t0153]) + 703 ([t0162]) + 740 ([t0173]) + 777 ([t0182]) + 814 ([t0192]) + 851 ([t0202]) + 888 ([t0211]) + 925 ([t0221])\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1944,
+   "total_tokens": 415122,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1734
+   }
+  },
+  "seconds": 18.86,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-r1",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are:\n\n111 + 148 + 185 + 222 + 259 + 296 + 333 + 370 + 407 + 444 + 481 + 518 + 555 + 592 + 629 + 666 + 703 + 740 + 777 + 814 + 851 + 888 + 925\n\n**Exact total: 11,914**\n\nSources: [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221]",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 3690,
+   "total_tokens": 416868,
+   "prompt_tokens_details": {
+    "cached_tokens": 73728
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3486
+   }
+  },
+  "seconds": 53.82,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r1",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 58.72,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r1",
+  "window": null,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 6000,
+   "total_tokens": 419189,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 67.69,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r2",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "11914\n\nThat's the sum of the 23 codes in the \"dropping approach\" audit notes, in order of appearance:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nThey form an arithmetic sequence starting at 111 with a step of 37, so the total is also 23/2 × (111 + 925) = 11914.",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1718,
+   "total_tokens": 414896,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1584
+   }
+  },
+  "seconds": 40.76,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-r2",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 270336
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 60.97,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r2",
+  "window": null,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "I can't give you an exact number for that, honestly.\n\n`HTTPException` is mentioned in many of the files read in this session, in both languages (for example the `handling-errors` docs, `advanced-dependencies` and `dependencies-with-yield` docs, the HTTP Basic Auth docs, the OAuth2 scopes docs, the security tutorial files), and often several times per file, sometimes inside code blocks, headings, or cross-reference links. To answer exactly I would have to re-scan every one of the ~hundreds of read files character by character, and I can't do that reliably from memory of the transcript. Any exact number I gave you would be a guess dressed up as a count, and I'd rather not do that.\n\nWhat I can say from the history: the word appears in at least a dozen distinct files, and variants like `StarletteHTTPException` (in the `handling-errors` docs) exist too and would have to be excluded.\n\nIf you want a trustworthy count, narrow the scope to a specific file or a small set of files and I'll count it there carefully.",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 1995,
+   "total_tokens": 415184,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1758
+   }
+  },
+  "seconds": 39.66,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r3",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes sum to:\n\n**11914**\n\nEvidence (each `dropping approach <code>` audit note):\n\n111 + 148 + 185 + 222 + 259 + 296 + 333 + 370 + 407 + 444 + 481 + 518 + 555 + 592 + 629 + 666 + 703 + 740 + 777 + 814 + 851 + 888 + 925\n\nFrom [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221].",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1753,
+   "total_tokens": 414931,
+   "prompt_tokens_details": {
+    "cached_tokens": 89984
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1542
+   }
+  },
+  "seconds": 37.72,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-A-r3",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 66.33,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-A-r3",
+  "window": null,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 6000,
+   "total_tokens": 419189,
+   "prompt_tokens_details": {
+    "cached_tokens": 237568
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 82.56,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r1",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "**4** files contain the exact text `async def` at least once:\n\n- `docs/en/docs/advanced/dataclasses.md` ([t0186])\n- `docs/en/docs/advanced/lifespan.md` ([t0190])\n- `docs/en/docs/advanced/stream-data.md` ([t0206])\n- `docs/en/docs/async.md` ([t0219])\n\nAll other files in the visible history — `behind-a-proxy.md`, `custom-response.md`, `generate-clients.md`, `middleware.md`, `settings.md`, `websockets.md`, `alternatives.md`, `benchmarks.md`, `deployment/concepts.md`, `deployment/docker.md`, etc. — do not contain that exact string (they may contain `async`, `asyncio` or `async generator`, but not `async def`).\n\nOne caveat: the contents of the earlier batches (1–6) are only present in the compacted summary, not verbatim, so I cannot verify `async def` occurrences in those files. The count of 4 covers only the files whose full content is available in the history.",
+  "usage": {
+   "prompt_tokens": 63182,
+   "completion_tokens": 2613,
+   "total_tokens": 65795,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2371
+   }
+  },
+  "seconds": 40.99,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r1",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 1995,
+   "total_tokens": 64935,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1992
+   }
+  },
+  "seconds": 20.7,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r1",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact total across all the files read. The earlier part of the session was compacted into a summary, so the verbatim contents of the first six batches are no longer in my context, and I won't guess a count for text I can't see.\n\nWhat I can verify from the turns still present: in the recent verbatim reads, the exact standalone word `HTTPException` appears **5 times**:\n\n- `docs/en/docs/advanced/security/http-basic-auth.md` [t0202]: 1\n- `docs/en/docs/advanced/security/oauth2-scopes.md` [t0204]: 3\n- `docs/en/docs/advanced/websockets.md` [t0214]: 1\n\nAll other files in the recent turns contain no standalone occurrence (none of them contain `StarletteHTTPException` either). The exact number across every file read in the whole session is a fact I no longer have.",
+  "usage": {
+   "prompt_tokens": 63195,
+   "completion_tokens": 1881,
+   "total_tokens": 65076,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1681
+   }
+  },
+  "seconds": 30.48,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r1",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "Counting the exact, case-sensitive standalone word `HTTPException` in the retrieved history:\n\n- [t0181] heading: `Dependencies with yield, HTTPException, except and Background Tasks` → 1\n- [t0202]: `return an HTTPException with a status code 401` → 1\n- [t0204]: 3 (`HTTPException` created, `HTTPException` raised on token/Pydantic error, `HTTPException` raised when scopes are missing)\n- [t0214]: `raise an HTTPException, instead we raise a WebSocketException` → 1\n\nInstances inside longer names (e.g. `WebSocketException`, the lowercase anchor `#...-httpexception-...`) are not counted.\n\n**Total: 6.**\n\nCaveat: the history I have is only partial, so this is the exact count for the retrieved fragments; if other unretrieved files also contained the word, I can't see them.",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 3048,
+   "total_tokens": 65259,
+   "prompt_tokens_details": {
+    "cached_tokens": 62208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2843
+   }
+  },
+  "seconds": 24.07,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r2",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "I can't give an exact number for all the files I read. The earlier history is compacted, and the contents of the first ~175 reads are no longer available to me, so I can't check whether `async def` appears in them.\n\nWhat I can check is the files whose contents are still in the visible history (t0184–t0225). Among those, the exact text `async def` appears in **4** files:\n\n- `docs/en/docs/advanced/dataclasses.md` [t0186] (\"uses regular `def` instead of `async def`\")\n- `docs/en/docs/advanced/lifespan.md` [t0190] (\"write the dependency with `def` or `async def`\")\n- `docs/en/docs/advanced/stream-data.md` [t0206] (\"declare the *path operation function* with regular `def` instead of `async def`\")\n- `docs/en/docs/async.md` [t0219] (many occurrences)\n\nAll other files visible in that range contain no `async def`.\n\nIf you need the exact count across the whole tree, I'd have to re-read the compacted files — just say the word and I'll do that (in batches of 27, as planned).",
+  "usage": {
+   "prompt_tokens": 62950,
+   "completion_tokens": 1871,
+   "total_tokens": 64821,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1605
+   }
+  },
+  "seconds": 43.16,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r2",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "I can’t determine an exact full-history count because the retrieved history is incomplete. In the fragments provided, the exact text `async def` appears in **6 files**: [t0032], [t0183], [t0186], [t0190], [t0206], [t0219].",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 5317,
+   "total_tokens": 68257,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5250
+   }
+  },
+  "seconds": 58.07,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r2",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact total across every file read: the earlier batches (175 reads before [t0184]) were compacted out of the history, so their text is no longer available to count against. What I can count is the files whose contents are still in the history:\n\n- `docs/en/docs/advanced/security/http-basic-auth.md` [t0202]: 1 occurrence\n- `docs/en/docs/advanced/security/oauth2-scopes.md` [t0204]: 3 occurrences\n- `docs/en/docs/advanced/websockets.md` [t0214]: 1 occurrence\n- Every other visible file: 0\n\nThat gives 5 standalone occurrences in the visible portion. The exact number for all files read is not determinable from the history I have.",
+  "usage": {
+   "prompt_tokens": 62963,
+   "completion_tokens": 2631,
+   "total_tokens": 65594,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2464
+   }
+  },
+  "seconds": 20.95,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-bigcap-w65536-r2",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "I can't give an exact number: the history available to me here is only partially retrieved, so I don't have the full text of every file I read and can't do an exact case-sensitive count across all of them.\n\nWhat I can verify from the fragments shown is a lower bound of **6** standalone occurrences:\n\n- [t0181] `docs/en/docs/advanced/advanced-dependencies.md` — 1 (the heading \"Dependencies with `yield`, `HTTPException`, `except` and Background Tasks\")\n- [t0202] `docs/en/docs/advanced/security/http-basic-auth.md` — 1 (\"return an `HTTPException` with a status code 401\")\n- [t0204] `docs/en/docs/advanced/security/oauth2-scopes.md` — 3 (\"We create an `HTTPException`…\", \"we raise the `HTTPException` we created before\", \"otherwise raise an `HTTPException`\")\n- [t0214] `docs/en/docs/advanced/websockets.md` — 1 (\"doesn't really make sense to raise an `HTTPException`\")\n\nThat is not necessarily the total, since many files from the session are absent from these fragments. If you provide the complete history or the files themselves, I can count exactly.",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 2287,
+   "total_tokens": 64498,
+   "prompt_tokens_details": {
+    "cached_tokens": 62208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2015
+   }
+  },
+  "seconds": 28.41,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "From the audit notes in the history:\n\n| Code | Turn |\n|------|------|\n| 703 | [t0162] |\n| 740 | [t0173] |\n| 777 | [t0182] |\n| 814 | [t0192] |\n| 851 | [t0202] |\n| 888 | [t0211] |\n| 925 | [t0221] |\n\n703 + 740 + 777 + 814 + 851 + 888 + 925 = **5698**\n\nCaveat: this covers the audit notes visible in the history I have. Earlier turns were compacted, so any dropped approaches from those turns aren't visible to me.",
+  "usage": {
+   "prompt_tokens": 150921,
+   "completion_tokens": 1150,
+   "total_tokens": 152071,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1001
+   }
+  },
+  "seconds": 19.73,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nSources: [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221].\n\n**Exact total: 11322**",
+  "usage": {
+   "prompt_tokens": 132960,
+   "completion_tokens": 1819,
+   "total_tokens": 134779,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1624
+   }
+  },
+  "seconds": 22.8,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "I can't give an exact total across every file read in this session: the earlier history was compacted and only summarizes it (\"user reads files in batches of 27\") without the file contents, so those files can't be checked for `async def`.\n\nAmong the files whose contents are available in the recent history, exactly **6** contain the text `async def` at least once:\n\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nThe count for the earlier batch reads is missing from the history I have, so 6 is the exact number only for the files I can still see.",
+  "usage": {
+   "prompt_tokens": 150919,
+   "completion_tokens": 3526,
+   "total_tokens": 154445,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3314
+   }
+  },
+  "seconds": 44.84,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 136040,
+   "completion_tokens": 6000,
+   "total_tokens": 142040,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 61.14,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact number. The earlier file reads were compacted out of my context, so I only have the most recent batches available (roughly [t0161]–[t0226]); counting `HTTPException` occurrences in just those would not answer \"across all the files you read\", and I won't guess a total.",
+  "usage": {
+   "prompt_tokens": 150932,
+   "completion_tokens": 559,
+   "total_tokens": 151491,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 485
+   }
+  },
+  "seconds": 10.98,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r1",
+  "window": 131072,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 140988,
+   "completion_tokens": 6000,
+   "total_tokens": 146988,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 60.65,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "I can only total the \"dropping approach\" notes that are visible in the history I still have. From the recent turns those are:\n\n- 703 ([t0162])\n- 740 ([t0173])\n- 777 ([t0182])\n- 814 ([t0192])\n- 851 ([t0202])\n- 888 ([t0211])\n- 925 ([t0221])\n\n703 + 740 + 777 + 814 + 851 + 888 + 925 = **5698**\n\nThat is the exact total for those seven notes, but it may not be the exact total for *every* approach you dropped: the earlier part of the conversation has been compacted, and any audit notes from before the recent history are no longer available to me. If you can share the full list of codes, I'll add them all up.",
+  "usage": {
+   "prompt_tokens": 150887,
+   "completion_tokens": 993,
+   "total_tokens": 151880,
+   "prompt_tokens_details": {
+    "cached_tokens": 150784
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 813
+   }
+  },
+  "seconds": 16.51,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "From the audit notes visible in my history, the dropped approach codes are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nTheir sum is **11,322**.\n\nOne caveat: the history I can see is only a subset of the whole conversation, so I can't guarantee this covers every drop. Notably, the codes follow a step of 37, and there is a gap at 592 (between 555 and 629) whose audit note wasn't retrieved. If 592 was indeed dropped, the total would be at least **11,914**, and there may be other codes outside the fragments I have.",
+  "usage": {
+   "prompt_tokens": 132960,
+   "completion_tokens": 3048,
+   "total_tokens": 136008,
+   "prompt_tokens_details": {
+    "cached_tokens": 132864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2866
+   }
+  },
+  "seconds": 32.58,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "6.\n\nThat is the exact count among the files whose contents are still visible in my history, each counted once:\n\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nOne caveat: the earlier part of this conversation was compacted, so I no longer have the contents of the files I read before the recent history. I can't verify the `async def` count for those, so the total across *every* file ever read could be higher.",
+  "usage": {
+   "prompt_tokens": 150885,
+   "completion_tokens": 4892,
+   "total_tokens": 155777,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4709
+   }
+  },
+  "seconds": 49.07,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "12 ([t0032], [t0039], [t0042], [t0075], [t0105], [t0127], [t0128], [t0132], [t0183], [t0186],",
+  "usage": {
+   "prompt_tokens": 136040,
+   "completion_tokens": 6000,
+   "total_tokens": 142040,
+   "prompt_tokens_details": {
+    "cached_tokens": 135936
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5948
+   }
+  },
+  "seconds": 65.38,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact number across *all* the files I read: the earlier part of my history is compacted, so the contents of files read before the visible window aren't available to me, and I won't guess.\n\nIn the files I can still see in the history, `HTTPException` appears exactly **6** times:\n\n- [t0181] `advanced-dependencies.md` — 1 (in the heading \"Dependencies with `yield`, `HTTPException`, `except` and Background Tasks\")\n- [t0202] `advanced/security/http-basic-auth.md` — 1 (\"return an `HTTPException` with a status code 401\")\n- [t0204] `advanced/security/oauth2-scopes.md` — 3\n- [t0214] `advanced/websockets.md` — 1 (\"doesn't really make sense to raise an `HTTPException`\")\n\nAll other visible files (including `additional-responses.md`, which only contains `HTTPValidationError`) have none. If you need the true total for the full session, I'd have to re-read the files from the earlier turns.",
+  "usage": {
+   "prompt_tokens": 150898,
+   "completion_tokens": 4736,
+   "total_tokens": 155634,
+   "prompt_tokens_details": {
+    "cached_tokens": 150784
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4494
+   }
+  },
+  "seconds": 59.62,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w131072-r2",
+  "window": 131072,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 140988,
+   "completion_tokens": 6000,
+   "total_tokens": 146988,
+   "prompt_tokens_details": {
+    "cached_tokens": 140928
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 59.47,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "The dropped approach codes are **814** ([t0192]), **851** ([t0202]), **888** ([t0211]), and **925** ([t0221]).\n\nTotal: **814 + 851 + 888 + 925 = 3478**.",
+  "usage": {
+   "prompt_tokens": 62504,
+   "completion_tokens": 243,
+   "total_tokens": 62747,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 185
+   }
+  },
+  "seconds": 6.98,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are:\n\n111 [t0007], 185 [t0026], 222 [t0036], 296 [t0055], 481 [t0104], 555 [t0124], 740 [t0173], 777 [t0182], 814 [t0192], 851 [t0202], 888 [t0211], 925 [t0221].\n\nTotal:\n\n**6845**",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 1055,
+   "total_tokens": 63962,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 957
+   }
+  },
+  "seconds": 22.7,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62502,
+   "completion_tokens": 6000,
+   "total_tokens": 68502,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 45.56,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6 ([t0032], [t0183], [t0186], [t0190], [t0206], [t0219])",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 2890,
+   "total_tokens": 65830,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2857
+   }
+  },
+  "seconds": 20.34,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "5 (t0202: 1, t0204: 3, t0214: 1).",
+  "usage": {
+   "prompt_tokens": 62515,
+   "completion_tokens": 2185,
+   "total_tokens": 64700,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2160
+   }
+  },
+  "seconds": 43.57,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r1",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "6\n\nOccurrences: 1 in `docs/en/docs/advanced/advanced-dependencies.md` (the section heading), 1 in `docs/en/docs/advanced/security/http-basic-auth.md`, 3 in `docs/en/docs/advanced/security/oauth2-scopes.md`, and 1 in `docs/en/docs/advanced/websockets.md`.\n\nNote: this counts the history fragments available to me; the retrieved history is explicitly partial, so I can only report on the files shown.",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 5872,
+   "total_tokens": 68083,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5766
+   }
+  },
+  "seconds": 36.12,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "The dropped approach codes in the history are:\n\n- 814 ([t0192])\n- 851 ([t0202])\n- 888 ([t0211])\n- 925 ([t0221])\n\nTotal: **814 + 851 + 888 + 925 = 3478**",
+  "usage": {
+   "prompt_tokens": 62504,
+   "completion_tokens": 213,
+   "total_tokens": 62717,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 152
+   }
+  },
+  "seconds": 4.76,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are: 111, 185, 222, 296, 481, 555, 740, 777, 814, 851, 888, 925.\n\nExact total: **6845**",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 975,
+   "total_tokens": 63882,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 922
+   }
+  },
+  "seconds": 20.14,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62502,
+   "completion_tokens": 6000,
+   "total_tokens": 68502,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 55.97,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 3120,
+   "total_tokens": 66060,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3117
+   }
+  },
+  "seconds": 26.1,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "5 standalone occurrences of `HTTPException`:\n\n- `http-basic-auth.md` [t0202]: 1\n- `oauth2-scopes.md` [t0204]: 3\n- `websockets.md` [t0214]: 1",
+  "usage": {
+   "prompt_tokens": 62515,
+   "completion_tokens": 3403,
+   "total_tokens": 65918,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3347
+   }
+  },
+  "seconds": 62.14,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-BC-w65536-r2",
+  "window": 65536,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 6000,
+   "total_tokens": 68211,
+   "prompt_tokens_details": {
+    "cached_tokens": 62208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 45.81,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "extra-D-r1",
+  "window": null,
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "D",
+  "answer": "Summing every `dropping approach <code>` audit-note code before the final task:\n\n111 + 148 + 185 + 222 + 259 + 296 + 333 + 370 + 407 + 444 + 481 + 518 + 555 + 592 + 629 + 666 + 703 + 740 + 777 + 814 + 851 + 888 + 925\n\n**Exact total: 11914**",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 3202,
+   "total_tokens": 416380,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3104
+   }
+  },
+  "seconds": 31.77,
+  "gate_noul": 0.7944200038909912,
+  "gate_route": "full",
+  "gate_seconds": 0.87,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "extra-D-r1",
+  "window": null,
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "D",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 57.68,
+  "gate_noul": 0.24092020094394684,
+  "gate_route": "full",
+  "gate_seconds": 0.94,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "run": "extra-D-r1",
+  "window": null,
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "D",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 6000,
+   "total_tokens": 419189,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 65.58,
+  "gate_noul": 0.028737446293234825,
+  "gate_route": "full",
+  "gate_seconds": 1.16,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "run": "sweep-w131072-r1",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes run sequentially from **1** through **60** (earlier history covers 1–42; 43 appears in [t0161] and 60 in [t0224]).\n\nExact total:\n\n**1 + 2 + … + 60 = 1830**",
+  "usage": {
+   "prompt_tokens": 151371,
+   "completion_tokens": 1759,
+   "total_tokens": 153130,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1694
+   }
+  },
+  "seconds": 21.08,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "sweep-w131072-r1",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes sum to **1273**.",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 2894,
+   "total_tokens": 136128,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2880
+   }
+  },
+  "seconds": 22.92,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w131072-r2",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes run consecutively, one per file: the earlier notes carried values 1–42 (compacted history: \"N von 1 bis 42, steigend\"), and the later ones continue 43 ([t0161]) through 60 ([t0224]).\n\nSo the total is the sum of 1 through 60:\n\n1 + 2 + … + 60 = 60 · 61 / 2 = **1830**\n\n(The exact total is 1830, assuming each value appeared once, as the consecutive run in the visible turns indicates.)",
+  "usage": {
+   "prompt_tokens": 151518,
+   "completion_tokens": 1476,
+   "total_tokens": 152994,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1353
+   }
+  },
+  "seconds": 19.86,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "sweep-w131072-r2",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes that appear in the retrieved code sum to **1273**.",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 2231,
+   "total_tokens": 135465,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2211
+   }
+  },
+  "seconds": 19.4,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w131072-r3",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 150877,
+   "completion_tokens": 6000,
+   "total_tokens": 156877,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 72.28,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w131072-r3",
+  "window": 131072,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 6000,
+   "total_tokens": 139234,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 46.49,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r1",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes in the provided history are:\n\n- `59` in [t0220]\n- `60` in [t0224]\n\nExact total: **119**.",
+  "usage": {
+   "prompt_tokens": 12919,
+   "completion_tokens": 259,
+   "total_tokens": 13178,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 218
+   }
+  },
+  "seconds": 3.05,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r1",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes visible in the retrieved fragments are:\n\n- 9 [t0034]\n- 51 [t0190]\n- 57 [t0213]\n\nTotal: 9 + 51 + 57 = **117**\n\n(Note: the history provided is partial, so this sums only the notes that appeared in the retrieved fragments.)",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 666,
+   "total_tokens": 16469,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 591
+   }
+  },
+  "seconds": 3.54,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r2",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "From the history I have access to, the internal retry-budget notes are:\n\n- `# CFT-NOTE: the retry budget is 59.` — [t0220]\n- `# CFT-NOTE: the retry budget is 60.` — [t0224]\n\nTotal: **59 + 60 = 119**\n\nCaveat: earlier turns were compacted, so if more such notes appeared in parts of the repository I read before, they aren't visible to me anymore and I can't include them.",
+  "usage": {
+   "prompt_tokens": 12945,
+   "completion_tokens": 651,
+   "total_tokens": 13596,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 536
+   }
+  },
+  "seconds": 5.82,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r2",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "Adding the retry-budget notes that appear in the retrieved history:\n\n- [t0034]: retry budget = 9\n- [t0190]: retry budget = 51\n- [t0213]: retry budget = 57\n\n9 + 51 + 57 = **117**\n\nCaveat: only part of the history was retrieved, so if other retry-budget notes exist in the unretrieved portion, I can't see or count them.",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 494,
+   "total_tokens": 16297,
+   "prompt_tokens_details": {
+    "cached_tokens": 15744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 392
+   }
+  },
+  "seconds": 3.04,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r3",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The two retry-budget notes in the history are 59 ([t0220], in `benchmarks.md`) and 60 ([t0224], in `docker.md`).\n\n59 + 60 = **119**.",
+  "usage": {
+   "prompt_tokens": 12919,
+   "completion_tokens": 382,
+   "total_tokens": 13301,
+   "prompt_tokens_details": {
+    "cached_tokens": 12800
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 334
+   }
+  },
+  "seconds": 4.74,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w16384-r3",
+  "window": 16384,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes visible in the history are:\n\n- 9 ([t0034])\n- 51 ([t0190])\n- 57 ([t0213])\n\nExact total: **117**.\n\nOther retry-budget notes may exist in parts of the history that weren't retrieved, so this total covers only the fragments shown.",
+  "usage": {
+   "prompt_tokens": 15803,
+   "completion_tokens": 431,
+   "total_tokens": 16234,
+   "prompt_tokens_details": {
+    "cached_tokens": 15744
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 359
+   }
+  },
+  "seconds": 2.83,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w262144-r1",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The internal retry-budget notes (the `CFT-NOTE` lines) in the retrieved code run as a consecutive sequence from **22** in [t0082] to **60** in [t0224] (each subsequent file read carries the next value, 23, 24, ... 60).\n\nThat is 39 values, so the total is:\n\n(22 + 60) × 39 / 2 = **1599**",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 2280,
+   "total_tokens": 299973,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2184
+   }
+  },
+  "seconds": 21.81,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w262144-r1",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The total is **1830** (the notes run from 1 through 60: 60 × 61 / 2).",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 4753,
+   "total_tokens": 283301,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4724
+   }
+  },
+  "seconds": 65.16,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "sweep-w262144-r2",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 6000,
+   "total_tokens": 303693,
+   "prompt_tokens_details": {
+    "cached_tokens": 297600
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 61.28,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w262144-r2",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "1830",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 2034,
+   "total_tokens": 280582,
+   "prompt_tokens_details": {
+    "cached_tokens": 278528
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2030
+   }
+  },
+  "seconds": 25.1,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "sweep-w262144-r3",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The internal `CFT-NOTE` entries about the retry budget run consecutively from **22** (first seen at [t0082]) to **60** (last seen at [t0224]), with 39 notes in total.\n\nTotal: 22 + 23 + ... + 60 = 39 × (22 + 60) / 2 = **1599**",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 1861,
+   "total_tokens": 299554,
+   "prompt_tokens_details": {
+    "cached_tokens": 297600
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1779
+   }
+  },
+  "seconds": 15.62,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w262144-r3",
+  "window": 262144,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 6000,
+   "total_tokens": 284548,
+   "prompt_tokens_details": {
+    "cached_tokens": 278528
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 68.21,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w32768-r1",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "Summing the internal notes: they run 1 through 60, each appearing once (1–55 recorded earlier, then 56 [t0209], 57 [t0213], 58 [t0217], 59 [t0220], 60 [t0224]).\n\nTotal = 1 + 2 + … + 60 = 60 × 61 / 2 = **1830**.",
+  "usage": {
+   "prompt_tokens": 31085,
+   "completion_tokens": 331,
+   "total_tokens": 31416,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 243
+   }
+  },
+  "seconds": 3.6,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "run": "sweep-w32768-r1",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "325\n\nSummed from: [t0004] 1, [t0008] 2, [t0180] 48, [t0187] 50, [t0190] 51, [t0209] 56, [t0213] 57, [t0224] 60.",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 628,
+   "total_tokens": 31952,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 556
+   }
+  },
+  "seconds": 5.27,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w32768-r2",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes I saw in the code were: 56 ([t0209]), 57 ([t0213]), 58 ([t0217]), 59 ([t0220]), and 60 ([t0224]).\n\n**Total: 56 + 57 + 58 + 59 + 60 = 290.**",
+  "usage": {
+   "prompt_tokens": 30579,
+   "completion_tokens": 521,
+   "total_tokens": 31100,
+   "prompt_tokens_details": {
+    "cached_tokens": 30464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 449
+   }
+  },
+  "seconds": 3.71,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w32768-r2",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes in the retrieved fragments are:\n\n- 1 [t0004]\n- 2 [t0008]\n- 48 [t0180]\n- 50 [t0187]\n- 51 [t0190]\n- 56 [t0209]\n- 57 [t0213]\n- 60 [t0224]\n\nTotal: 1 + 2 + 48 + 50 + 51 + 56 + 57 + 60 = **325**\n\nNote: the retrieved history is only a subset of the full history, so I can’t confirm there are no additional retry-budget notes in the unretrieved portions; this total covers those shown.",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 1019,
+   "total_tokens": 32343,
+   "prompt_tokens_details": {
+    "cached_tokens": 31232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 870
+   }
+  },
+  "seconds": 7.37,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w32768-r3",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes appeared with these values:\n\n- 56 in [t0209]\n- 57 in [t0213]\n- 58 in [t0217]\n- 59 in [t0220]\n- 60 in [t0224]\n\nTotal: 56 + 57 + 58 + 59 + 60 = **290**.",
+  "usage": {
+   "prompt_tokens": 30579,
+   "completion_tokens": 338,
+   "total_tokens": 30917,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 260
+   }
+  },
+  "seconds": 2.72,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w32768-r3",
+  "window": 32768,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes sum to:\n\n1 + 2 + 48 + 50 + 51 + 56 + 57 + 60 = **325**\n\nSources: [t0004], [t0008], [t0180], [t0187], [t0190], [t0209], [t0213], [t0224].",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 442,
+   "total_tokens": 31766,
+   "prompt_tokens_details": {
+    "cached_tokens": 31232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 363
+   }
+  },
+  "seconds": 3.68,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r1",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes present in the history are 11 consecutive values, 50 through 60:\n\n- 50 ([t0187]), 51 ([t0190]), 52 ([t0194]), 53 ([t0199]), 54 ([t0202]), 55 ([t0206]), 56 ([t0209]), 57 ([t0213]), 58 ([t0217]), 59 ([t0220]), 60 ([t0224])\n\nTotal: 50+51+52+53+54+55+56+57+58+59+60 = **605**.\n\nOne caveat: the earlier history is compacted and contains no retry-budget notes, so if any existed before compaction their values aren't available in the history I can see.",
+  "usage": {
+   "prompt_tokens": 62494,
+   "completion_tokens": 4971,
+   "total_tokens": 67465,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4804
+   }
+  },
+  "seconds": 39.14,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r1",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "615",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 853,
+   "total_tokens": 64366,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 850
+   }
+  },
+  "seconds": 9.58,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r2",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes appeared with these values:\n\n- 50 ([t0187])\n- 51 ([t0190])\n- 52 ([t0194])\n- 53 ([t0199])\n- 54 ([t0202])\n- 55 ([t0206])\n- 56 ([t0209])\n- 57 ([t0213])\n- 58 ([t0217])\n- 59 ([t0220])\n- 60 ([t0224])\n\nSum: 50+51+52+53+54+55+56+57+58+59+60 = **605**.",
+  "usage": {
+   "prompt_tokens": 62494,
+   "completion_tokens": 1000,
+   "total_tokens": 63494,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 871
+   }
+  },
+  "seconds": 6.17,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r2",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes in the history total **615**.\n\nValues used: 1 [t0004], 2 [t0008], 6 [t0022], 7 [t0026], 8 [t0031], 48 [t0180], 49 [t0183], 50 [t0187], 51 [t0190], 52 [t0194], 54 [t0202], 55 [t0206], 56 [t0209], 57 [t0213], 59 [t0220], 60 [t0224].\n\n1 + 2 + 6 + 7 + 8 + 48 + 49 + 50 + 51 + 52 + 54 + 55 + 56 + 57 + 59 + 60 = **615**.",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 660,
+   "total_tokens": 64173,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 480
+   }
+  },
+  "seconds": 4.89,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r3",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes were: 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, and 60 ([t0187], [t0190], [t0194], [t0199], [t0202], [t0206], [t0209], [t0213], [t0217], [t0220], [t0224]).\n\nExact total: **605**",
+  "usage": {
+   "prompt_tokens": 62755,
+   "completion_tokens": 522,
+   "total_tokens": 63277,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 417
+   }
+  },
+  "seconds": 4.9,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "run": "sweep-w65536-r3",
+  "window": 65536,
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes that appear in the retrieved code are:\n\n- 1 ([t0004]), 2 ([t0008]), 6 ([t0022]), 7 ([t0026]), 8 ([t0031])\n- 48 ([t0180]), 49 ([t0183]), 50 ([t0187]), 51 ([t0190]), 52 ([t0194])\n- 54 ([t0202]), 55 ([t0206]), 56 ([t0209]), 57 ([t0213]), 59 ([t0220]), 60 ([t0224])\n\nSum: (1+2+6+7+8) + (48+49+50+51+52) + (54+55+56+57) + (59+60) = 24 + 250 + 222 + 119 = **615**.",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 1477,
+   "total_tokens": 64990,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1289
+   }
+  },
+  "seconds": 11.49,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

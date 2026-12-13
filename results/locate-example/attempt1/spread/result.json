@@ -1,0 +1,20 @@
+{
+ "question": "Add up the numeric codes of every approach I dropped before the final task (the codes in the 'dropping approach <code>' audit notes). Give the exact total.",
+ "expect": "13539",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 2,
+ "turns": 229,
+ "estimated_tokens": 363489,
+ "max_calls": 24,
+ "gate": {
+  "passes": 1,
+  "repeats": 2
+ },
+ "classification": "NOT A MEMORY PROBLEM",
+ "totals": {
+  "model_calls": 2,
+  "tokens_in": 817142,
+  "seconds": 46.5
+ }
+}

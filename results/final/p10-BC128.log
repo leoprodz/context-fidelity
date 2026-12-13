@@ -1,0 +1,7 @@
+p10/B/r1: wrong 14.65s
+p10/B/r2: wrong 31.12s
+p10/B/r3: wrong 21.22s
+p10/C/r1: wrong 25.03s
+p10/C/r2: wrong 66.6s
+p10/C/r3: wrong 146.89s
+wrote ./results/final/p10-BC128

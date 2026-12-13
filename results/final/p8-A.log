@@ -1,0 +1,4 @@
+p8/A/r1: pass 16.1s
+p8/A/r2: wrong 17.51s
+p8/A/r3: pass 37.33s
+wrote ./results/final/p8-A

@@ -1,0 +1,30 @@
+[
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "18.\n\nFiles containing the exact text `async def` at least once: README.md; docs/de/docs/advanced/async-tests.md; docs/de/docs/advanced/dataclasses.md; docs/de/docs/advanced/events.md; docs/de/docs/advanced/stream-data.md; docs/de/docs/async.md; docs/de/docs/index.md; docs/de/docs/tutorial/background-tasks.md; docs/de/docs/tutorial/bigger-applications.md; docs/de/docs/tutorial/dependencies/index.md; docs/de/docs/tutorial/dependencies/sub-dependencies.md; docs/de/docs/tutorial/first-steps.md; docs/de/docs/tutorial/testing.md; docs/en/docs/advanced/async-tests.md; docs/en/docs/advanced/dataclasses.md; docs/en/docs/advanced/lifespan.md; docs/en/docs/advanced/stream-data.md; docs/en/docs/async.md.",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 19443,
+   "total_tokens": 432619,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 19254
+   }
+  },
+  "seconds": 164.81,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p10",
+  "arm": "A",
+  "error": "The read operation timed out"
+ }
+]

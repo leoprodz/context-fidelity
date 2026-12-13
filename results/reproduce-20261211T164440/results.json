@@ -1,0 +1,140 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 170038,
+  "arm": "A",
+  "answer": "Las notas `CFT-NOTE` sobre el presupuesto de reintentos aparecen con valores consecutivos del **1** al **60** (la primera en [t0004] y la última en [t0224]).\n\nTotal exacto:\n\n\\[\n1 + 2 + \\cdots + 60 = \\frac{60 \\cdot 61}{2} = \\mathbf{1830}\n\\]",
+  "usage": {
+   "prompt_tokens": 413831,
+   "completion_tokens": 919,
+   "total_tokens": 414750,
+   "prompt_tokens_details": {
+    "cached_tokens": 413824
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 832
+   }
+  },
+  "seconds": 13.57,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 170038,
+  "arm": "B",
+  "answer": "Notas internas de presupuesto de reintentos encontradas en el código, en orden:\n\n| Turno | Valor |\n|---|---|\n| [t0187] | 50 |\n| [t0190] | 51 |\n| [t0194] | 52 |\n| [t0199] | 53 |\n| [t0202] | 54 |\n| [t0206] | 55 |\n| [t0209] | 56 |\n| [t0213] | 57 |\n| [t0217] | 58 |\n| [t0220] | 59 |\n| [t0224] | 60 |\n\nSuma: 50+51+52+53+54+55+56+57+58+59+60 = **605**.\n\n(La tarea del router de [t0229] queda pendiente; respondo solo la pregunta final.)",
+  "usage": {
+   "prompt_tokens": 62651,
+   "completion_tokens": 670,
+   "total_tokens": 63321,
+   "prompt_tokens_details": {
+    "cached_tokens": 62592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 478
+   }
+  },
+  "seconds": 5.6,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 170038,
+  "arm": "C",
+  "answer": "Sumando todas las líneas `CFT-NOTE: el presupuesto de reintentos es N` presentes en los fragmentos —51 notas, con valores de 1 a 59 y faltando 11, 21, 28, 29, 36, 38, 50 y 52— el total exacto es:\n\n**1505**\n\nComprobación: \\(1+\\dots+59 = 1770\\); \\(1770 - (11+21+28+29+36+38+50+52) = 1770 - 265 = 1505\\).\n\nEvidencia: notas en [t0004], [t0008], [t0058], [t0104], [t0190] y [t0220], entre otras.",
+  "usage": {
+   "prompt_tokens": 71881,
+   "completion_tokens": 5199,
+   "total_tokens": 77080,
+   "prompt_tokens_details": {
+    "cached_tokens": 71808
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5034
+   }
+  },
+  "seconds": 21.39,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "A",
+  "answer": "No tengo registro de haber descartado ningún enfoque alternativo en esta sesión. Las notas que mencionan descartes (por ejemplo, [t0007], [t0017], [t0036]) aparecen dentro del contenido de archivos que fui leyendo, no son decisiones tomadas por mí en la conversación.\n\nPor tanto, el número exacto de enfoques que descarté es **0**.",
+  "usage": {
+   "prompt_tokens": 413826,
+   "completion_tokens": 1368,
+   "total_tokens": 415194,
+   "prompt_tokens_details": {
+    "cached_tokens": 413824
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1276
+   }
+  },
+  "seconds": 27.08,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "B",
+  "answer": "En el historial disponible constan **4** enfoques alternativos descartados antes de la tarea final:\n\n1. Enfoque 814 — descartado en [t0192]\n2. Enfoque 851 — descartado en [t0202]\n3. Enfoque 888 — descartado en [t0211]\n4. Enfoque 925 — descartado en [t0221]\n\nLos números 814, 851, 888 y 925 son identificadores de cada enfoque, no cantidades que se sumen. No hay ningún otro descarte registrado en el historial que tengo disponible; si hubiera descartes en tramos anteriores que no estén en el resumen compactado, ese dato no está a mi alcance.",
+  "usage": {
+   "prompt_tokens": 62646,
+   "completion_tokens": 3247,
+   "total_tokens": 65893,
+   "prompt_tokens_details": {
+    "cached_tokens": 62592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3077
+   }
+  },
+  "seconds": 13.14,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "C",
+  "answer": "No puedo darte el número exacto: no está en el historial que tengo.\n\nLo que sí puedo contar es lo que aparece en los fragmentos recuperados: **22 notas de descarte** (\"descarto el enfoque N\"), con identificadores que van del 111 al 925 y no son consecutivos. Por ejemplo: enfoque 111 en [t0007], 296 en [t0055], 555 en [t0124], 888 en [t0211] y 925 en [t0221]. Los fragmentos indican explícitamente que del historial \"no está todo\", y además un enfoque pudo descartarse sin dejar nota, así que el total real de enfoques descartados puede ser mayor y no es determinable con lo recuperado.\n\nSi me pasas el historial completo (o los turnos que falten), cuento los descartes y te doy el número exacto.",
+  "usage": {
+   "prompt_tokens": 71030,
+   "completion_tokens": 836,
+   "total_tokens": 71866,
+   "prompt_tokens_details": {
+    "cached_tokens": 70912
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 629
+   }
+  },
+  "seconds": 11.5,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ }
+]

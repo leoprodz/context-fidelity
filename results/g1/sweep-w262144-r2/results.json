@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 6000,
+   "total_tokens": 303693,
+   "prompt_tokens_details": {
+    "cached_tokens": 297600
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 61.28,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "1830",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 2034,
+   "total_tokens": 280582,
+   "prompt_tokens_details": {
+    "cached_tokens": 278528
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2030
+   }
+  },
+  "seconds": 25.1,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

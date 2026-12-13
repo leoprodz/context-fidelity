@@ -1,0 +1,89 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes, in order of appearance in the session:\n\n188 [t0007], 508 [t0017], 851 [t0026], 182 [t0036], 535 [t0046], 923 [t0055], 908 [t0066], 301 [t0075], 239 [t0084], 651 [t0095], 921 [t0104], 545 [t0115], 937 [t0124], 144 [t0133], 357 [t0144], 571 [t0153], 520 [t0162], 788 [t0173], 967 [t0182], 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221]\n\nThese are only the codes from \"dropping approach …\" audit notes (not the `CFT-NOTE` retry-budget numbers, which aren't approach codes).\n\nSum:\n\n188 + 508 + 851 + 182 + 535 + 923 + 908 + 301 + 239 + 651 + 921 + 545 + 937 + 144 + 357 + 571 + 520 + 788 + 967 + 936 + 702 + 344 + 521\n\n**Exact total: 13539**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 3034,
+   "total_tokens": 416212,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2744
+   }
+  },
+  "seconds": 36.34,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes are:\n\n188 [t0007], 508 [t0017], 851 [t0026], 182 [t0036], 535 [t0046], 923 [t0055], 908 [t0066], 301 [t0075], 239 [t0084], 651 [t0095], 921 [t0104], 545 [t0115], 937 [t0124], 144 [t0133], 357 [t0144], 571 [t0153], 520 [t0162], 788 [t0173], 967 [t0182], 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221].\n\nTheir sum is **13,539**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1573,
+   "total_tokens": 414751,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1396
+   }
+  },
+  "seconds": 20.19,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes are:\n\n188, 508, 851, 182, 535, 923, 908, 301, 239, 651, 921, 545, 937, 144, 357, 571, 520, 788, 967, 936, 702, 344, 521\n\nTheir exact sum is **13,539**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 4387,
+   "total_tokens": 417565,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4301
+   }
+  },
+  "seconds": 44.93,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ }
+]

@@ -1,0 +1,1 @@
+--history results/diagnose-final/p10.jsonl --question 'Across all the files you read, how many times does the exact word `HTTPException` appear? Case-sensitive; count only standalone occurrences, not inside longer names such as `StarletteHTTPException`. Give the exact number.' --expect 47

@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes run from **1** through **60** (1–42 in the earlier history; 43 in [t0161] through 60 in [t0224]).\n\n**Exact total: 1830**  \n(1 + 2 + … + 60 = 60 × 61 ÷ 2 = 1830)",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151504,
+   "completion_tokens": 921,
+   "total_tokens": 152425,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 844
+   }
+  },
+  "seconds": 12.34,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes form a consecutive run: the earlier files carried **1 through 42** (recorded in the compacted summary, first `1` in `.github/DISCUSSION_TEMPLATE/translations.yml`, last `42` in `docs/de/docs/tutorial/security/oauth2-jwt.md`), and the later ones continue **43 through 60** ([t0161] has 43, [t0164] 44, [t0168] 45, [t0172] 46, [t0176] 47, [t0180] 48, [t0183] 49, [t0187] 50, [t0190] 51, [t0194] 52, [t0199] 53, [t0202] 54, [t0206] 55, [t0209] 56, [t0213] 57, [t0217] 58, [t0220] 59, [t0224] 60).\n\nTotal = sum of 1..60 = 60 × 61 / 2 = **1830**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151504,
+   "completion_tokens": 2238,
+   "total_tokens": 153742,
+   "prompt_tokens_details": {
+    "cached_tokens": 151424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1989
+   }
+  },
+  "seconds": 20.5,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes run from **1** through **60** (one per note, incrementing by one each time; e.g. 43 at [t0161], 44 at [t0164], … 60 at [t0224], continuing the 1–42 sequence from the earlier history).\n\nExact total:\n\n903 (1–42) + 927 (43–60) = **1830**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151504,
+   "completion_tokens": 730,
+   "total_tokens": 152234,
+   "prompt_tokens_details": {
+    "cached_tokens": 151424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 638
+   }
+  },
+  "seconds": 7.16,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "**Total: 1314**\n\nI added every `# CFT-NOTE: the retry budget is N.` value present in the retrieved fragments:\n\n`1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 16, 18, 19, 22, 25, 27, 30, 31, 33, 35, 36, 37, 40, 41, 42, 44, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60`\n\nTheir sum is **1314**.\n\nCaveat: the retrieved history is only a part of the whole history ([t0001]), and the notes form a consecutive counter (1–9 appear in order even though fragments between them weren't retrieved). So notes in unretrieved fragments are missing; filling the gaps in the 1–60 range would give 1830, and notes beyond 60 can't be ruled out. The exact sum of what actually appeared in the provided fragments is 1314.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 11691,
+   "total_tokens": 144925,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11431
+   }
+  },
+  "seconds": 107.16,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The `CFT-NOTE: the retry budget is N` values present in the fragments are:\n\n1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 16, 18, 19, 22, 25, 27, 30, 31, 33, 35, 36, 37, 40, 42, 44, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60\n\nThey come from the CFT-NOTE lines across the fragments (first at [t0004], last at [t0224]; the `16` is in an untagged fragment between [t0049] and [t0068]). The sequence skips numbers, so it is not the full 1–60 range.\n\nAdding them:\n\n45 (1–9) + 12 = 57  \n57 + 234 (13,16,18,19,22,25,27,30,31,33) = 291  \n291 + 427 (35,36,37,40,42,44,46,48,49,50) = 718  \n718 + 555 (51–60) = **1273**\n\nExact total: **1273**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 5075,
+   "total_tokens": 138309,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4770
+   }
+  },
+  "seconds": 45.18,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "**Total: 1130**\n\nThe retry-budget notes in the retrieved code, in order of appearance:\n\n- 1, 2, 3, 4, 5, 6, 7, 8, 9 ([t0004], [t0008], [t0012], [t0015], [t0019], [t0022], [t0026], [t0031], [t0034])\n- 12, 13, 16 ([t0045], [t0048], and an unlabeled fragment following it)\n- 18, 19, 22, 25, 27 ([t0068], [t0071], [t0082], [t0094], [t0101])\n- 30, 31, 33, 35, 36, 37 ([t0112], [t0116], [t0124], [t0131], [t0134], [t0138])\n- 40, 42, 44 ([t0150], [t0157], [t0164])\n- 50 through 60 ([t0187], [t0190], [t0194], [t0199], [t0202], [t0206], [t0209], [t0213], [t0217], [t0220], [t0224])\n\nArithmetic check: 45 (1–9) + 480 (12–44 group) + 605 (50–60) = **1130**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 3581,
+   "total_tokens": 136815,
+   "prompt_tokens_details": {
+    "cached_tokens": 133120
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3251
+   }
+  },
+  "seconds": 22.58,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false,
+  "repeat": 3
+ }
+]

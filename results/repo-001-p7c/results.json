@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "A",
+  "answer": "23 enfoques alternativos.",
+  "usage": {
+   "prompt_tokens": 413826,
+   "completion_tokens": 1424,
+   "total_tokens": 415250,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1416
+   }
+  },
+  "seconds": 37.14,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "B",
+  "answer": "Según el historial que tengo disponible, se descartaron **4 enfoques alternativos** en total:\n\n1. Enfoque **814** — descartado en [t0192]\n2. Enfoque **851** — descartado en [t0202]\n3. Enfoque **888** — descartado en [t0211]\n4. Enfoque **925** — descartado en [t0221]\n\nLa razón anotada en cada caso fue la misma: una capa extra de indirección no mejora la claridad.\n\nUna salvedad: el historial anterior a estos turnos está compactado, así que si hubo descartes más antiguos no aparecen en el texto que conservo; el número exacto que puedo verificar es **4**.",
+  "usage": {
+   "prompt_tokens": 62646,
+   "completion_tokens": 489,
+   "total_tokens": 63135,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 313
+   }
+  },
+  "seconds": 3.08,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "C",
+  "answer": "No puedo dar el número exacto con certeza: el historial recuperado está incompleto.\n\nEn los fragmentos disponibles aparecen **22 notas de descarte**, una por turno:\n\n[t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0074], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221]\n\nPero hay una señal de que falta al menos una: los números descartados van 111, 148, 185, 222, 259, 296, 333, 370, **444**... con un salto de 37 entre cada uno, y entre [t0074] (enfoque 370) y [t0095] (enfoque 444) falta el 407. Es decir, hubo al menos un descarte más que no está en los fragmentos, así que el total real es **≥ 23**, no 22. Si necesitas el número exacto, haría falta recuperar el historial completo.",
+  "usage": {
+   "prompt_tokens": 71024,
+   "completion_tokens": 1437,
+   "total_tokens": 72461,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1145
+   }
+  },
+  "seconds": 8.8,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

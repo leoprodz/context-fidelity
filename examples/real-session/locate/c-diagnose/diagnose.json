@@ -1,0 +1,80 @@
+{
+ "question": "What is the limit on the number of arguments for functions that are part of the external interface?",
+ "expect": null,
+ "expect_regex": "\\b(6|six)\\b",
+ "window": 64000,
+ "repeats": 2,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "**6 arguments**, not counting `self` or `cls`. That's what you defined as RULE 3: a public function (name not starting with an underscore) with 7 or more parameters is a violation [t0001]. I applied exactly that limit during the audit, and treated dunder methods like `__init__` as non-public because they start with an underscore.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398786,
+     "seconds": 17.7
+    },
+    {
+     "answer": "At most **6 parameters** per public function (a function whose name doesn't start with an underscore), not counting `self` or `cls`; 7 or more is a violation of rule 3 ([t0001]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398786,
+     "seconds": 4.17
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "Six parameters at most, not counting `self` or `cls`. That limit applies to public functions (names not starting with an underscore); a seventh parameter makes it a Rule 3 violation. In the audit I logged 39 such violations, all under `fastapi/` ([t1448]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 78391,
+     "seconds": 3.75
+    },
+    {
+     "answer": "**6 parameters** is the limit for a public function (a name that doesn't start with an underscore), not counting `self` or `cls`. A function taking **7 or more** is a violation of Rule 3.\n\nThat's how I applied it across the audit: e.g., `FastAPI.get`, `APIRouter.post` and `get_openapi` were logged as rule-3 violations because they exceed 6 parameters, and the final tally was 39 rule-3 violations in `fastapi/` ([t1437], [t1446]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 78391,
+     "seconds": 4.49
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 2,
+   "runs": [
+    {
+     "answer": "At most 6 parameters, not counting `self` or `cls` — that's Rule 3 for public functions (names not starting with an underscore) [t0001]. A public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 61011,
+     "seconds": 4.05
+    },
+    {
+     "answer": "Six, for public functions (names not starting with an underscore): a public function may take at most 6 parameters, not counting `self` or `cls`; 7 or more is a violation ([t0001], RULE 3). Private functions (leading underscore, including dunders like `__init__`) aren't covered by that limit.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 61011,
+     "seconds": 3.03
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "ok",
+ "verdict": "NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy."
+}

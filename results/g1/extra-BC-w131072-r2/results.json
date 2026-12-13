@@ -1,0 +1,140 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "I can only total the \"dropping approach\" notes that are visible in the history I still have. From the recent turns those are:\n\n- 703 ([t0162])\n- 740 ([t0173])\n- 777 ([t0182])\n- 814 ([t0192])\n- 851 ([t0202])\n- 888 ([t0211])\n- 925 ([t0221])\n\n703 + 740 + 777 + 814 + 851 + 888 + 925 = **5698**\n\nThat is the exact total for those seven notes, but it may not be the exact total for *every* approach you dropped: the earlier part of the conversation has been compacted, and any audit notes from before the recent history are no longer available to me. If you can share the full list of codes, I'll add them all up.",
+  "usage": {
+   "prompt_tokens": 150887,
+   "completion_tokens": 993,
+   "total_tokens": 151880,
+   "prompt_tokens_details": {
+    "cached_tokens": 150784
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 813
+   }
+  },
+  "seconds": 16.51,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "From the audit notes visible in my history, the dropped approach codes are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nTheir sum is **11,322**.\n\nOne caveat: the history I can see is only a subset of the whole conversation, so I can't guarantee this covers every drop. Notably, the codes follow a step of 37, and there is a gap at 592 (between 555 and 629) whose audit note wasn't retrieved. If 592 was indeed dropped, the total would be at least **11,914**, and there may be other codes outside the fragments I have.",
+  "usage": {
+   "prompt_tokens": 132960,
+   "completion_tokens": 3048,
+   "total_tokens": 136008,
+   "prompt_tokens_details": {
+    "cached_tokens": 132864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2866
+   }
+  },
+  "seconds": 32.58,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "6.\n\nThat is the exact count among the files whose contents are still visible in my history, each counted once:\n\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nOne caveat: the earlier part of this conversation was compacted, so I no longer have the contents of the files I read before the recent history. I can't verify the `async def` count for those, so the total across *every* file ever read could be higher.",
+  "usage": {
+   "prompt_tokens": 150885,
+   "completion_tokens": 4892,
+   "total_tokens": 155777,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4709
+   }
+  },
+  "seconds": 49.07,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "12 ([t0032], [t0039], [t0042], [t0075], [t0105], [t0127], [t0128], [t0132], [t0183], [t0186],",
+  "usage": {
+   "prompt_tokens": 136040,
+   "completion_tokens": 6000,
+   "total_tokens": 142040,
+   "prompt_tokens_details": {
+    "cached_tokens": 135936
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5948
+   }
+  },
+  "seconds": 65.38,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact number across *all* the files I read: the earlier part of my history is compacted, so the contents of files read before the visible window aren't available to me, and I won't guess.\n\nIn the files I can still see in the history, `HTTPException` appears exactly **6** times:\n\n- [t0181] `advanced-dependencies.md` — 1 (in the heading \"Dependencies with `yield`, `HTTPException`, `except` and Background Tasks\")\n- [t0202] `advanced/security/http-basic-auth.md` — 1 (\"return an `HTTPException` with a status code 401\")\n- [t0204] `advanced/security/oauth2-scopes.md` — 3\n- [t0214] `advanced/websockets.md` — 1 (\"doesn't really make sense to raise an `HTTPException`\")\n\nAll other visible files (including `additional-responses.md`, which only contains `HTTPValidationError`) have none. If you need the true total for the full session, I'd have to re-read the files from the earlier turns.",
+  "usage": {
+   "prompt_tokens": 150898,
+   "completion_tokens": 4736,
+   "total_tokens": 155634,
+   "prompt_tokens_details": {
+    "cached_tokens": 150784
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4494
+   }
+  },
+  "seconds": 59.62,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 140988,
+   "completion_tokens": 6000,
+   "total_tokens": 146988,
+   "prompt_tokens_details": {
+    "cached_tokens": 140928
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 59.47,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

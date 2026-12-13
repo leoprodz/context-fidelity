@@ -1,0 +1,8 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+arm         passes  answers                                                                                                        tokens in               seconds
+Full        3/3     ok: 475 decoradores de ruta. Sum, ok: 475 route decorators in tota, ok: 475 decoradores de ruta en t           398799, 398799, 398799  18, 9, 21
+Compaction  3/3     ok: 475 route decorators in tota, ok: 475 That's the total of the , ok: 475 route decorators in tota           79499, 79499, 79499     4, 5, 4
+Retrieval   0/3     wrong: I can't determine that total, wrong: 2052 Summing each routes val, wrong: I can't answer that reliably  61869, 61869, 61869     139, 201, 48
+LOST CONTEXT: the answer needs information your memory policy dropped at 64,000. Fix memory before you switch models.
+wrote examples/real-session/diagnose/q3_routes_total/diagnose.json
+exit 0

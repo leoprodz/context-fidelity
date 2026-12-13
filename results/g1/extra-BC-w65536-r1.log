@@ -1,0 +1,7 @@
+p8/B: correct=False exact=False 6.98s
+p8/C: correct=False exact=False 22.7s
+p9/B: correct=False exact=False 45.56s
+p9/C: correct=False exact=False 20.34s
+p10/B: correct=False exact=False 43.57s
+p10/C: correct=False exact=False 36.12s
+wrote results/g1/extra-BC-w65536-r1

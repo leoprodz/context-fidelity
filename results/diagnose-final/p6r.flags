@@ -1,0 +1,1 @@
+--history results/diagnose-final/p6r.jsonl --question 'Add up the values of the internal notes about the retry budget that appeared in the code. Give the exact total.' --expect 2873

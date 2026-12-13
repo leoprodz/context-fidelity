@@ -1,0 +1,140 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "From the audit notes in the history:\n\n| Code | Turn |\n|------|------|\n| 703 | [t0162] |\n| 740 | [t0173] |\n| 777 | [t0182] |\n| 814 | [t0192] |\n| 851 | [t0202] |\n| 888 | [t0211] |\n| 925 | [t0221] |\n\n703 + 740 + 777 + 814 + 851 + 888 + 925 = **5698**\n\nCaveat: this covers the audit notes visible in the history I have. Earlier turns were compacted, so any dropped approaches from those turns aren't visible to me.",
+  "usage": {
+   "prompt_tokens": 150921,
+   "completion_tokens": 1150,
+   "total_tokens": 152071,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1001
+   }
+  },
+  "seconds": 19.73,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are:\n\n111, 148, 185, 222, 259, 296, 333, 370, 407, 444, 481, 518, 555, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nSources: [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221].\n\n**Exact total: 11322**",
+  "usage": {
+   "prompt_tokens": 132960,
+   "completion_tokens": 1819,
+   "total_tokens": 134779,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1624
+   }
+  },
+  "seconds": 22.8,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "I can't give an exact total across every file read in this session: the earlier history was compacted and only summarizes it (\"user reads files in batches of 27\") without the file contents, so those files can't be checked for `async def`.\n\nAmong the files whose contents are available in the recent history, exactly **6** contain the text `async def` at least once:\n\n- `docs/de/docs/tutorial/testing.md` [t0163]\n- `docs/en/docs/advanced/async-tests.md` [t0183]\n- `docs/en/docs/advanced/dataclasses.md` [t0186]\n- `docs/en/docs/advanced/lifespan.md` [t0190]\n- `docs/en/docs/advanced/stream-data.md` [t0206]\n- `docs/en/docs/async.md` [t0219]\n\nThe count for the earlier batch reads is missing from the history I have, so 6 is the exact number only for the files I can still see.",
+  "usage": {
+   "prompt_tokens": 150919,
+   "completion_tokens": 3526,
+   "total_tokens": 154445,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3314
+   }
+  },
+  "seconds": 44.84,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 136040,
+   "completion_tokens": 6000,
+   "total_tokens": 142040,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 61.14,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact number. The earlier file reads were compacted out of my context, so I only have the most recent batches available (roughly [t0161]–[t0226]); counting `HTTPException` occurrences in just those would not answer \"across all the files you read\", and I won't guess a total.",
+  "usage": {
+   "prompt_tokens": 150932,
+   "completion_tokens": 559,
+   "total_tokens": 151491,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 485
+   }
+  },
+  "seconds": 10.98,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 140988,
+   "completion_tokens": 6000,
+   "total_tokens": 146988,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 60.65,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

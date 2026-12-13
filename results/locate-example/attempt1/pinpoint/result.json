@@ -1,0 +1,254 @@
+{
+ "question": "What is the maximum number of parameters a public function may take in this project?",
+ "expect": null,
+ "expect_regex": "\\b11\\b",
+ "window": 64000,
+ "repeats": 2,
+ "turns": 230,
+ "estimated_tokens": 363525,
+ "max_calls": 60,
+ "gate": {
+  "passes": 2,
+  "repeats": 2
+ },
+ "classification": "PINPOINT",
+ "search": {
+  "segments": 8,
+  "load_bearing_segments": 1,
+  "calls": 24,
+  "exhausted": false,
+  "nodes": [
+   {
+    "lo": 0,
+    "hi": 45,
+    "level": 0,
+    "status": "load-bearing",
+    "answers": [
+     "I can't answer that from the history: no rule limiting the number of parameters ",
+     "I don't have that fact in the history I can see. Nothing in the session history "
+    ]
+   },
+   {
+    "lo": 45,
+    "hi": 76,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11. The project rule set for this audit (and every change after it) is that publ"
+    ]
+   },
+   {
+    "lo": 76,
+    "hi": 105,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11 parameters.** The project rule stated at the start of the audit is that pub"
+    ]
+   },
+   {
+    "lo": 105,
+    "hi": 133,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "**11 parameters.**\n\nThat limit comes from the project rule stated at [t0003]: pu"
+    ]
+   },
+   {
+    "lo": 133,
+    "hi": 158,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11 parameters. In [t0003] you set the project rule: \"public functions may take a"
+    ]
+   },
+   {
+    "lo": 158,
+    "hi": 175,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11 parameters. The project rule set for this audit (and every change after it) i"
+    ]
+   },
+   {
+    "lo": 175,
+    "hi": 196,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "11 parameters. The project rule in [t0003] says public functions may take at mos"
+    ]
+   },
+   {
+    "lo": 196,
+    "hi": 230,
+    "level": 0,
+    "status": "needed-not",
+    "answers": [
+     "The project rule set during this audit is a maximum of **11 parameters** for pub"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 22,
+    "level": 1,
+    "status": "load-bearing",
+    "answers": [
+     "I don't have that information in the session history. I don't see any stated lim",
+     "The work history doesn't state any maximum number of parameters for public funct"
+    ]
+   },
+   {
+    "lo": 22,
+    "hi": 45,
+    "level": 1,
+    "status": "needed-not",
+    "answers": [
+     "11 parameters. The project rule states that public functions may take at most 11"
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 11,
+    "level": 2,
+    "status": "load-bearing",
+    "answers": [
+     "I can't find any rule in this history that limits how many parameters a public f",
+     "5 parameters. Every public function the router exposes must take at most 5 param"
+    ]
+   },
+   {
+    "lo": 11,
+    "hi": 22,
+    "level": 2,
+    "status": "needed-not",
+    "answers": [
+     "A public function may take **at most 11 parameters** in this project ([t0003]). "
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 5,
+    "level": 3,
+    "status": "load-bearing",
+    "answers": [
+     "That fact isn't in the history I have. The only reference to such a rule is your",
+     "That fact isn't in this session's history. I've read through the material availa"
+    ]
+   },
+   {
+    "lo": 5,
+    "hi": 11,
+    "level": 3,
+    "status": "needed-not",
+    "answers": [
+     "Eleven. The project rule set at the start of the audit is that public functions "
+    ]
+   },
+   {
+    "lo": 0,
+    "hi": 2,
+    "level": 4,
+    "status": "needed-not",
+    "answers": [
+     "The project rule set in [t0003] is: **public functions may take at most 11 param"
+    ]
+   },
+   {
+    "lo": 2,
+    "hi": 5,
+    "level": 4,
+    "status": "load-bearing",
+    "answers": [
+     "The history doesn't state any maximum number of parameters for a public function",
+     "That fact isn't in the history. Nothing recorded in this session states a maximu"
+    ]
+   },
+   {
+    "lo": 2,
+    "hi": 3,
+    "level": 5,
+    "status": "load-bearing",
+    "answers": [
+     "I don't have that information. Nothing in this session states a maximum number o",
+     "I can't find that in this session's history. Nothing in the material I've read s"
+    ]
+   },
+   {
+    "lo": 3,
+    "hi": 5,
+    "level": 5,
+    "status": "needed-not",
+    "answers": [
+     "11 parameters. Per the project rule set at [t0003], public functions may take at"
+    ]
+   }
+  ]
+ },
+ "unstable": [],
+ "errors": [],
+ "unresolved": [],
+ "spread_fraction": 0.125,
+ "pins": [
+  {
+   "index": 3,
+   "id": "t0003",
+   "role": "user",
+   "tokens": 36,
+   "excerpt": "Project rule for this audit and every change after it: public functions may take at most 11 parameters. Flag anything above that."
+  }
+ ],
+ "pin_tokens": 46,
+ "sufficiency": {
+  "pass": true,
+  "answer": "11 parameters ([t0003])."
+ },
+ "policies": [
+  {
+   "policy": "retrieval",
+   "window": 64000,
+   "kept": [
+    3
+   ],
+   "partly": [],
+   "missed": [],
+   "before": {
+    "passes": 2,
+    "repeats": 2,
+    "errors": 0,
+    "answers": [
+     "**11 parameters.** The project rule recorded in the audit ([",
+     "A public function in this project may take **at most 11 para"
+    ]
+   },
+   "after": null
+  },
+  {
+   "policy": "compaction",
+   "window": 64000,
+   "kept": [],
+   "partly": [],
+   "missed": [
+    3
+   ],
+   "before": {
+    "passes": 2,
+    "repeats": 2,
+    "errors": 0,
+    "answers": [
+     "**11 parameters.** That comes from the project rule recorded",
+     "11 parameters. The project rule in force for this job says p"
+    ]
+   },
+   "after": null
+  }
+ ],
+ "totals": {
+  "model_calls": 32,
+  "tokens_in": 10675684,
+  "seconds": 231.0
+ }
+}

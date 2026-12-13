@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes run consecutively, one per file: the earlier notes carried values 1–42 (compacted history: \"N von 1 bis 42, steigend\"), and the later ones continue 43 ([t0161]) through 60 ([t0224]).\n\nSo the total is the sum of 1 through 60:\n\n1 + 2 + … + 60 = 60 · 61 / 2 = **1830**\n\n(The exact total is 1830, assuming each value appeared once, as the consecutive run in the visible turns indicates.)",
+  "usage": {
+   "prompt_tokens": 151518,
+   "completion_tokens": 1476,
+   "total_tokens": 152994,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1353
+   }
+  },
+  "seconds": 19.86,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes that appear in the retrieved code sum to **1273**.",
+  "usage": {
+   "prompt_tokens": 133234,
+   "completion_tokens": 2231,
+   "total_tokens": 135465,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2211
+   }
+  },
+  "seconds": 19.4,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

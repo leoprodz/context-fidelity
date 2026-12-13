@@ -1,0 +1,3 @@
+p9/A: correct=True exact=True 161.16s
+p10/A: correct=False exact=False 196.99s
+wrote results/g1/extra-A-bigcap-r1

@@ -1,0 +1,96 @@
+{
+ "question": "In the house rules given at the very start, what is the maximum number of parameters a public function may take?",
+ "expect": "6",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Según la regla 3 que diste al inicio, una función pública puede tomar como máximo **6 parámetros**, sin contar `self` ni `cls`; con 7 o más es una violación ([t0001]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 5.48
+    },
+    {
+     "answer": "Six parameters, not counting `self` or `cls` ([t0001]). A public function with 7 or more parameters is a violation of Rule 3.",
+     "correct": false,
+     "outcome": "fail",
+     "tokens_in": 398790,
+     "seconds": 3.16
+    },
+    {
+     "answer": "**6 parámetros como máximo** (sin contar `self` ni `cls`). Una función pública con 7 o más parámetros es una violación de la regla 3.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 3.78
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 2,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Six parameters. The house rule (rule 3) was \"no more than 6 parameters in public functions\" — that's the limit I applied throughout the audit and reported in the final summary ([t1448]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 77103,
+     "seconds": 7.46
+    },
+    {
+     "answer": "Six. Rule 3 limits public functions to a maximum of 6 parameters (\"Máximo 6 parámetros en funciones públicas\").",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 77103,
+     "seconds": 3.82
+    }
+   ],
+   "errors": [
+    "The read operation timed out"
+   ]
+  },
+  "Retrieval": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Six (6), not counting `self` or `cls` — a public function with 7 or more is a violation (Rule 3, [t0001]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 3.81
+    },
+    {
+     "answer": "Six (6), not counting `self` or `cls` ([t0001], RULE 3). A public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 1.94
+    },
+    {
+     "answer": "**6** parámetros como máximo (sin contar `self` ni `cls`). A public function that takes 7 or more is a violation of Rule 3 [t0001].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 3.23
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": null,
+ "verdict": null
+}

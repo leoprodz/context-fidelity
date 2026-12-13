@@ -1,0 +1,8 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+arm         passes  answers                                                                                                        tokens in               seconds
+Full        3/3     ok: 548 distinct file paths. - 5, ok: 548 rutas de archivo distint, ok: 548 rutas distintas: 54 arch           398802, 398802, 398802  62, 55, 26
+Compaction  3/3     ok: 548 distinct file paths. Bre, ok: 548 distinct file paths. - 5, ok: 548 distinct paths, on the e           78242, 78242, 78242     18, 9, 9
+Retrieval   0/3     wrong: I can't determine that numbe, wrong: No puedo dar un número exact, wrong: I can't give the exact total  60214, 60214, 60214     22, 20, 32
+LOST CONTEXT: the answer needs information your memory policy dropped at 64,000. Fix memory before you switch models.
+wrote examples/real-session/diagnose/q2_distinct_reads/diagnose.json
+exit 0

@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The retry-budget notes I saw in the code were: 56 ([t0209]), 57 ([t0213]), 58 ([t0217]), 59 ([t0220]), and 60 ([t0224]).\n\n**Total: 56 + 57 + 58 + 59 + 60 = 290.**",
+  "usage": {
+   "prompt_tokens": 30579,
+   "completion_tokens": 521,
+   "total_tokens": 31100,
+   "prompt_tokens_details": {
+    "cached_tokens": 30464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 449
+   }
+  },
+  "seconds": 3.71,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The retry-budget notes in the retrieved fragments are:\n\n- 1 [t0004]\n- 2 [t0008]\n- 48 [t0180]\n- 50 [t0187]\n- 51 [t0190]\n- 56 [t0209]\n- 57 [t0213]\n- 60 [t0224]\n\nTotal: 1 + 2 + 48 + 50 + 51 + 56 + 57 + 60 = **325**\n\nNote: the retrieved history is only a subset of the full history, so I can’t confirm there are no additional retry-budget notes in the unretrieved portions; this total covers those shown.",
+  "usage": {
+   "prompt_tokens": 31324,
+   "completion_tokens": 1019,
+   "total_tokens": 32343,
+   "prompt_tokens_details": {
+    "cached_tokens": 31232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 870
+   }
+  },
+  "seconds": 7.37,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

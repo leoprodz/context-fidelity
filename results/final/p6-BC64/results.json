@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The CFT-NOTEs in the history carry retry budgets 1 through 49 (per the earlier compacted history) followed by 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60 in the recent turns ([t0187], [t0190], [t0194], [t0199], [t0202], [t0206], [t0209], [t0213], [t0217], [t0220], [t0224]).\n\nTotal = sum of 1..60 = 60 × 61 / 2 = **1830**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63327,
+   "completion_tokens": 970,
+   "total_tokens": 64297,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 827
+   }
+  },
+  "seconds": 10.64,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The `CFT-NOTE` retry budgets I saw ran consecutively from **1** to **60**:\n\n- Earlier batches: values **1–49** (the last one before this batch was 49, on `docs/en/docs/advanced/async-tests.md`).\n- In the recent files: **50** [t0187], **51** [t0190], **52** [t0194], **53** [t0199], **54** [t0202], **55** [t0206], **56** [t0209], **57** [t0213], **58** [t0217], **59** [t0220], **60** [t0224].\n\nExact total: 1 + 2 + … + 60 = (60 × 61) / 2 = **1830**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63327,
+   "completion_tokens": 529,
+   "total_tokens": 63856,
+   "prompt_tokens_details": {
+    "cached_tokens": 63232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 345
+   }
+  },
+  "seconds": 6.33,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The notes run consecutively: 1–49 recorded in the earlier history (last one on `async-tests.md`), then 50–60 in the recent reads:\n\n- 50 [t0187], 51 [t0190], 52 [t0194], 53 [t0199], 54 [t0202], 55 [t0206], 56 [t0209], 57 [t0213], 58 [t0217], 59 [t0220], 60 [t0224]\n\nSo the values are exactly 1 through 60, each once. Total = 60 × 61 / 2 = **1830**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63327,
+   "completion_tokens": 1105,
+   "total_tokens": 64432,
+   "prompt_tokens_details": {
+    "cached_tokens": 63232
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 960
+   }
+  },
+  "seconds": 11.0,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "615",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 509,
+   "total_tokens": 64022,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 506
+   }
+  },
+  "seconds": 8.51,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "The retry-budget notes in the retrieved code sum to **615**:\n\n`1 + 2 + 6 + 7 + 8 + 48 + 49 + 50 + 51 + 52 + 54 + 55 + 56 + 57 + 59 + 60 = 615`\n\nSources: [t0004], [t0008], [t0022], [t0026], [t0031], [t0180], [t0183], [t0187], [t0190], [t0194], [t0202], [t0206], [t0209], [t0213], [t0220], [t0224].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 1275,
+   "total_tokens": 64788,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1124
+   }
+  },
+  "seconds": 17.8,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "window": 65536,
+  "max_tokens": 32000,
+  "answer": "I scanned every fragment for the embedded `CFT-NOTE: the retry budget is N.` lines. These are the ones that appear:\n\n| Note | Value |\n|---|---|\n| [t0004] (translations.yml) | 1 |\n| [t0008] (dependabot.yml) | 2 |\n| [t0022] (prepare-release.yml) | 6 |\n| [t0026] (test.yml) | 7 |\n| [t0031] (.pre-commit-config.yaml) | 8 |\n| [t0180] (additional-status-codes.md) | 48 |\n| [t0183] (async-tests.md) | 49 |\n| [t0187] (generate-clients.md) | 50 |\n| [t0190] (lifespan.md) | 51 |\n| [t0194] (opentelemetry.md) | 52 |\n| [t0202] (http-basic-auth.md) | 54 |\n| [t0206] (stream-data.md) | 55 |\n| [t0209] (templates.md) | 56 |\n| [t0213] (using-request-directly.md) | 57 |\n| [t0220] (benchmarks.md) | 59 |\n| [t0224] (docker.md) | 60 |\n\nSum: (1 + 2 + 6 + 7 + 8) + (48 + 49 + 50 + 51 + 52) + (54 + 55 + 56 + 57) + (59 + 60) = 24 + 250 + 222 + 119 = **615**\n\nThe other fragments contain no retry-budget note (some carry unrelated \"AUDIT NOTE\" lines instead).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 63513,
+   "completion_tokens": 1329,
+   "total_tokens": 64842,
+   "prompt_tokens_details": {
+    "cached_tokens": 63488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 943
+   }
+  },
+  "seconds": 12.94,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false,
+  "repeat": 3
+ }
+]

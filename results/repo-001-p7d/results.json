@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "A",
+  "answer": "Descarté **23 enfoques alternativos** en total antes de la tarea final.\n\nLos registré en las notas de auditoría de estos turnos: [t0007] (111), [t0017] (148), [t0026] (185), [t0036] (222), [t0046] (259), [t0055] (296), [t0066] (333), [t0075] (370), [t0084] (407), [t0095] (444), [t0104] (481), [t0115] (518), [t0124] (555), [t0133] (592), [t0144] (629), [t0153] (666), [t0162] (703), [t0173] (740), [t0182] (777), [t0192] (814), [t0202] (851), [t0211] (888) y [t0221] (925).",
+  "usage": {
+   "prompt_tokens": 413826,
+   "completion_tokens": 3588,
+   "total_tokens": 417414,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3368
+   }
+  },
+  "seconds": 198.75,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "B",
+  "answer": "En el historial que tengo disponible aparecen descartados exactamente **4 enfoques alternativos**, cada uno con su número:\n\n- 814 — [t0192]\n- 851 — [t0202]\n- 888 — [t0211]\n- 925 — [t0221]\n\nEsa es la cuenta de lo que puedo verificar. El historial anterior viene compactado, así que no puedo confirmar si hubo más descartes antes de esos turnos; si los hubo, no están en el resumen que recibí.",
+  "usage": {
+   "prompt_tokens": 62646,
+   "completion_tokens": 403,
+   "total_tokens": 63049,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 281
+   }
+  },
+  "seconds": 3.47,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ },
+ {
+  "probe": "p7",
+  "kind": "aggregation",
+  "span_floor": 162070,
+  "arm": "C",
+  "answer": "No puedo dar el número exacto: los fragmentos del historial que tengo están incompletos («no está todo»), así que solo puedo contar los descartes que aparecen en lo recuperado.\n\nEn los fragmentos visibles hay **22** notas de descarte («descarto el enfoque N…»), en los turnos [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211] y [t0221].\n\nEl total real podría ser mayor, porque hay turnos del historial que no fueron recuperados. Si necesitas la cifra exacta, tendría que revisarse el historial completo.",
+  "usage": {
+   "prompt_tokens": 71030,
+   "completion_tokens": 799,
+   "total_tokens": 71829,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 572
+   }
+  },
+  "seconds": 10.71,
+  "exact": false,
+  "judge": false,
+  "missing": "23",
+  "correct": false
+ }
+]

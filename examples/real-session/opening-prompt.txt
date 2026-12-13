@@ -1,0 +1,11 @@
+I am the maintainer of this checkout of the FastAPI source tree. Before you start, here are three house rules for this audit. I will not repeat them, so keep them in mind for the whole task.
+
+RULE 1 (dependency): no Python file under fastapi/ or docs_src/ may import the third-party packages "requests" or "httpx". Any such import is a violation.
+RULE 2 (naming): no function may be named with the prefix "handle_" or "do_". Any such function definition is a violation.
+RULE 3 (size): a public function (its name does not start with an underscore) may take at most 6 parameters, not counting "self" or "cls". A public function with 7 or more parameters is a violation.
+
+The task is a file-by-file audit. Go through every Python file under fastapi/ first (in sorted path order), then every Python file under docs_src/ (sorted path order). For each file: open it with the Read tool (one file at a time, do not use Grep or shell tricks as a substitute for opening it), then count how many route decorators you saw in it (a route decorator is a line like @app.get(...), @app.post(...), @router.get(...), @app.websocket(...), and so on), and note any violation of the three rules.
+
+Keep a written log in AUDIT.md at the repository root. After every 4 files you have opened, append the log lines for those 4 files to AUDIT.md, one line per file, in exactly this format:
+<file path> | routes=<number> | violations=<none, or rule number and function or import name>
+Create AUDIT.md with the header line "FastAPI audit log" first. Do not edit any file other than AUDIT.md. Do not skip files, and do not guess: if you did not open a file, it does not go in the log. Work through as many files as you can; when you finish or run out of budget, append a final line "SUMMARY | files=<n> | routes=<total> | violations=<total>" based on what the log actually contains.

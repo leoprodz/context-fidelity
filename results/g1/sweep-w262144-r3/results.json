@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The internal `CFT-NOTE` entries about the retry budget run consecutively from **22** (first seen at [t0082]) to **60** (last seen at [t0224]), with 39 notes in total.\n\nTotal: 22 + 23 + ... + 60 = 39 × (22 + 60) / 2 = **1599**",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 1861,
+   "total_tokens": 299554,
+   "prompt_tokens_details": {
+    "cached_tokens": 297600
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1779
+   }
+  },
+  "seconds": 15.62,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 6000,
+   "total_tokens": 284548,
+   "prompt_tokens_details": {
+    "cached_tokens": 278528
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 68.21,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ }
+]

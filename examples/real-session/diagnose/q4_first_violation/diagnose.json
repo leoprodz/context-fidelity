@@ -1,0 +1,101 @@
+{
+ "question": "In the AUDIT.md log, which file was the first one the agent logged with a violation (violations other than none)? Give the file path.",
+ "expect": "fastapi/_compat/v2.py",
+ "expect_regex": null,
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "`fastapi/_compat/v2.py` — fue el primero con violaciones: `rule3 ModelField.serialize, rule3 ModelField.serialize_json`. Los cinco archivos anteriores (`fastapi/__init__.py`, `__main__.py`, `_body_limit.py`, `_compat/__init__.py`, `_compat/shared.py`) tenían `violations=none`.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398798,
+     "seconds": 11.8
+    },
+    {
+     "answer": "`fastapi/_compat/v2.py` — first violation line in the log: `fastapi/_compat/v2.py | routes=0 | violations=rule3 ModelField.serialize, rule3 ModelField.serialize_json` ([t0019], [t0033]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398798,
+     "seconds": 12.93
+    },
+    {
+     "answer": "`fastapi/_compat/v2.py` — it was the first file logged with a violation (`rule3 ModelField.serialize, rule3 ModelField.serialize_json`). The four files logged before it (`fastapi/__init__.py`, `fastapi/__main__.py`, `fastapi/_body_limit.py`, `fastapi/_compat/__init__.py`) all had `violations=none`.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398798,
+     "seconds": 9.17
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "`fastapi/_compat/v2.py` — it appears at line 7 of `AUDIT.md` with `violations=rule3 ModelField.serialize, rule3 ModelField.serialize_json`, ahead of the next violating entry (`fastapi/applications.py`, line 9) [t1437].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76764,
+     "seconds": 11.12
+    },
+    {
+     "answer": "fastapi/_compat/v2.py",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76764,
+     "seconds": 5.75
+    },
+    {
+     "answer": "`fastapi/_compat/v2.py` — it's the first entry in the log with a non-none violation status: `fastapi/_compat/v2.py | routes=0 | violations=rule3 ModelField.serialize, rule3 ModelField.serialize_json` ([t1437]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76764,
+     "seconds": 3.44
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "fastapi/_compat/v2.py — it was the first logged file with `violations=rule3 ModelField.serialize, rule3 ModelField.serialize_json`, after five earlier files logged as `none` [t0146].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60277,
+     "seconds": 4.38
+    },
+    {
+     "answer": "`fastapi/_compat/v2.py` — the first five logged files (`__init__.py`, `__main__.py`, `_body_limit.py`, `_compat/__init__.py`, `_compat/shared.py`) were all `violations=none` ([t0019]), and the next line, for `fastapi/_compat/v2.py`, is the first with violations: `rule3 ModelField.serialize, rule3 ModelField.serialize_json` ([t0146]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60277,
+     "seconds": 6.23
+    },
+    {
+     "answer": "`fastapi/_compat/v2.py` — the first non-`none` entry in the log (rule3 for `ModelField.serialize` and `ModelField.serialize_json`).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60277,
+     "seconds": 2.82
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "ok",
+ "verdict": "NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy."
+}

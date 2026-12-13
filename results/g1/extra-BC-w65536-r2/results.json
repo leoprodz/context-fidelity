@@ -1,0 +1,140 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "answer": "The dropped approach codes in the history are:\n\n- 814 ([t0192])\n- 851 ([t0202])\n- 888 ([t0211])\n- 925 ([t0221])\n\nTotal: **814 + 851 + 888 + 925 = 3478**",
+  "usage": {
+   "prompt_tokens": 62504,
+   "completion_tokens": 213,
+   "total_tokens": 62717,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 152
+   }
+  },
+  "seconds": 4.76,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "answer": "The dropped-approach codes are: 111, 185, 222, 296, 481, 555, 740, 777, 814, 851, 888, 925.\n\nExact total: **6845**",
+  "usage": {
+   "prompt_tokens": 62907,
+   "completion_tokens": 975,
+   "total_tokens": 63882,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 922
+   }
+  },
+  "seconds": 20.14,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62502,
+   "completion_tokens": 6000,
+   "total_tokens": 68502,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 55.97,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 3120,
+   "total_tokens": 66060,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3117
+   }
+  },
+  "seconds": 26.1,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "5 standalone occurrences of `HTTPException`:\n\n- `http-basic-auth.md` [t0202]: 1\n- `oauth2-scopes.md` [t0204]: 3\n- `websockets.md` [t0214]: 1",
+  "usage": {
+   "prompt_tokens": 62515,
+   "completion_tokens": 3403,
+   "total_tokens": 65918,
+   "prompt_tokens_details": {
+    "cached_tokens": 62464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3347
+   }
+  },
+  "seconds": 62.14,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 6000,
+   "total_tokens": 68211,
+   "prompt_tokens_details": {
+    "cached_tokens": 62208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 45.81,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

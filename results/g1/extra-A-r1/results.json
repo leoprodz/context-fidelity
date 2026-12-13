@@ -1,0 +1,71 @@
+[
+ {
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "answer": "The dropped-approach codes are:\n\n111 + 148 + 185 + 222 + 259 + 296 + 333 + 370 + 407 + 444 + 481 + 518 + 555 + 592 + 629 + 666 + 703 + 740 + 777 + 814 + 851 + 888 + 925\n\n**Exact total: 11,914**\n\nSources: [t0007], [t0017], [t0026], [t0036], [t0046], [t0055], [t0066], [t0075], [t0084], [t0095], [t0104], [t0115], [t0124], [t0133], [t0144], [t0153], [t0162], [t0173], [t0182], [t0192], [t0202], [t0211], [t0221]",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 3690,
+   "total_tokens": 416868,
+   "prompt_tokens_details": {
+    "cached_tokens": 73728
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3486
+   }
+  },
+  "seconds": 53.82,
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 6000,
+   "total_tokens": 419176,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 58.72,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "A",
+  "answer": "",
+  "usage": {
+   "prompt_tokens": 413189,
+   "completion_tokens": 6000,
+   "total_tokens": 419189,
+   "prompt_tokens_details": {
+    "cached_tokens": 413184
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6000
+   }
+  },
+  "seconds": 67.69,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

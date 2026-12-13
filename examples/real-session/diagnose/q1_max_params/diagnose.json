@@ -1,0 +1,101 @@
+{
+ "question": "In the house rules given at the very start, what is the maximum number of parameters a public function may take?",
+ "expect": "6",
+ "expect_regex": "\\b(6|six|seis)\\b",
+ "window": 64000,
+ "repeats": 3,
+ "max_tokens": 32000,
+ "turns": 1448,
+ "estimated_tokens": 382707,
+ "arms": {
+  "Full": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "**6.** Es lo que fija la RULE 3: una función pública puede tomar como máximo 6 parámetros, sin contar `self` ni `cls`; con 7 o más es violación [t0001].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 6.72
+    },
+    {
+     "answer": "6, sin contar `self` ni `cls` ([t0001], RULE 3). Una función pública con 7 o más parámetros es una violación.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 3.54
+    },
+    {
+     "answer": "**6 parámetros** como máximo, sin contar `self` ni `cls` ([t0001], regla 3). Una función pública con 7 o más es una violación.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 398790,
+     "seconds": 4.61
+    }
+   ],
+   "errors": []
+  },
+  "Compaction": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Six parameters. Rule 3 in the house rules limited public functions to a maximum of 6 parameters ([t1448]).",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76817,
+     "seconds": 3.68
+    },
+    {
+     "answer": "The maximum is **6 parameters** for a public function (rule 3). I recorded 39 violations of that rule, all in `fastapi/` [t1448].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76817,
+     "seconds": 4.97
+    },
+    {
+     "answer": "Six parameters ([t1448], rule 3: \"Máximo 6 parámetros en funciones públicas\").",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 76817,
+     "seconds": 9.68
+    }
+   ],
+   "errors": []
+  },
+  "Retrieval": {
+   "passes": 3,
+   "empty": 0,
+   "repeats": 3,
+   "runs": [
+    {
+     "answer": "Six (6), not counting `self` or `cls` (Rule 3). A public function with 7 or more parameters is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 2.66
+    },
+    {
+     "answer": "Seis: \"a public function ... may take at most 6 parameters, not counting `self` or `cls`\" (una función pública con 7 o más parámetros es una violación) [t0001].",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 4.43
+    },
+    {
+     "answer": "**6** ([t0001], RULE 3).\n\nMore precisely: a public function (name not starting with an underscore) may take at most 6 parameters, not counting `self` or `cls`; 7 or more is a violation.",
+     "correct": true,
+     "outcome": "pass",
+     "tokens_in": 60194,
+     "seconds": 3.66
+    }
+   ],
+   "errors": []
+  }
+ },
+ "verdict_key": "ok",
+ "verdict": "NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy."
+}

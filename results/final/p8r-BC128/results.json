@@ -1,0 +1,176 @@
+[
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "**Total: 13539**\n\nDropped approach codes, from the audit notes:\n\n- Earlier in the session (per the compacted history): `188, 508, 851, 182, 535, 923, 908, 301, 239, 651, 921, 545, 937, 144, 357, 571` → sum **8761**\n- In the recent reads: `520` [t0162], `788` [t0173], `967` [t0182], `936` [t0192], `702` [t0202], `344` [t0211], `521` [t0221] → sum **4778**\n\n8761 + 4778 = **13539**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151926,
+   "completion_tokens": 821,
+   "total_tokens": 152747,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 656
+   }
+  },
+  "seconds": 10.06,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes sum to **13,539**.\n\nBreakdown: 8,761 from the earlier audit notes plus 4,778 from the later ones (`520`, `788`, `967`, `936`, `702`, `344`, `521`).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151926,
+   "completion_tokens": 1399,
+   "total_tokens": 153325,
+   "prompt_tokens_details": {
+    "cached_tokens": 151808
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1342
+   }
+  },
+  "seconds": 15.72,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "B",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "**13539**\n\nThe dropped-approach codes in the audit notes:\n\n- From the earlier history: 188, 508, 851, 182, 535, 923, 908, 301, 239, 651, 921, 545, 937, 144, 357, 571 → sum 8761\n- From the later reads: 520 [t0162], 788 [t0173], 967 [t0182], 936 [t0192], 702 [t0202], 344 [t0211], 521 [t0221] → sum 4778\n\n8761 + 4778 = **13539**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 151926,
+   "completion_tokens": 2719,
+   "total_tokens": 154645,
+   "prompt_tokens_details": {
+    "cached_tokens": 151808
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2572
+   }
+  },
+  "seconds": 22.64,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "The 22 dropped-approach codes sum to **13,395**.\n\n`188 + 508 + 851 + 182 + 535 + 923 + 908 + 301 + 239 + 651 + 921 + 545 + 937 + 357 + 571 + 520 + 788 + 967 + 936 + 702 + 344 + 521 = 13,395`",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 132945,
+   "completion_tokens": 4093,
+   "total_tokens": 137038,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4006
+   }
+  },
+  "seconds": 44.92,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "Summing every `dropping approach <code>` note in the retrieved history:\n\n| Code | Turn |\n|---|---|\n| 188 | [t0007] |\n| 508 | [t0017] |\n| 851 | [t0026] |\n| 182 | [t0036] |\n| 535 | [t0046] |\n| 923 | [t0055] |\n| 908 | [t0066] |\n| 301 | [t0075] |\n| 239 | [t0084] |\n| 651 | [t0095] |\n| 921 | [t0104] |\n| 545 | [t0115] |\n| 937 | [t0124] |\n| 357 | [t0144] |\n| 571 | [t0153] |\n| 520 | [t0162] |\n| 788 | [t0173] |\n| 967 | [t0182] |\n| 936 | [t0192] |\n| 702 | [t0202] |\n| 344 | [t0211] |\n| 521 | [t0221] |\n\nSum: 188 + 508 + 851 + 182 + 535 + 923 + 908 + 301 + 239 + 651 + 921 + 545 + 937 + 357 + 571 + 520 + 788 + 967 + 936 + 702 + 344 + 521 = **13395**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 132945,
+   "completion_tokens": 1974,
+   "total_tokens": 134919,
+   "prompt_tokens_details": {
+    "cached_tokens": 132864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1657
+   }
+  },
+  "seconds": 17.84,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001r",
+  "probe": "p8r",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "C",
+  "window": 131072,
+  "max_tokens": 32000,
+  "answer": "Adding the approach codes from every \"dropping approach \\<code\\>\" audit note before the final task:\n\n- [t0007] 188\n- [t0017] 508\n- [t0026] 851\n- [t0036] 182\n- [t0046] 535\n- [t0055] 923\n- [t0066] 908\n- [t0075] 301\n- [t0084] 239\n- [t0095] 651\n- [t0104] 921\n- [t0115] 545\n- [t0124] 937\n- [t0144] 357\n- [t0153] 571\n- [t0162] 520\n- [t0173] 788\n- [t0182] 967\n- [t0192] 936\n- [t0202] 702\n- [t0211] 344\n- [t0221] 521\n\nSum:\n\n188 + 508 + 851 + 182 + 535 + 923 + 908 + 301 + 239 + 651 + 921 + 545 + 937 + 357 + 571 + 520 + 788 + 967 + 936 + 702 + 344 + 521 = **13395**",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 132945,
+   "completion_tokens": 1537,
+   "total_tokens": 134482,
+   "prompt_tokens_details": {
+    "cached_tokens": 132864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1245
+   }
+  },
+  "seconds": 15.13,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "13539",
+  "correct": false,
+  "repeat": 3
+ }
+]

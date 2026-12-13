@@ -1,0 +1,5 @@
+p9/B: correct=False exact=False 43.16s
+p9/C: correct=False exact=False 58.07s
+p10/B: correct=False exact=False 20.95s
+p10/C: correct=False exact=False 28.41s
+wrote results/g1/extra-BC-bigcap-w65536-r2

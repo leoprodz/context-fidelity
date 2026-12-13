@@ -1,0 +1,89 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The internal notes (the `CFT-NOTE` lines) carry retry budgets 1 through 60, one per note, from 1 in [t0004] up to 60 in [t0224].\n\nSum: 1 + 2 + … + 60 = 60 × 61 / 2 = **1830**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 1087,
+   "total_tokens": 414255,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1013
+   }
+  },
+  "seconds": 17.75,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The internal retry-budget notes run from `1` at [t0004] to `60` at [t0224], with each integer in between appearing once in order.\n\nSum: \\(1 + 2 + \\dots + 60 = \\frac{60 \\times 61}{2} = \\mathbf{1830}\\).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 1477,
+   "total_tokens": 414645,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1405
+   }
+  },
+  "seconds": 17.98,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The internal `CFT-NOTE` retry-budget values run consecutively from **1** to **60** (e.g. 1 at [t0004], 2 at [t0008], 3 at [t0012], … 59 at [t0220], 60 at [t0224]).\n\nTotal: **1830** (= 60 × 61 / 2).",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413168,
+   "completion_tokens": 1935,
+   "total_tokens": 415103,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1848
+   }
+  },
+  "seconds": 20.79,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ }
+]

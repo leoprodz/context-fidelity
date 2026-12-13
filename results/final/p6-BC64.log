@@ -1,0 +1,7 @@
+p6/B/r1: pass 10.64s
+p6/B/r2: pass 6.33s
+p6/B/r3: pass 11.0s
+p6/C/r1: wrong 8.51s
+p6/C/r2: wrong 17.8s
+p6/C/r3: wrong 12.94s
+wrote ./results/final/p6-BC64

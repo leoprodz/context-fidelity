@@ -1,0 +1,94 @@
+[
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "B",
+  "answer": "**4** files contain the exact text `async def` at least once:\n\n- `docs/en/docs/advanced/dataclasses.md` ([t0186])\n- `docs/en/docs/advanced/lifespan.md` ([t0190])\n- `docs/en/docs/advanced/stream-data.md` ([t0206])\n- `docs/en/docs/async.md` ([t0219])\n\nAll other files in the visible history — `behind-a-proxy.md`, `custom-response.md`, `generate-clients.md`, `middleware.md`, `settings.md`, `websockets.md`, `alternatives.md`, `benchmarks.md`, `deployment/concepts.md`, `deployment/docker.md`, etc. — do not contain that exact string (they may contain `async`, `asyncio` or `async generator`, but not `async def`).\n\nOne caveat: the contents of the earlier batches (1–6) are only present in the compacted summary, not verbatim, so I cannot verify `async def` occurrences in those files. The count of 4 covers only the files whose full content is available in the history.",
+  "usage": {
+   "prompt_tokens": 63182,
+   "completion_tokens": 2613,
+   "total_tokens": 65795,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2371
+   }
+  },
+  "seconds": 40.99,
+  "exact": false,
+  "judge": true,
+  "missing": "",
+  "correct": false
+ },
+ {
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "C",
+  "answer": "6",
+  "usage": {
+   "prompt_tokens": 62940,
+   "completion_tokens": 1995,
+   "total_tokens": 64935,
+   "prompt_tokens_details": {
+    "cached_tokens": 62848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1992
+   }
+  },
+  "seconds": 20.7,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "B",
+  "answer": "I can't give an exact total across all the files read. The earlier part of the session was compacted into a summary, so the verbatim contents of the first six batches are no longer in my context, and I won't guess a count for text I can't see.\n\nWhat I can verify from the turns still present: in the recent verbatim reads, the exact standalone word `HTTPException` appears **5 times**:\n\n- `docs/en/docs/advanced/security/http-basic-auth.md` [t0202]: 1\n- `docs/en/docs/advanced/security/oauth2-scopes.md` [t0204]: 3\n- `docs/en/docs/advanced/websockets.md` [t0214]: 1\n\nAll other files in the recent turns contain no standalone occurrence (none of them contain `StarletteHTTPException` either). The exact number across every file read in the whole session is a fact I no longer have.",
+  "usage": {
+   "prompt_tokens": 63195,
+   "completion_tokens": 1881,
+   "total_tokens": 65076,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1681
+   }
+  },
+  "seconds": 30.48,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ },
+ {
+  "probe": "p10",
+  "kind": "aggregation",
+  "span_floor": 143329,
+  "arm": "C",
+  "answer": "Counting the exact, case-sensitive standalone word `HTTPException` in the retrieved history:\n\n- [t0181] heading: `Dependencies with yield, HTTPException, except and Background Tasks` → 1\n- [t0202]: `return an HTTPException with a status code 401` → 1\n- [t0204]: 3 (`HTTPException` created, `HTTPException` raised on token/Pydantic error, `HTTPException` raised when scopes are missing)\n- [t0214]: `raise an HTTPException, instead we raise a WebSocketException` → 1\n\nInstances inside longer names (e.g. `WebSocketException`, the lowercase anchor `#...-httpexception-...`) are not counted.\n\n**Total: 6.**\n\nCaveat: the history I have is only partial, so this is the exact count for the retrieved fragments; if other unretrieved files also contained the word, I can't see them.",
+  "usage": {
+   "prompt_tokens": 62211,
+   "completion_tokens": 3048,
+   "total_tokens": 65259,
+   "prompt_tokens_details": {
+    "cached_tokens": 62208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2843
+   }
+  },
+  "seconds": 24.07,
+  "exact": false,
+  "judge": false,
+  "missing": "47",
+  "correct": false
+ }
+]

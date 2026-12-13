@@ -1,0 +1,19 @@
+p9/A: correct=True exact=True 164.81s
+p10/A: ERROR The read operation timed out
+Traceback (most recent call last):
+  File "./scripts/g1/retry_run.py", line 26, in <module>
+    runpy.run_path("scripts/run_experiment.py", run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scripts/run_experiment.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "scripts/run_experiment.py", line 138, in main
+    (out_dir / "RESULTS.md").write_text(render_markdown(records))
+                                        ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "scripts/run_experiment.py", line 165, in render_markdown
+    f"| {pid} | {first['kind']} | {first.get('span_floor', 0):,} | "
+                 ~~~~~^^^^^^^^
+KeyError: 'kind'

@@ -1,0 +1,34 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p9",
+  "kind": "aggregation",
+  "span_floor": 156544,
+  "arm": "D",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "16.\n\nThe files containing the exact text `async def` are: [t0032], [t0039], [t0043], [t0062], [t0075], [t0105], [t0111], [t0112], [t0127], [t0128], [t0132], [t0163], [t0183], [t0190], [t0206], [t0219].",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413176,
+   "completion_tokens": 21019,
+   "total_tokens": 434195,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 20923
+   }
+  },
+  "seconds": 181.59,
+  "outcome": "fail",
+  "gate_noul": 0.24092020094394684,
+  "gate_route": "full",
+  "gate_seconds": 0.97,
+  "exact": false,
+  "judge": false,
+  "missing": "18",
+  "correct": false,
+  "repeat": 1
+ }
+]

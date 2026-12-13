@@ -1,0 +1,3 @@
+p6/B: correct=True exact=True 21.08s
+p6/C: correct=False exact=False 22.92s
+wrote results/g1/sweep-w131072-r1

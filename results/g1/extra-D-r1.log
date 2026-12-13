@@ -1,0 +1,4 @@
+p8/D: correct=True exact=True 31.77s
+p9/D: correct=False exact=False 57.68s
+p10/D: correct=False exact=False 65.58s
+wrote results/g1/extra-D-r1

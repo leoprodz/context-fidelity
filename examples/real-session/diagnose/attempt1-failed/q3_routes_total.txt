@@ -1,0 +1,7 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+NO VERDICT: 1 call(s) failed, first: The read operation timed out
+arm         passes  answers                                                                                               tokens in               seconds
+Full        3/3     ok: El total es 475 decoradores , ok: 475 route decorators in tota, ok: 475 route decorators en tota  398799, 398799, 398799  17, 8, 5
+Compaction  3/3     ok: 475 route decorators were lo, ok: 475 route decorators were lo, ok: 475. Summing the `routes=` v  78024, 78024, 78024     7, 9, 8
+Retrieval   0/3     wrong: I can't reliably answer that, wrong: I can't determine that total (1 ERROR)                    61869, 61869            17, 92
+exit 1

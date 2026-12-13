@@ -1,0 +1,7 @@
+p8r/B/r1: pass 62.19s
+p8r/B/r2: pass 25.04s
+p8r/B/r3: pass 13.52s
+p8r/C/r1: wrong 17.8s
+p8r/C/r2: wrong 33.15s
+p8r/C/r3: wrong 28.26s
+wrote ./results/final/p8r-BC64

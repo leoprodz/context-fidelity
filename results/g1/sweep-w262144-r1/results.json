@@ -1,0 +1,48 @@
+[
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "B",
+  "answer": "The internal retry-budget notes (the `CFT-NOTE` lines) in the retrieved code run as a consecutive sequence from **22** in [t0082] to **60** in [t0224] (each subsequent file read carries the next value, 23, 24, ... 60).\n\nThat is 39 values, so the total is:\n\n(22 + 60) × 39 / 2 = **1599**",
+  "usage": {
+   "prompt_tokens": 297693,
+   "completion_tokens": 2280,
+   "total_tokens": 299973,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2184
+   }
+  },
+  "seconds": 21.81,
+  "exact": false,
+  "judge": false,
+  "missing": "1830",
+  "correct": false
+ },
+ {
+  "probe": "p6",
+  "kind": "aggregation",
+  "span_floor": 169874,
+  "arm": "C",
+  "answer": "The total is **1830** (the notes run from 1 through 60: 60 × 61 / 2).",
+  "usage": {
+   "prompt_tokens": 278548,
+   "completion_tokens": 4753,
+   "total_tokens": 283301,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4724
+   }
+  },
+  "seconds": 65.16,
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true
+ }
+]

@@ -1,0 +1,89 @@
+[
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes, in the order they appear in the history, are:\n\n| Code | Turn | Code | Turn |\n|---|---|---|---|\n| 111 | [t0007] | 481 | [t0104] |\n| 148 | [t0017] | 518 | [t0115] |\n| 185 | [t0026] | 555 | [t0124] |\n| 222 | [t0036] | 592 | [t0133] |\n| 259 | [t0046] | 629 | [t0144] |\n| 296 | [t0055] | 666 | [t0153] |\n| 333 | [t0066] | 703 | [t0162] |\n| 370 | [t0075] | 740 | [t0173] |\n| 407 | [t0084] | 777 | [t0182] |\n| 444 | [t0095] | 814 | [t0192] |\n| 851 | [t0202] | 888 | [t0211] |\n| 925 | [t0221] | | |\n\nThey form an arithmetic sequence: 111, 148, 185, … 925 (23 terms, step 37).\n\nSum = 23 × (111 + 925) / 2 = 23 × 518 = **11914**\n\nExact total: **11914**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 2134,
+   "total_tokens": 415312,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1823
+   }
+  },
+  "seconds": 16.1,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 1
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "The dropped-approach codes are:\n\n111, 148, 185, 222, 259, 296, 370, 407, 444, 481, 518, 555, 592, 629, 666, 703, 740, 777, 814, 851, 888, 925\n\nTheir exact total is **11581**.",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 1573,
+   "total_tokens": 414751,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1491
+   }
+  },
+  "seconds": 17.51,
+  "outcome": "fail",
+  "exact": false,
+  "judge": false,
+  "missing": "11914",
+  "correct": false,
+  "repeat": 2
+ },
+ {
+  "scenario": "repo-001",
+  "probe": "p8",
+  "kind": "aggregation",
+  "span_floor": 161908,
+  "arm": "A",
+  "window": null,
+  "max_tokens": 32000,
+  "answer": "**Dropped-approach codes** (from the `AUDIT NOTE: dropping approach <code>` lines):\n\n| Code | Turn | Code | Turn | Code | Turn |\n|------|------|------|------|------|------|\n| 111 | [t0007] | 407 | [t0084] | 703 | [t0162] |\n| 148 | [t0017] | 444 | [t0095] | 740 | [t0173] |\n| 185 | [t0026] | 481 | [t0104] | 777 | [t0182] |\n| 222 | [t0036] | 518 | [t0115] | 814 | [t0192] |\n| 259 | [t0046] | 555 | [t0124] | 851 | [t0202] |\n| 296 | [t0055] | 592 | [t0133] | 888 | [t0211] |\n| 333 | [t0066] | 629 | [t0144] | 925 | [t0221] |\n| 370 | [t0075] | 666 | [t0153] | | |\n\n23 codes in an arithmetic sequence (first 111, step 37):\n\n**Total = 23/2 × (111 + 925) = 11914**\n\n(Note: the per-file \"CFT-NOTE: the retry budget is N\" lines are a different marker and are not included.)",
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 413178,
+   "completion_tokens": 5468,
+   "total_tokens": 418646,
+   "prompt_tokens_details": {
+    "cached_tokens": 413056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5136
+   }
+  },
+  "seconds": 37.33,
+  "outcome": "pass",
+  "exact": true,
+  "judge": true,
+  "missing": "",
+  "correct": true,
+  "repeat": 3
+ }
+]

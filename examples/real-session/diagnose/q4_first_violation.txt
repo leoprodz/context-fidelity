@@ -1,0 +1,8 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+arm         passes  answers                                                                                               tokens in               seconds
+Full        3/3     ok: `fastapi/_compat/v2.py` — fu, ok: `fastapi/_compat/v2.py` — fi, ok: `fastapi/_compat/v2.py` — it  398798, 398798, 398798  12, 13, 9
+Compaction  3/3     ok: `fastapi/_compat/v2.py` — it, ok: fastapi/_compat/v2.py, ok: `fastapi/_compat/v2.py` — it         76764, 76764, 76764     11, 6, 3
+Retrieval   3/3     ok: fastapi/_compat/v2.py — it w, ok: `fastapi/_compat/v2.py` — th, ok: `fastapi/_compat/v2.py` — th  60277, 60277, 60277     4, 6, 3
+NOT CONTEXT-SENSITIVE at 64,000: this question survives your memory policy.
+wrote examples/real-session/diagnose/q4_first_violation/diagnose.json
+exit 0

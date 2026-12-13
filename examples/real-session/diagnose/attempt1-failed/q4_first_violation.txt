@@ -1,0 +1,7 @@
+1448 turns, about 382,707 tokens. Window 64,000, 3 repeats.
+NO VERDICT: 1 call(s) failed, first: summarizer returned an empty summary (output budget)
+arm         passes  answers                                                                                               tokens in               seconds
+Full        3/3     ok: fastapi/_compat/v2.py Es el , ok: `fastapi/_compat/v2.py` — fu, ok: `fastapi/_compat/v2.py` — it  398798, 398798, 398798  13, 9, 5
+Compaction  2/3     ok: `fastapi/_compat/v2.py` — it, ok: `fastapi/_compat/v2.py` — es (1 ERROR)                          79034, 79034            6, 5
+Retrieval   3/3     ok: `fastapi/_compat/v2.py` — it, ok: `fastapi/_compat/v2.py` — it, ok: `fastapi/_compat/v2.py` — it  60277, 60277, 60277     3, 8, 5
+exit 1

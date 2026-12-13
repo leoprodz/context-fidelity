@@ -1,0 +1,7 @@
+229 turns, about 363,489 tokens. Window 64,000, 2 repeats.
+arm         passes  answers                                                                   tokens in       seconds
+Full        0/2     wrong: 2795 — the sum of all 58 `CF, wrong: The exact total of the retry  408561, 408561  54, 97
+Compaction  0/2     wrong: Summing every `CFT-NOTE: the, wrong: Total: 2741 How I got it: -   58304, 58304    27, 25
+Retrieval   0/2     wrong: The retry-budget values are:, wrong: The exact total is 863. Summ  62038, 62038    8, 20
+NOT A MEMORY PROBLEM (or the history does not contain the answer): even with everything in view the model missed it. More context will not fix this.
+wrote results/diagnose-final/p6r/diagnose.json
