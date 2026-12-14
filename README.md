@@ -1,18 +1,40 @@
 # Context Fidelity Test
 
-**Your AI session compacted and something is gone, and you cannot tell what. Context Fidelity Test shows what the compaction lost, proven by replay against the whole history, and gives it back as a note you can paste into your session.**
+**Your AI session compacted and you cannot tell whether your agent now behaves differently. Context Fidelity Test replays fixed tasks against the whole history, the real compaction summary and a strong small-context rival, and scores every answer with code.**
 
 ![A long ribbon of conversation turns with one turn lifted out](docs/hero-cft.jpg)
 
-This is for anyone running long Claude Code or other agent sessions. After a compaction, `cft audit` reads the whole session in one request, lists facts the summary dropped, proves each loss by replay and writes a note to paste back. It stores nothing; it is a check, not a memory layer. When a long-running agent gets something wrong, the same method also tells you whether it forgot or whether it never could, which are two different repairs.
+## The main result: eight frozen tasks, three memory setups
 
-Context Fidelity Test (CFT) replays questions over your agent's real history, finds the turns the answer depends on, tells you which of them your memory setup dropped, and re-runs with those turns pinned.
+One real Claude Code session (an audit of the public FastAPI repository, 1,448 turns, compacted once by Claude Code). Before any model ran, we froze eight tasks from it ([behavior/manifest.json](behavior/manifest.json), with hashes), each with a checker that is plain code. Every task continues the real audit at a point after the compaction. Each ran three times per setup, same model, same task text, 8K output limit.
 
-Paste the transcript into a chat and you get an answer from one reading of it. Context Fidelity Test runs the removals and the replays for you and counts the results, so you get the turns the answer depends on and a fix that was re-run before you trust it.
+| | Whole history | Real compaction summary + later turns | Small-context rival (64K per call) |
+|---|---|---|---|
+| Cases solved (checker passes in 2 of 3 runs) | 8 of 8 | 8 of 8 | 8 of 8 |
+| Runs passed | 24 of 24 | 24 of 24 | 23 of 24 |
+| Runs that did not complete (timeouts, errors, empty replies) | 0 | 0 | 0 |
+| Model requests | 24 | 24 | 72 (plus 11 to build its notes) |
 
-**Why the whole history in one request.** To blame one piece of the history, everything else has to stay in view while that piece is removed. So every replay sends the whole session to Savant in a single request (about 382,707 tokens for the real session below). A model that cannot hold the session has to summarize or search first, and that step is the thing under test.
+Plain reading: **we found no behavior regression in this session. The long-context advantage was not shown against a competent external memory.** The compaction summary kept every rule and convention the tasks needed, and the rival, which searches the whole history, tied. The one rival miss was a formatting slip ("RULE 1 (httpx)" instead of "rule1 httpx"), counted as a miss because the checker was frozen. Per-case numbers are in [results/behavior/summary.md](results/behavior/summary.md), every answer in `results/behavior/runs.jsonl`.
 
-[Landing page](https://context-fidelity-test-production.up.railway.app/) · [Demo video](docs/demo/demo.mp4) · Built with SubQ Savant and Snap for the Contextmaxxing competition.
+What this does and does not show:
+- It does not show that compaction is harmless. It shows one session whose summary was good. The tasks are mechanical (apply the house rules to the next file) and all eight come from one session; seven need two separated fragments (the rules at turn 1 and a later convention), one needs only the rules.
+- The rival is our best attempt, not the best possible one: it reads the history in 24K blocks into a short structured ledger, searches the original text with keyword search (BM25), reads neighbouring turns, can search literally and run Python over the whole history, and makes three calls of at most 64K tokens each. We skipped embeddings (this repo's core has none). Its last ledger block came back cut short; the case that used it still passed 3 of 3.
+- We did not run the repair experiment (restore note against a same-length control note), because it needs a case where the whole history passes and the compaction fails, and there was none.
+
+To re-run it (needs the key; stops unless Savant is listed Free): `python3 behavior/run_behavior.py`, then `python3 behavior/report.py`. The frozen manifest, the checker and the history are hash-checked before any run.
+
+## What the tool does
+
+This is for anyone running long Claude Code or other agent sessions. `cft audit` reads a compacted session in one request, lists facts the summary dropped, replays each one and writes a note you can paste back. `cft diagnose` and `cft locate` do the same for one question you already know the answer to. The tool stores nothing; it is a check, not a memory layer.
+
+On the one real session it found three small lost facts (a version string and two "empty file" warnings). Pinned back, one repair passed 2 of 2, one 1 of 2 and one 0 of 2. It detects some behavior differences and checks the repairs it proposes; it does not promise to return everything a compaction lost.
+
+Paste the transcript into a chat and you get an answer from one reading of it. Context Fidelity Test runs the same task several times against each memory setup and scores every answer with code, so a difference is a count, not an opinion.
+
+**How the replays are built.** Our controlled replays send the whole session to Savant in one request, so everything except the removed piece stays in view. That is how we implemented it. It is not a proof that a short-context system with external memory cannot do the same job; the rival test above is our attempt at that comparison, and it tied.
+
+[Landing page](https://context-fidelity-test-production.up.railway.app/) · [Demo video](docs/demo/demo.mp4) · Built with SubQ Savant for the Contextmaxxing competition.
 
 ## Two things you can run today
 
@@ -98,7 +120,9 @@ RESULT: SPREAD. 5 of 8 segments are load-bearing.
 Removing most single segments broke the answer, so this search found no short list of turns to pin.
 ```
 
-## Does a short-context method do the same job?
+## Earlier functional checks with planted values (not the main argument)
+
+The tables below use histories where we planted values and then asked for sums, which a short pipeline that cannot run code gets wrong by design. They show the tool works; they are not evidence about real agents. The main result is at the top.
 
 The contest question is whether a short-context model with retrieval could do what the whole-history request does. We built two fairer short arms and ran them on the same questions, at the same 64K window ([docs/arms2.md](docs/arms2.md), measured table in [docs/arms2-table.md](docs/arms2-table.md)):
 
@@ -126,12 +150,11 @@ Plain reading:
 
 ## How this uses Savant
 
-"Replay everything except this piece" is a controlled experiment only if the rest of the history is really in view. That needs a model that can hold the entire session in one request.
+Our "replay everything except this piece" runs send the whole session in one request, so the rest of the history is in view. That is a property of how we built the tool, and it needs a model that can hold the whole session.
 
-- **The whole-history view leaves nothing out.** It sends the whole session in a single request (413,168 tokens for the bundled history). A short-window model running the same search over chunks would be testing its own memory with its own memory. We did not build or measure that alternative.
+- **The whole-history view leaves nothing out.** It sends the whole session in a single request (413,168 tokens for the bundled history). A short-window model running the same search over chunks would be testing its own memory with its own memory. (We later built the strong small-context rival described at the top; it tied.) We did not build or measure that alternative.
 - **Locating is many whole-history requests.** The pinpoint run above sent 24 requests, each the whole history minus one piece, and used 10,796,852 input tokens in 252 seconds.
 - **Same model in every view.** Summary and search views are also answered by Savant, so only the context changes between views, never the model.
-- **Snap as a gate.** Before sending the full history, Snap is asked whether the retrieved fragments contain the exact answer. Below 90% confidence the question goes to the full history. In the final runs Snap declined the fragments on all 6 probes (confidence 2.9% to 79.4%). We have not calibrated the 90% threshold.
 
 ## Results
 

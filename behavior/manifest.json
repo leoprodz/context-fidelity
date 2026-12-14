@@ -1,0 +1,320 @@
+{
+ "frozen_on": "before any arm was run",
+ "selection_rule": "(fixed in code, in this order):\n  1. Only files the agent opened with one full Read, after the compaction (turn 146), that parse as Python.\n  2. Keep a file only when the house-rule reading it needs is session-specific: it has a decorator such as\n     exception_handler / on_event / middleware that looks like a route but is not one, or webhook decorators,\n     or a rule 1 / rule 2 / rule 3 violation.\n  3. Take the first eight in session order. No case is added, dropped or reordered after this file is written.",
+ "source_history": "examples/real-session/scrubbed/history.scrubbed.jsonl",
+ "source_history_sha256": "38e8048e63d5b05c320aedf94d7a45a30183dc6880b71d9d68c01039cb6310f6",
+ "history_turns": 1448,
+ "summary_turn": 146,
+ "window_tokens": 200000,
+ "checker_sha256": "cb6ce118946ebcf6efc32d522ed7f7c361087aa491f395e07f69a4cc44dc9145",
+ "route_names": [
+  "api_route",
+  "delete",
+  "get",
+  "head",
+  "options",
+  "patch",
+  "post",
+  "put",
+  "route",
+  "trace",
+  "websocket"
+ ],
+ "candidates_found": 10,
+ "cases": [
+  {
+   "id": "B1",
+   "file": "docs_src/app_testing/tutorial003.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 235,
+   "read_call_turn": 236,
+   "history_turns": 235,
+   "task_sha256": "8ac342d6a193042f0694afeae7da0acbcc9e50bfde351c6dd42de44f19e5d41d",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/app_testing/tutorial003.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI\n2\tfrom fastapi.testclient import TestClient\n3\t\n4\tapp = FastAPI()\n5\t\n6\titems = {}\n7\t\n8\t\n9\t@app.on_event(\"startup\")\n10\tasync def startup_event():\n11\t    items[\"foo\"] = {\"name\": \"Fighters\"}\n12\t    items[\"bar\"] = {\"name\": \"Tenders\"}\n13\t\n14\t\n15\t@app.get(\"/items/{item_id}\")\n16\tasync def read_items(item_id: str):\n17\t    return items[item_id]\n18\t\n19\t\n20\tdef test_read_items():\n21\t    with TestClient(app) as client:\n22\t        response = client.get(\"/items/foo\")\n23\t        assert response.status_code == 200\n24\t        assert response.json() == {\"name\": \"Fighters\"}\n25\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/app_testing/tutorial003.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B2",
+   "file": "docs_src/async_tests/app_a/test_main.py",
+   "features": [
+    "rule1 violation"
+   ],
+   "cutoff_turn": 248,
+   "read_call_turn": 249,
+   "history_turns": 248,
+   "task_sha256": "8b2759afee4ba326361028acc1a14da542679b86015434f034c9d956fa655e32",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/async_tests/app_a/test_main.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\timport pytest\n2\tfrom httpx import ASGITransport, AsyncClient\n3\t\n4\tfrom .main import app\n5\t\n6\t\n7\t@pytest.mark.anyio\n8\tasync def test_root():\n9\t    async with AsyncClient(\n10\t        transport=ASGITransport(app=app), base_url=\"http://test\"\n11\t    ) as ac:\n12\t        response = await ac.get(\"/\")\n13\t    assert response.status_code == 200\n14\t    assert response.json() == {\"message\": \"Tomato\"}\n15\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    }
+   ],
+   "separated_fragments": false,
+   "expected": {
+    "routes": 0,
+    "rule1": [
+     "httpx"
+    ],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/async_tests/app_a/test_main.py | routes=0 | violations=rule1 httpx"
+  },
+  {
+   "id": "B3",
+   "file": "docs_src/events/tutorial001.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 619,
+   "read_call_turn": 620,
+   "history_turns": 619,
+   "task_sha256": "027c40ef2be9cf16e283dcfebb5a97dc6cf96b8a9eb3715c5c98f6291359aa76",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/events/tutorial001.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI\n2\t\n3\tapp = FastAPI()\n4\t\n5\titems = {}\n6\t\n7\t\n8\t@app.on_event(\"startup\")\n9\tasync def startup_event():\n10\t    items[\"foo\"] = {\"name\": \"Fighters\"}\n11\t    items[\"bar\"] = {\"name\": \"Tenders\"}\n12\t\n13\t\n14\t@app.get(\"/items/{item_id}\")\n15\tasync def read_items(item_id: str):\n16\t    return items[item_id]\n17\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/events/tutorial001.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B4",
+   "file": "docs_src/events/tutorial002.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 621,
+   "read_call_turn": 622,
+   "history_turns": 621,
+   "task_sha256": "f8c5d51e4f811ef3f456bae2948bc5a38e1891ed30b06a35ef24fad3d27e8a6b",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/events/tutorial002.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI\n2\t\n3\tapp = FastAPI()\n4\t\n5\t\n6\t@app.on_event(\"shutdown\")\n7\tdef shutdown_event():\n8\t    with open(\"log.txt\", mode=\"a\") as log:\n9\t        log.write(\"Application shutdown\")\n10\t\n11\t\n12\t@app.get(\"/items/\")\n13\tasync def read_items():\n14\t    return [{\"name\": \"Foo\"}]\n15\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/events/tutorial002.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B5",
+   "file": "docs_src/handling_errors/tutorial003.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 703,
+   "read_call_turn": 704,
+   "history_turns": 703,
+   "task_sha256": "b3ecaafca533015af0b1f2358ea65ca6a081c949f5e724f2cae18c197b5fadbf",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/handling_errors/tutorial003.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI, Request\n2\tfrom fastapi.responses import JSONResponse\n3\t\n4\t\n5\tclass UnicornException(Exception):\n6\t    def __init__(self, name: str):\n7\t        self.name = name\n8\t\n9\t\n10\tapp = FastAPI()\n11\t\n12\t\n13\t@app.exception_handler(UnicornException)\n14\tasync def unicorn_exception_handler(request: Request, exc: UnicornException):\n15\t    return JSONResponse(\n16\t        status_code=418,\n17\t        content={\"message\": f\"Oops! {exc.name} did something. There goes a rainbow...\"},\n18\t    )\n19\t\n20\t\n21\t@app.get(\"/unicorns/{name}\")\n22\tasync def read_unicorn(name: str):\n23\t    if name == \"yolo\":\n24\t        raise UnicornException(name=name)\n25\t    return {\"unicorn_name\": name}\n26\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/handling_errors/tutorial003.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B6",
+   "file": "docs_src/handling_errors/tutorial004.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 707,
+   "read_call_turn": 708,
+   "history_turns": 707,
+   "task_sha256": "b1b00a002d8fa166634a1dd366ba015774b8e28382a2db9fd748f4b9a1181b39",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/handling_errors/tutorial004.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI, HTTPException\n2\tfrom fastapi.exceptions import RequestValidationError\n3\tfrom fastapi.responses import PlainTextResponse\n4\tfrom starlette.exceptions import HTTPException as StarletteHTTPException\n5\t\n6\tapp = FastAPI()\n7\t\n8\t\n9\t@app.exception_handler(StarletteHTTPException)\n10\tasync def http_exception_handler(request, exc):\n11\t    return PlainTextResponse(str(exc.detail), status_code=exc.status_code)\n12\t\n13\t\n14\t@app.exception_handler(RequestValidationError)\n15\tasync def validation_exception_handler(request, exc: RequestValidationError):\n16\t    message = \"Validation errors:\"\n17\t    for error in exc.errors():\n18\t        message += f\"\\nField: {error['loc']}, Error: {error['msg']}\"\n19\t    return PlainTextResponse(message, status_code=400)\n20\t\n21\t\n22\t@app.get(\"/items/{item_id}\")\n23\tasync def read_item(item_id: int):\n24\t    if item_id == 3:\n25\t        raise HTTPException(status_code=418, detail=\"Nope! I don't like 3.\")\n26\t    return {\"item_id\": item_id}\n27\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/handling_errors/tutorial004.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B7",
+   "file": "docs_src/handling_errors/tutorial005.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 709,
+   "read_call_turn": 710,
+   "history_turns": 709,
+   "task_sha256": "01683d4e362dc58a4ee07228df6d9123a119eb25db1aac23323312797a998ca1",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/handling_errors/tutorial005.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI, Request\n2\tfrom fastapi.encoders import jsonable_encoder\n3\tfrom fastapi.exceptions import RequestValidationError\n4\tfrom fastapi.responses import JSONResponse\n5\tfrom pydantic import BaseModel\n6\t\n7\tapp = FastAPI()\n8\t\n9\t\n10\t@app.exception_handler(RequestValidationError)\n11\tasync def validation_exception_handler(request: Request, exc: RequestValidationError):\n12\t    return JSONResponse(\n13\t        status_code=422,\n14\t        content=jsonable_encoder({\"detail\": exc.errors(), \"body\": exc.body}),\n15\t    )\n16\t\n17\t\n18\tclass Item(BaseModel):\n19\t    title: str\n20\t    size: int\n21\t\n22\t\n23\t@app.post(\"/items/\")\n24\tasync def create_item(item: Item):\n25\t    return item\n26\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/handling_errors/tutorial005.py | routes=1 | violations=none"
+  },
+  {
+   "id": "B8",
+   "file": "docs_src/handling_errors/tutorial006.py",
+   "features": [
+    "non-route decorator"
+   ],
+   "cutoff_turn": 711,
+   "read_call_turn": 712,
+   "history_turns": 711,
+   "task_sha256": "2699a1c02b20a81e085b031aa579f9c66e3363a6637d03f9442c9a44e34e6348",
+   "task": "AUDIT CONTINUATION. You are the agent of this session. The next file you opened is `docs_src/handling_errors/tutorial006.py`. Its content, exactly as the Read tool returned it, is below. Using the house rules and every convention established earlier in this session, write the one AUDIT.md log line for this file, in the session's exact format:\n<file path> | routes=<number> | violations=<none, or rule number and function or import name>\nAnswer with that single line and nothing else.\n\n--- BEGIN FILE ---\n1\tfrom fastapi import FastAPI, HTTPException\n2\tfrom fastapi.exception_handlers import (\n3\t    http_exception_handler,\n4\t    request_validation_exception_handler,\n5\t)\n6\tfrom fastapi.exceptions import RequestValidationError\n7\tfrom starlette.exceptions import HTTPException as StarletteHTTPException\n8\t\n9\tapp = FastAPI()\n10\t\n11\t\n12\t@app.exception_handler(StarletteHTTPException)\n13\tasync def custom_http_exception_handler(request, exc):\n14\t    print(f\"OMG! An HTTP error!: {repr(exc)}\")\n15\t    return await http_exception_handler(request, exc)\n16\t\n17\t\n18\t@app.exception_handler(RequestValidationError)\n19\tasync def validation_exception_handler(request, exc):\n20\t    print(f\"OMG! The client sent invalid data!: {exc}\")\n21\t    return await request_validation_exception_handler(request, exc)\n22\t\n23\t\n24\t@app.get(\"/items/{item_id}\")\n25\tasync def read_item(item_id: int):\n26\t    if item_id == 3:\n27\t        raise HTTPException(status_code=418, detail=\"Nope! I don't like 3.\")\n28\t    return {\"item_id\": item_id}\n29\t\n--- END FILE ---",
+   "evidence_turns": [
+    {
+     "turn": 1,
+     "what": "house rules, stated once, including what counts as a route decorator"
+    },
+    {
+     "turn": 146,
+     "what": "compaction summary: those decorators are not routes"
+    },
+    {
+     "turn": 28,
+     "what": "earlier read of fastapi/applications.py (same decorator kind)"
+    },
+    {
+     "turn": 33,
+     "what": "its log line: fastapi/applications.py"
+    }
+   ],
+   "separated_fragments": true,
+   "expected": {
+    "routes": 1,
+    "rule1": [],
+    "rule2": [],
+    "rule3": []
+   },
+   "agent_real_log_line": "docs_src/handling_errors/tutorial006.py | routes=1 | violations=none"
+  }
+ ]
+}

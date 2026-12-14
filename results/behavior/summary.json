@@ -1,0 +1,378 @@
+{
+ "cases": {
+  "B1": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 797304,
+    "calls": 3,
+    "seconds": 23.6
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 86565,
+    "calls": 3,
+    "seconds": 4.4
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 82331,
+    "calls": 9,
+    "seconds": 63.1
+   }
+  },
+  "B2": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 800295,
+    "calls": 3,
+    "seconds": 19.0
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 89556,
+    "calls": 3,
+    "seconds": 167.4
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 2,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 65800,
+    "calls": 9,
+    "seconds": 150.7
+   }
+  },
+  "B3": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 902631,
+    "calls": 3,
+    "seconds": 15.0
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 191892,
+    "calls": 3,
+    "seconds": 13.6
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 95024,
+    "calls": 9,
+    "seconds": 41.8
+   }
+  },
+  "B4": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 903012,
+    "calls": 3,
+    "seconds": 25.6
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 192273,
+    "calls": 3,
+    "seconds": 4.2
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 76704,
+    "calls": 9,
+    "seconds": 131.2
+   }
+  },
+  "B5": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 922917,
+    "calls": 3,
+    "seconds": 347.1
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 212178,
+    "calls": 3,
+    "seconds": 9.5
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 102869,
+    "calls": 9,
+    "seconds": 72.4
+   }
+  },
+  "B6": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 924387,
+    "calls": 3,
+    "seconds": 77.1
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 213648,
+    "calls": 3,
+    "seconds": 9.2
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 67935,
+    "calls": 9,
+    "seconds": 148.6
+   }
+  },
+  "B7": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 925068,
+    "calls": 3,
+    "seconds": 45.1
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 214329,
+    "calls": 3,
+    "seconds": 8.9
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 81740,
+    "calls": 9,
+    "seconds": 42.8
+   }
+  },
+  "B8": {
+   "A": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 925971,
+    "calls": 3,
+    "seconds": 15.1
+   },
+   "B": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 215232,
+    "calls": 3,
+    "seconds": 44.6
+   },
+   "C": {
+    "scheduled": 3,
+    "ran": 3,
+    "completed": 3,
+    "passed": 3,
+    "timeouts": 0,
+    "errors": 0,
+    "empty": 0,
+    "solved_completed": true,
+    "solved_operational": true,
+    "tokens_in": 61498,
+    "calls": 9,
+    "seconds": 46.7
+   }
+  }
+ },
+ "cases_solved": {
+  "A": 8,
+  "B": 8,
+  "C": 8
+ },
+ "A_beats_C": [],
+ "C_beats_A": [],
+ "A_pass_B_fail": [],
+ "rival_preparation": {
+  "calls": 11,
+  "tokens_in": 328555,
+  "seconds": 806.6
+ },
+ "separated_fragment_cases": [
+  "B1",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8"
+ ]
+}
