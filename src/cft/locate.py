@@ -400,9 +400,9 @@ def render(result: dict, window: int, out: Path) -> str:
     pins = result.get("pins", [])
     if kind == "SPREAD":
         lines.append(f"RESULT: SPREAD. {s['load_bearing_segments']} of {s['segments']} segments "
-                     f"({result['spread_fraction']:.0%}) are load-bearing.")
-        lines.append("This question needs the whole history. No small pin list exists; "
-                     "a short memory policy will not hold it.")
+                     f"are load-bearing.")
+        lines.append("Removing most single segments broke the answer, so this search found no short list "
+                     "of turns to pin.")
     elif kind == "NONE":
         lines.append("RESULT: NO SINGLE PIECE. Removing any one segment leaves the answer correct, "
                      "so the evidence is repeated in several places or does not come from the history.")

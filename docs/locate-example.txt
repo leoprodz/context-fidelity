@@ -1,3 +1,4 @@
+# Note: the two SPREAD lines below use the current wording of the tool. The run itself (calls, tokens, 5 of 8) is unchanged.
 # Run A: pinpoint (bundled history + one early house-rule turn), 64K window
 $ python3 -m cft locate --history results/locate-example/pinpoint-history.jsonl --question What\ is\ the\ maximum\ number\ of\ parameters\ a\ public\ function\ may\ take\ in\ this\ project\? --expect-regex \\b11\\b --window 64000 --policy both --repeats 2 --max-calls 60 --require-free --out results/locate-example/pinpoint
 locating over 230 turns, about 363,529 tokens...
@@ -21,7 +22,7 @@ locating over 229 turns, about 363,489 tokens...
 Check: with the whole history the model answers correctly 2/2.
 Search: removed each of 8 segments in turn; 5 broke the answer. 14 of 24 calls used.
   unstable (failed once, not again; not trusted): turns 76-104
-RESULT: SPREAD. 5 of 8 segments (62%) are load-bearing.
-This question needs the whole history. No small pin list exists; a short memory policy will not hold it.
+RESULT: SPREAD. 5 of 8 segments are load-bearing.
+Removing most single segments broke the answer, so this search found no short list of turns to pin.
 16 model calls, 5,824,042 input tokens, 450 s. Log and result.json in results/locate-example/spread
 

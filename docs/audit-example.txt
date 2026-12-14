@@ -1,0 +1,22 @@
+auditing 1448 turns, about 382,707 tokens...
+Session: 1448 turns, about 382,707 tokens. Compaction at turn 146.
+BEFORE:  145 turns, about 245,652 tokens (what the summary replaced)
+SUMMARY: about 3,224 tokens (what the agent carried)
+AFTER:   1302 turns, about 133,828 tokens. View (a) window 200,000.
+Proposed 7 items. Dropped by code: 0 quote not in the cited turn, 4 answer already in SUMMARY, 0 malformed, 0 duplicate. 3 left to replay, 2 repeats per view.
+
+1. [t0012] CONFIRMED LOST  (a) summary+after 0/2, (b) whole history 2/2
+   Q: What version string is declared in fastapi/__init__.py?  Expected: 0.168.0
+   Quote: "__version__ = "0.168.0""  Summary says: nothing
+2. [t0046] UNSTABLE  (a) summary+after 0/2, (b) whole history 1/2
+   Q: What did the Read of fastapi/dependencies/__init__.py return?  Expected: empty
+   Quote: "Warning: the file exists but the contents are empty."  Summary says: nothing; it only says the fastapi/ files were read in order
+3. [t0081] CONFIRMED LOST  (a) summary+after 0/2, (b) whole history 2/2
+   Q: What did the Read of fastapi/openapi/__init__.py return?  Expected: empty
+   Quote: "Warning: the file exists but the contents are empty."  Summary says: nothing
+
+RESULT: 2 confirmed lost, 0 not lost after all, 0 not answerable, 1 unstable, 0 errored.
+PIN THESE TURNS: t0012, t0081
+  t0012: "__version__ = "0.168.0""  FIX VERIFIED 2/2
+  t0081: "Warning: the file exists but the contents are empty."  FIX VERIFIED 2/2
+17 model calls, 4,252,805 input tokens, 248 s. Log and audit.json in evidence/G1/cft-audit

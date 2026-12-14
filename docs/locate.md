@@ -51,8 +51,8 @@ every finished call.
 
 - `PIN THESE TURNS: 3, 41` is the block to paste into your agent setup: keep those turns
   verbatim at the top of the context, whatever else is dropped.
-- `SPREAD` means the answer needs the whole history. There is no small pin list; do not
-  try to build one.
+- `SPREAD` means removing most single segments broke the answer, so this search found no
+  short list of turns to pin. It does not prove that no short list exists.
 - `unstable` turns failed once and passed on the second run. They are not evidence.
 - "budget ran out" means some segments were not tested or a load-bearing range was only
   narrowed, not reduced to single turns. Raise `--max-calls`.

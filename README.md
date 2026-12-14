@@ -2,27 +2,57 @@
 
 **When a long-running agent gets something wrong, you need to know whether it forgot or whether it never could. Those are two different repairs.**
 
-Context Fidelity Test (CFT) replays one question over your agent's real history, finds the exact turns the answer depends on, tells you which of them your memory setup dropped, and re-runs to prove the fix.
+Context Fidelity Test (CFT) replays questions over your agent's real history, finds the turns the answer depends on, tells you which of them your memory setup dropped, and re-runs with those turns pinned.
 
 Paste the transcript into a chat and you get a guess. Context Fidelity Test removes the history piece by piece and replays the rest, so you get the turns the answer depends on and a fix that was re-run before you trust it.
 
-**Why the whole history in one request.** The only fair control for a memory setup is the same question with nothing left out. Savant takes the full session in a single request (363,529 tokens in the example), and each replay sends it again with one piece removed. A model that cannot hold the session has to summarize or search first, and that is the thing under test. The example below took 34 requests and 10,796,852 tokens to find one 40-token rule at turn 3 that search had dropped. With that turn pinned, the fix passed 2 of 2.
-
 [Landing page](https://context-fidelity-test-production.up.railway.app/) · [Demo video](docs/demo/demo.mp4) · Built with SubQ Savant and Snap for the Contextmaxxing competition.
+
+## Two things you can run today
+
+**1. "What did my agent's compaction lose?"** For a Claude Code session that Claude Code itself compacted. No question to prepare.
+
+```bash
+export SUBQ_API_KEY=...        # your SubQ API key
+export PYTHONPATH=src
+python3 -m cft audit --session ~/.claude/projects/<project>/<session>.jsonl \
+  --require-free --propose-effort low --out audit-out
+```
+
+One request reads everything the compaction replaced and proposes facts the summary dropped. Code removes proposals whose quote is not in the cited turn, and those whose answer the summary already holds. Each survivor is replayed two ways: with what the agent really had (summary plus later turns) and with the whole history in one request. Then the lost facts are pinned back and re-run. Details in [docs/audit.md](docs/audit.md).
+
+Real result, on a real 1,448-turn Claude Code session that was compacted from 373,091 to 14,167 tokens ([docs/audit-example.txt](docs/audit-example.txt)):
+
+- 7 facts proposed. 4 were dropped by code because the summary already held the answer. 3 were left to replay.
+- 2 confirmed lost, 1 unstable (the whole history answered right 1 of 2 times).
+- Both confirmed items are small: a version string (`0.168.0`) and an "empty file" warning from a file read. This compaction lost almost nothing the audit could confirm. Your own sessions may differ.
+- Re-run with the lost turns pinned: the tool printed 2/2 for both. Reading the answers by hand, one is solid and the other passed 1 of 2: its first answer said it could not tell whether the file was empty, and the lenient answer matcher counted that as right.
+- 17 model calls, 4,252,805 input tokens, 248 seconds, 0 paid spend.
+
+Read it as a method that works on one session, not as a verdict on compaction. The list of proposals is incomplete by construction, the model that proposes the facts is the model that answers them, and the matcher is English only (it missed one correct answer written in Spanish). With the default reasoning effort the proposal request timed out twice, about 21 minutes, which is why the command uses `--propose-effort low`.
+
+**2. "Which turn did my search or summary drop for this question, and does pinning it fix it?"** For any agent history and a question with one right answer.
+
+```bash
+python3 -m cft locate --history session.jsonl \
+  --question "<a question with one right answer>" --expect "<the answer>" --window 64000
+```
+
+`locate` removes one piece of the history at a time, replays the rest, and reports the turns the answer depends on. It compares them with what your retriever selected and what your summary kept, then re-runs the short view with those turns pinned. More in [docs/locate.md](docs/locate.md).
 
 ## Who this is for
 
-Engineers who run agents for hours: coding agents, research agents, support agents with long threads. Every such agent keeps its history short by summarizing old turns ("compaction") or by searching them ("retrieval"). When the agent later breaks a rule or gets a count wrong, there are three possible causes and each has a different repair:
+Engineers who run agents for hours: coding agents, research agents, support agents with long threads. Most such agents keep their history short by summarizing old turns ("compaction") or by searching them ("retrieval"). When the agent later breaks a rule or gets a count wrong, there are three possible causes, and each has a different repair:
 
 | What happened | Verdict | Repair |
 |---|---|---|
-| The memory setup dropped what the answer needed | `LOST CONTEXT` | Fix memory. A bigger model will not help. |
-| The model fails even with everything in view | `NOT A MEMORY PROBLEM` | Change the model or the task. More context will not help. |
+| The memory setup dropped what the answer needed | `LOST CONTEXT` | Fix memory. |
+| The model fails even with everything in view | `NOT A MEMORY PROBLEM` | Change the model or the task. |
 | Every setup answers correctly | `NOT CONTEXT-SENSITIVE` | Look elsewhere. |
 
-Today people guess between these. CFT measures it.
+`diagnose` gives the verdict for one question: same model, three views of the history (everything, a summary at your window, search results at your window).
 
-## What you get
+## What `locate` prints
 
 ```
 $ python -m cft locate --history session.jsonl \
@@ -43,34 +73,62 @@ PIN THESE TURNS: 3
 34 model calls, 10,796,852 input tokens, 252 s.
 ```
 
-That is a real run (full output in [docs/locate-example.txt](docs/locate-example.txt)). Four steps, each one checked by code:
+**This rule was planted by us.** The history is the bundled test history (generated from the public FastAPI repository, 229 turns), plus one rule turn that we added at turn 3. We first worded the rule like the question, and search found it, so nothing needed fixing (kept in `results/locate-example/attempt1/`). We then reworded it so search would miss it. The example shows what the output looks like and that the method finds a planted turn. It does not show how often real agents lose rules this way. Full output: [docs/locate-example.txt](docs/locate-example.txt).
 
-1. **Diagnose.** Same model, same question, three views of the history: everything, a summary at your window, search results at your window. The full view is the control.
-2. **Locate.** Cut the history into segments. Send the whole history minus one segment. If the answer breaks twice, that segment matters; split it and repeat, down to single turns. This is delta debugging (Zeller and Hildebrandt, 2002) with "does the answer survive" as the test.
-3. **Cross-check.** Compare the turns that matter with what your retriever actually selected. This is set arithmetic on turn ids, with no model involved.
-4. **Pin and prove.** Add those turns back to the short view, inside the same window, and replay. You get `FIX VERIFIED n/n` or the answers that still failed.
+Four steps, each checked by code:
 
-When the answer depends on facts scattered across the session, `locate` says so instead of inventing a pin list:
+1. **Diagnose.** Same model, same question, three views of the history.
+2. **Locate.** Cut the history into segments. Send the whole history minus one segment. If the answer breaks twice, that segment matters; split it and repeat, down to single turns. This is delta debugging (Zeller and Hildebrandt, 2002) with "does the answer survive" as the test. Removing text can change what is left, and turns can matter in combination, so a result is the turns found in these runs, not a proof that no other set works.
+3. **Cross-check.** Compare the turns that matter with what your retriever selected. This is set arithmetic on turn ids, with no model involved.
+4. **Pin and re-run.** Add those turns back to the short view, inside the same window, and replay. The tool prints `FIX VERIFIED n/n` when all n re-runs pass, or the answers that still failed. With 2 re-runs, that is a check, not a guarantee.
+
+When removing most segments breaks the answer, `locate` says so instead of inventing a pin list. In the example below, 5 of 8 segments were load-bearing:
 
 ```
-RESULT: SPREAD. 5 of 8 segments (62%) are load-bearing.
-This question needs the whole history. No small pin list exists; a short memory policy will not hold it.
+RESULT: SPREAD. 5 of 8 segments are load-bearing.
+Removing most single segments broke the answer, so this search found no short list of turns to pin.
 ```
+
+## Does a short-context method do the same job?
+
+The contest question is whether a short-context model with retrieval could do what the whole-history request does. We built two fairer short arms and ran them on the same questions, at the same 64K window ([docs/arms2.md](docs/arms2.md), measured table in [docs/arms2-table.md](docs/arms2-table.md)):
+
+- **Rolling summary 64K.** The agent writes its own summary step by step, each step seeing the running summary plus the next piece, never more than the window.
+- **Hybrid search 64K.** Keyword search (BM25) and an open embedding model, fused by rank, same budget as the keyword arm.
+
+| Question (right answer) | Whole history | One-call summary (see note) | Rolling summary 64K | Keyword search 64K | Hybrid search 64K |
+|---|---|---|---|---|---|
+| p6: add 60 notes (1830) | 3/3 | 3/3 | 2/2 valid chains; a third timed out | 0/3 | 0/3 |
+| p8r: add 23 codes (13539) | 3/3 | 3/3 | 1/3 | 0/3 | 0/3 |
+| Real session: distinct files read (548) | 3/3 | 3/3 | 1/1 valid chain; 2 chains failed | 0/3 | 3/3 |
+| Real session: total routes (475) | 3/3 | 3/3 | 1/1 valid chain; 2 chains failed | 0/3 | 3/3 |
+
+Note on the "One-call summary" column: that arm reads the whole older history in one request and summarizes it, so it is itself a long-context call. It is not a short-context method. Its answer step is short, its summary step is not.
+
+Plain reading:
+
+- No short arm matched the whole history on every question. The whole history passed every question in every run.
+- Rolling summary matched on p6 (the two valid chains were right) and missed p8r in two of three runs (13019 and 12994 instead of 13539). A failed chain counts as "not run" above. If it is counted as a failure, rolling is 2/3, 1/3, 1/3 and 1/3.
+- Hybrid search kept more of the planted facts than keyword search (31 of 60 notes against 17 of 60 on p6) but still gave wrong totals on p6 and p8r.
+- Hybrid search was right 3/3 on the two real-session questions. The reason is that the real session ends with the agent restating its own totals, and hybrid search kept the end of the history. That is reading a stated number, not adding up facts spread over the session. These two questions do not show a need for the whole history. The two planted questions, where the facts are spread out and never restated, are where the short arms failed most often.
+- Failed chains: on the real session, 2 of 3 rolling chains returned an empty summary (the 16,000-token output cap was spent on reasoning). On p6, one chain timed out. Only one real-session rolling chain gave an answer, so there is no spread estimate for it.
+- Not run: hybrid search at 128K, and the whole-history arm was not re-run (its numbers come from the earlier runs below).
+- These are our simple versions of rolling summary and hybrid search, with settings fixed before the run and not tuned. A better-built short-context pipeline might do better. We did not test that.
 
 ## How this uses Savant
 
-"Replay everything except this piece" is a controlled experiment only if the rest really is still in view. That needs a model that can hold the entire session in one request.
+"Replay everything except this piece" is a controlled experiment only if the rest of the history is really in view. That needs a model that can hold the entire session in one request.
 
-- **Savant is the control that leaves nothing out.** The full-history view sends the whole session (413,168 tokens for the bundled history) in a single request. A short-window model cannot be its own control here, because what its memory drops is exactly the thing under test.
-- **Locating is many whole-history requests.** The pinpoint run above sent the session 24 times with one piece removed each time. The whole run used 10,796,852 input tokens in 252 seconds. Chunking or retrieval cannot run this test; they are what is being tested.
-- **Same model in every view.** Summary and search views are also answered by Savant, so the only thing that changes between views is the context, never the model.
-- **Snap as a gate.** Before sending the full history, Snap is asked whether the retrieved fragments contain the exact answer. Below 90% confidence the question goes to the full history. In the final runs Snap declined the fragments on all 6 probes (confidence 2.9% to 79.4%).
+- **The whole-history view leaves nothing out.** It sends the whole session in a single request (413,168 tokens for the bundled history). A short-window model running the same search over chunks would be testing its own memory with its own memory. We did not build or measure that alternative.
+- **Locating is many whole-history requests.** The pinpoint run above sent 24 requests, each the whole history minus one piece, and used 10,796,852 input tokens in 252 seconds.
+- **Same model in every view.** Summary and search views are also answered by Savant, so only the context changes between views, never the model.
+- **Snap as a gate.** Before sending the full history, Snap is asked whether the retrieved fragments contain the exact answer. Below 90% confidence the question goes to the full history. In the final runs Snap declined the fragments on all 6 probes (confidence 2.9% to 79.4%). We have not calibrated the 90% threshold.
 
 ## Results
 
 All numbers come from `results/` and are regenerated by `make results` (see [RESULTS.md](RESULTS.md)). Same model (SubQ Savant 1.4) in every cell, 3 repeats, 64K window unless noted.
 
-| Question | Whole history | Summary | Search | Verdict |
+| Question | Whole history | Summary (one call, see note above) | Search | Verdict |
 |---|---|---|---|---|
 | p8r: add 23 random codes scattered over 229 turns | 3/3 | 3/3 | 0/3 (also 0/3 at 128K) | LOST CONTEXT for search |
 | p6: add 60 notes scattered over 229 turns | 3/3 | 3/3 | 0/3 | LOST CONTEXT for search |
@@ -87,20 +145,27 @@ Not only planted notes. We ran a real Claude Code session that audited the publi
 | Total routes the agent logged | 475 | 3/3 | 3/3 | 0/3 | LOST CONTEXT for search |
 | First file logged with a violation | `fastapi/_compat/v2.py` | 3/3 | 3/3 | 3/3 | NOT CONTEXT-SENSITIVE |
 
-The same rule asked in different words: all three views 2/2, NOT CONTEXT-SENSITIVE, and `locate` found NO SINGLE PIECE (the evidence is repeated in several places, so no single turn carries it). On the whole-session count of distinct files read (548), `locate` went all the way. Removing any of the first seven segments left the answer correct. Removing the last one (turns 1408 to 1448, where the agent re-reads its own log and tallies it) broke the answer, twice. Neither half of that stretch is needed on its own, so the pin list is those 41 turns. Search at 64K had selected 0 of the 41. Before the fix it answered 0/2. With the 41 turns pinned it answered 2/2: `FIX VERIFIED`. The 41 turns alone, without the rest of what search retrieved, were not enough.
+The same rule asked in different words: all three views 2/2, NOT CONTEXT-SENSITIVE, and `locate` found NO SINGLE PIECE (the evidence is repeated in several places, so no single turn carries it). On the whole-session count of distinct files read (548), `locate` went all the way. Removing any of the first seven segments left the answer correct. Removing the last one (turns 1408 to 1448, where the agent re-reads its own log and tallies it) broke the answer, twice. Neither half of that stretch was needed on its own, so the pin list is those 41 turns. Search at 64K had selected 0 of the 41. Before the fix it answered 0/2. With the 41 turns pinned it answered 2/2. The 41 turns alone, without the rest of what search retrieved, were not enough.
 
 That took 27 model calls and 8,370,821 input tokens, across three resumed runs. The first run stopped at a time box after 18 search calls. The first resume exposed a bug in the tool (a repair attempted with an empty pin list). The bug is fixed and tested, and the records it wrote were removed before the final run. Every step is kept in `examples/real-session/locate/` (`locate-real.txt`, then `d-final.txt`).
 
-On the real session the stated rule survived. What search lost was the whole-session count, and pinning the 41 turns where the agent tallied its log repaired it.
+Caveats. The agent wrote its own totals near the end of the session, and that probably helped the summary view answer the two count questions (the hybrid-search result above has the same cause). The route total is the number the agent logged, not an independent count. Three of the four questions needed a re-run after read timeouts; the failed runs are kept in `examples/real-session/diagnose/`.
 
-Caveats. The agent wrote its own totals near the end of the session, and that probably helped the summary view answer the two count questions. The route total is the number the agent logged, not an independent count. Three of the four questions needed a re-run after read timeouts; the failed runs are kept in `examples/real-session/diagnose/`.
+### Which token size is which
 
-What these runs do and do not show:
+Several sizes appear in this README. They count different things.
 
-- Search (BM25 at 64K and 128K) lost whole-session questions that the full history answered every time.
+- **363,529** tokens: the history in the pinpoint example (230 turns), estimated as characters divided by 4. **363,489** is the same kind of estimate for the 229-turn history in the spread example.
+- **413,168** tokens: the input tokens the API counted for one whole-history request on the bundled p6 history. It is a different history and a different way of counting from 363,529, so the two are not meant to match.
+- **About 383K** (382,707, characters divided by 4): the whole real session, 1,448 turns.
+- **373,091** tokens: the size Claude Code reported for that session at the moment it compacted it, partway through. It is Claude Code's own count, not ours.
+- Why `locate` uses 2 repeats and `diagnose` uses 3: `locate` sends the whole history dozens of times, so each extra repeat is expensive. `diagnose` sends it a few times. This is also why the real-session "before the fix" check reads 0/2 (from `locate`) while the diagnose table reads 0/3 for the same search view: they are separate runs with different repeat counts.
+
+### What these runs do and do not show
+
+- Search (BM25 at 64K and 128K) lost whole-session questions that the full history answered every time. Hybrid search lost the planted ones and not the real-session counts (section above).
 - A summary with a generous output budget (32,000 tokens) kept the planted facts and passed. In an earlier sweep with a 6,000-token output cap, the summary view at 64K failed the same question (it answered 605 instead of 1,830; see the window sweep in [RESULTS.md](RESULTS.md)). The summary budget decides this, which is the reason to test your own setup.
-- On three questions the model failed even with everything in view. CFT reports those as not a memory problem instead of blaming context.
-- The pinpoint example is one rule inserted into a real 229-turn history. With the rule worded like the question, search found it and nothing needed fixing (kept in `results/locate-example/attempt1/`). With the rule in different words, search missed it. Real users rarely repeat the original wording.
+- On three questions the model failed even with everything in view. CFT reports those as not a memory problem for those runs, instead of blaming context.
 - Samples are small (2 or 3 repeats) and the model is not deterministic. Treat each cell as an observation.
 
 ## Run it
@@ -111,41 +176,46 @@ Python 3.12 or newer and `git` (a few tests build a small throwaway repository).
 git clone https://github.com/leoprodz/context-fidelity && cd context-fidelity
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-make check                         # offline: lint and 49 tests, no API key needed
+make check                         # offline: lint and 67 tests, no API key needed
 export SUBQ_API_KEY=...            # your SubQ API key
 make diagnose-example              # one diagnose run on the bundled history
 make locate-example                # the pinpoint and spread runs shown above
 ```
 
-`locate` and the examples stop before every batch unless the public SubQ pricing page lists Savant text input as free. Each example run takes several minutes.
+`audit`, `locate` and the examples stop before every batch unless the public SubQ pricing page lists Savant text input as free. Each example run takes several minutes.
 
-On your own agent:
+On your own agent (run from the repository root with `PYTHONPATH=src`):
 
 ```bash
-# any JSONL of {"role": ..., "content": ...} turns, or a Claude Code session file
-python -m cft diagnose --claude-session ~/.claude/projects/<project>/<session>.jsonl \
+export PYTHONPATH=src
+# what did the compaction lose? (a Claude Code session that was compacted)
+python3 -m cft audit --session ~/.claude/projects/<project>/<session>.jsonl --propose-effort low --out audit-out
+# one question with one right answer: any JSONL of {"role": ..., "content": ...} turns, or a Claude Code session file
+python3 -m cft diagnose --claude-session ~/.claude/projects/<project>/<session>.jsonl \
   --question "<a question with one right answer>" --expect "<the answer>" --window 64000
-python -m cft locate --history my-session.jsonl --question "..." --expect "..." --window 64000
+python3 -m cft locate --history my-session.jsonl --question "..." --expect "..." --window 64000
 ```
 
-Run these from the repository root with `PYTHONPATH=src` set (for example `export PYTHONPATH=src`). Each `locate` call re-sends the whole history, so a run costs tens of full-history requests. `--max-calls` caps it and a run resumes from its log. More in [docs/locate.md](docs/locate.md).
+Each `locate` call re-sends the whole history, so a run costs tens of full-history requests. `--max-calls` caps it and a run resumes from its log.
 
 To re-run one question on the real session (needs the key):
 
 ```bash
-export PYTHONPATH=src
 python3 -m cft diagnose --history examples/real-session/scrubbed/history.scrubbed.jsonl \
   --question "How many distinct file paths did the agent pass to the Read tool during the whole session (the AUDIT.md log file counts too, and a file read twice counts once)?" \
   --expect 548 --window 64000 --repeats 3
 ```
 
+To re-run the fair short arms, see [docs/arms2.md](docs/arms2.md) and the commands at the top of `scripts/run_arms2.py`.
+
 ## Limits
 
-- One question at a time, and you must know the right answer.
+- `audit` reads one compacted Claude Code session at a time (other agents need a flattened history and the summary turn). `diagnose` and `locate` take one question at a time, and you must know the right answer.
 - Removing text can change the meaning of what remains. The "pins alone" check partly guards against that.
-- Retrieval here is BM25. An embedding retriever may behave differently; plug yours into `src/cft/arms.py`.
-- The bundled history is generated from the public FastAPI repository with planted values. It is a test fixture, not a production trace.
-- The summary and search views are this project's own simple versions, not your agent's real memory.
+- Our summary, keyword search, rolling summary and hybrid search are simple versions, not your agent's real memory. Plug yours into `src/cft/arms.py`.
+- The bundled history is generated from the public FastAPI repository with planted values. It is a test fixture, not a production trace. The pinpoint rule was added by us.
+- Answers are checked by a lenient, English-only matcher.
+- Results here are from one real session and a few planted questions. No claim is made about how often real agents lose facts.
 
 ## Credits and license
 

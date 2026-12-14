@@ -162,3 +162,56 @@ def rag_arm(scenario: Scenario, probe: Probe, budget: int = WINDOW) -> list[dict
         + question_block(probe)
     )
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]
+
+
+# ---------- hybrid retrieval: BM25 + embeddings, reciprocal rank fusion ----------
+
+
+def rrf_fuse(rankings: list[list[str]], k: int = 60) -> list[str]:
+    """Reciprocal rank fusion of ranked id lists. Ties keep the first list's order."""
+    scores: dict[str, float] = {}
+    first_seen: dict[str, int] = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, 1):
+            scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
+            first_seen.setdefault(item, len(first_seen))
+    return sorted(scores, key=lambda item: (-scores[item], first_seen[item]))
+
+
+def hybrid_pick(
+    turns: list[Turn], question: str, embedding_ranked_ids: list[str], budget: int = WINDOW
+) -> list[Chunk]:
+    """Chunks kept by BM25 + embedding similarity fused with RRF, in history order.
+
+    `embedding_ranked_ids` are chunk ids (same `chunk_turns` chunks) best first, made
+    outside the core by scripts/embed_rank.py (the core stays stdlib-only).
+    """
+    chunks = chunk_turns(turns)
+    by_id = {c.id: c for c in chunks}
+    bm25_ids = [c.id for c in bm25_rank(chunks, question)]
+    fused = rrf_fuse([bm25_ids, [i for i in embedding_ranked_ids if i in by_id]])
+    picked: list[Chunk] = []
+    used = 0
+    for chunk_id in fused:
+        chunk = by_id[chunk_id]
+        size = token_estimate(chunk.text)
+        if used + size > budget:
+            continue
+        picked.append(chunk)
+        used += size
+        if used >= budget:
+            break
+    picked.sort(key=lambda c: (c.position, c.id))
+    return picked
+
+
+def hybrid_arm(
+    scenario: Scenario, probe: Probe, embedding_ranked_ids: list[str], budget: int = WINDOW
+) -> list[dict]:
+    picked = hybrid_pick(scenario.turns, probe.question, embedding_ranked_ids, budget)
+    content = (
+        "RETRIEVED FRAGMENTS OF THE HISTORY (not all of it):\n\n"
+        + "\n".join(c.text for c in picked)
+        + question_block(probe)
+    )
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]

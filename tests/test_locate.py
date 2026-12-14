@@ -73,7 +73,7 @@ def test_spread(tmp_path):
     assert r["classification"] == "SPREAD" and "pins" not in r
     assert r["search"]["calls"] <= 16  # level 0 only, plus confirmations
     text = lo.render(r, 1500, tmp_path)
-    assert "SPREAD" in text and "needs the whole history" in text
+    assert "SPREAD" in text and "no short list of turns to pin" in text and "%" not in text
 
 
 def test_unstable_failure_is_not_load_bearing(tmp_path):
