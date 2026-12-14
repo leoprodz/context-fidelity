@@ -2,6 +2,8 @@
 
 **When a long-running agent gets something wrong, you need to know whether it forgot or whether it never could. Those are two different repairs.**
 
+![A long ribbon of conversation turns with one turn lifted out](docs/hero-cft.jpg)
+
 Context Fidelity Test (CFT) replays questions over your agent's real history, finds the turns the answer depends on, tells you which of them your memory setup dropped, and re-runs with those turns pinned.
 
 Paste the transcript into a chat and you get a guess. Context Fidelity Test removes the history piece by piece and replays the rest, so you get the turns the answer depends on and a fix that was re-run before you trust it.
