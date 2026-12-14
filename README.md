@@ -1,8 +1,10 @@
 # Context Fidelity Test
 
-**Long-horizon agents compact their context and forget, and every memory workaround is something you must build and trust. recall asks the original session files, whole, in one request: nothing to build, tune or trust, because the original words are the memory.**
+**Long-horizon agents compact their context and forget, and every memory workaround is something you must build and tune. recall asks the original session files, whole, in one request: nothing to build or tune: the original words are the memory, and code checks every quote.**
 
-![A long ribbon of conversation turns with one turn lifted out](docs/hero-cft.jpg)
+![Three-stage diagram: a conveyor of cards, a robot arm lifting one yellow card from a tower, a clipboard with the card clipped to a note](docs/cft-how.jpg)
+
+**Measured on one public session, 30 runs each:** after compaction the agent's own view answered 0 of 30; recall over the whole history 21 of 30; a 64K small-context rival 20 of 30, a tie with the rival. Details under "Measured on the public real session".
 
 ## The pain, and the answer
 
@@ -40,7 +42,7 @@ The FastAPI audit session (1,448 turns, compacted once). Ten questions fixed bef
 | Timeouts or errors | 0 | 0 | 0 |
 | Requests | 30 | 30 | 90 (plus notes built once) |
 
-Plain reading: the agent's own view after compaction answered none of them; it abstained on all 30, which is the honest behavior of a summary that lacks the detail. **recall and the strong small-context rival tied (7 of 10 each).** We do not claim retrieval cannot match; for these questions it did. The case for recall is that there is nothing to build, tune or trust, and every answer comes with quotes that code checked, not that it beats a well-built memory.
+Plain reading: the agent's own view after compaction answered none of them; it abstained on all 30, which is the honest behavior of a summary that lacks the detail. **recall and the strong small-context rival tied (7 of 10 each).** We do not claim retrieval cannot match; for these questions it did. The case for recall is that there is nothing to build or tune, and every answer comes with quotes that code checks, not that it beats a well-built memory.
 
 Two disclosures. First, quotes: recall's answer carried an exact, verified quote in 13 of 30 runs; in 14 the model's quote was not an exact span (whitespace and tab handling), so those answers are marked unsupported. Second, our seven exact-detail truths are the trailing empty numbered line that the Read tool prints, so many wrong answers say N-1, the last line with text. That was our question design flaw, frozen before the run and counted as misses. Read after the fact, accepting N or N-1 for those seven (a post-hoc reading, not the frozen rule): recall 29 of 30, rival 27 of 30, compaction 0 of 30. Details: [results/recall/summary.md](results/recall/summary.md).
 
