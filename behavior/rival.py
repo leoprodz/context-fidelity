@@ -110,10 +110,16 @@ def _fit(text: str, tokens: int) -> str:
 Chat = Callable[..., dict]
 
 
-def build_ledger_chain(turns: list[Turn], upto: int, ask: Callable[[str, str], str]) -> list[dict]:
-    """Blocks of ~24K tokens in order; returns [{end_turn, ledger}] after each block. ask(tag, prompt) -> text."""
-    chain, ledger, block, size, first = [], "(empty)", [], 0, 1
+def build_ledger_chain(turns: list[Turn], upto: int, ask: Callable[[str, str], str],
+                       resume: list[dict] | None = None) -> list[dict]:
+    """Blocks of ~24K tokens in order; returns [{end_turn, ledger}] after each block. ask(tag, prompt) -> text.
+    `resume` continues from a chain already built (its blocks are kept)."""
+    chain, ledger, block, size, first = list(resume or []), "(empty)", [], 0, 1
+    if chain:
+        ledger, first = chain[-1]["ledger"], chain[-1]["end_turn"] + 1
     for n, turn in enumerate(turns[:upto], 1):
+        if n < first:
+            continue
         piece = render_turn(turn)
         block.append(piece)
         size += token_estimate(piece)

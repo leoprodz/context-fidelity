@@ -1,0 +1,59 @@
+58 jobs
+Q1 R 0 ok True verified 18.7s
+Q2 R 0 ok True verified 10.4s
+Q3 R 0 ok True verified 10.0s
+Q3 V 0 ok False  9.6s
+Q4 R 0 ok True unsupported 5.1s
+Q4 V 0 ok False  5.1s
+Q5 R 0 ok False verified 8.9s
+Q5 V 0 ok False  5.2s
+Q6 R 0 ok True unsupported 13.0s
+Q6 V 0 ok False  4.4s
+Q7 R 0 ok True unsupported 12.3s
+Q7 V 0 ok False  6.7s
+Q8 R 0 ok True unsupported 9.6s
+Q8 V 0 ok False  4.2s
+Q9 R 0 ok False unsupported 8.7s
+Q9 V 0 ok False  5.0s
+Q10 R 0 ok True unsupported 5.7s
+Q10 V 0 ok False  7.8s
+Q1 R 1 ok True verified 10.0s
+Q1 V 1 ok False  6.7s
+Q2 R 1 ok True verified 4.3s
+Q2 V 1 ok False  5.8s
+Q3 R 1 ok True verified 51.5s
+Q3 V 1 ok False  5.2s
+Q4 R 1 ok True unsupported 27.1s
+Q4 V 1 ok False  7.0s
+Q5 R 1 ok True unsupported 6.6s
+Q5 V 1 ok False  3.3s
+Q6 R 1 ok True unsupported 3.1s
+Q6 V 1 ok False  4.1s
+Q7 R 1 ok True unsupported 3.4s
+Q7 V 1 ok False  6.5s
+Q8 R 1 ok True unsupported 5.2s
+Q8 V 1 ok False  4.2s
+Q9 R 1 ok False abstained 5.1s
+Q9 V 1 ok False  4.3s
+Q10 R 1 ok False verified 7.9s
+Q10 V 1 ok False  3.2s
+Q1 R 2 ok True verified 5.4s
+Q1 V 2 ok False  5.4s
+Q2 R 2 ok True verified 334.9s
+Q2 V 2 ok False  15.5s
+Q3 R 2 ok True verified 444.9s
+Q3 V 2 ok False  2.8s
+Q4 R 2 ok True unsupported 4.4s
+Q4 V 2 ok False  5.8s
+Q5 R 2 ok False abstained 7.8s
+Q5 V 2 ok False  4.2s
+Q6 R 2 ok False abstained 62.4s
+Q6 V 2 ok False  3.8s
+Q7 R 2 ok False unsupported 22.5s
+Q7 V 2 ok False  5.3s
+Q8 R 2 ok True unsupported 7.2s
+Q8 V 2 ok False  3.9s
+Q9 R 2 ok False verified 5.9s
+Q9 V 2 ok False  6.2s
+Q10 R 2 ok False verified 10.9s
+Q10 V 2 ok False  3.4s

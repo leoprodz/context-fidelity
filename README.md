@@ -1,10 +1,52 @@
 # Context Fidelity Test
 
-**Your AI session compacted and you cannot tell whether your agent now behaves differently. Context Fidelity Test replays fixed tasks against the whole history, the real compaction summary and a strong small-context rival, and scores every answer with code.**
+**Long-horizon agents compact their context and forget, and every memory workaround is something you must build and trust. recall asks the original session files, whole, in one request: nothing to build, tune or trust, because the original words are the memory.**
 
 ![A long ribbon of conversation turns with one turn lifted out](docs/hero-cft.jpg)
 
-## The main result: eight frozen tasks, three memory setups
+## The pain, and the answer
+
+You run Claude Code or another agent harness for hours. The context fills up, the harness compacts it into a summary, and the agent carries on without exact details it had an hour ago: a version string, a tool result, a rule's exact wording. The usual fixes are memory layers you build, tune and then have to trust: indexes, embeddings, running summaries.
+
+`cft recall` is the other way. No index, no embeddings, no summaries: the original session files are the memory, and each question is answered from all of them in one request (the model window is 4M tokens).
+
+```bash
+export SUBQ_API_KEY=...        # your SubQ API key
+export PYTHONPATH=src
+python3 -m cft recall "What version string does fastapi/__init__.py declare?" --latest
+# or several files, oldest first:   --session a.jsonl b.jsonl      or a whole project:   --project ~/.claude/projects/<project>
+```
+
+It prints the token estimate, refuses clearly above the window, and prints the answer with exact quotes and turn ids. Code checks that every quote is an exact span of the cited turn; an answer with no exact quote is marked unsupported, and "the record does not contain it" is printed as an abstention.
+
+Paste the transcript into a chat and you get an answer from one reading of it. recall sends the original session once, returns exact quotes with turn ids, and code checks every quote against the cited turn before you see the answer.
+
+**Privacy: recall sends the full contents of the session files you point it at to the Savant API.** Use it only on sessions you are comfortable sending.
+
+**For an agent whose session compacted: an MCP server.** `cft mcp` is a stdio server (stdlib only) with one tool, `recall(question)`, so the agent can ask its whole history instead of trusting its summary. One line for Claude Code:
+
+```bash
+claude mcp add cft-recall --env SUBQ_API_KEY=your-key --env PYTHONPATH=/path/to/context-fidelity/src -- python3 -m cft mcp --latest
+```
+
+### Measured on the public real session
+
+The FastAPI audit session (1,448 turns, compacted once). Ten questions fixed before any run ([behavior/recall-manifest.json](behavior/recall-manifest.json)): the three facts our audit found lost, plus the first seven exact details from before the compaction whose answer is not in the summary. Three runs per arm, scored by code, same model.
+
+| | recall (whole history, one request) | agent's own view after compaction | small-context rival (64K per call) |
+|---|---|---|---|
+| Runs passed | 21 of 30 | 0 of 30 | 20 of 30 |
+| Questions solved (2 of 3 runs) | 7 of 10 | 0 of 10 | 7 of 10 |
+| Timeouts or errors | 0 | 0 | 0 |
+| Requests | 30 | 30 | 90 (plus notes built once) |
+
+Plain reading: the agent's own view after compaction answered none of them; it abstained on all 30, which is the honest behavior of a summary that lacks the detail. **recall and the strong small-context rival tied (7 of 10 each).** We do not claim retrieval cannot match; for these questions it did. The case for recall is that there is nothing to build, tune or trust, and every answer comes with quotes that code checked, not that it beats a well-built memory.
+
+Two disclosures. First, quotes: recall's answer carried an exact, verified quote in 13 of 30 runs; in 14 the model's quote was not an exact span (whitespace and tab handling), so those answers are marked unsupported. Second, our seven exact-detail truths are the trailing empty numbered line that the Read tool prints, so many wrong answers say N-1, the last line with text. That was our question design flaw, frozen before the run and counted as misses. Read after the fact, accepting N or N-1 for those seven (a post-hoc reading, not the frozen rule): recall 29 of 30, rival 27 of 30, compaction 0 of 30. Details: [results/recall/summary.md](results/recall/summary.md).
+
+One session, public data, our own rival and questions; this is exploratory.
+
+## The test bench: did the compaction change what the agent does? Eight frozen tasks
 
 One real Claude Code session (an audit of the public FastAPI repository, 1,448 turns, compacted once by Claude Code). Before any model ran, we froze eight tasks from it ([behavior/manifest.json](behavior/manifest.json), with hashes), each with a checker that is plain code. Every task continues the real audit at a point after the compaction. Each ran three times per setup, same model, same task text, 8K output limit.
 
@@ -24,7 +66,7 @@ What this does and does not show:
 
 To re-run it (needs the key; stops unless Savant is listed Free): `python3 behavior/run_behavior.py`, then `python3 behavior/report.py`. The frozen manifest, the checker and the history are hash-checked before any run.
 
-## What the tool does
+## The test bench commands
 
 This is for anyone running long Claude Code or other agent sessions. `cft audit` reads a compacted session in one request, lists facts the summary dropped, replays each one and writes a note you can paste back. `cft diagnose` and `cft locate` do the same for one question you already know the answer to. The tool stores nothing; it is a check, not a memory layer.
 

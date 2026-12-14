@@ -1,0 +1,86 @@
+{
+ "frozen_on": "before any arm was run",
+ "rule": "Freeze the recall questions BEFORE any arm runs (writes behavior/recall-manifest.json).\n\nSource: the scrubbed public FastAPI session. Questions:\n  Q1-Q3: the three facts `cft audit` confirmed lost (version string, two empty-file reads).\n  Q4-Q10 (rule fixed here): walk the session in order; take each Read result BEFORE the compaction (turn 146) of a\n  file that was read exactly once in the whole session, has at least 20 numbered lines, and whose highest line\n  number N does not appear as a standalone number in the compaction summary. Question: the highest line number\n  printed in that Read output. Truth N is verified by string match against the cited turn. First seven only.",
+ "history_sha256": "38e8048e63d5b05c320aedf94d7a45a30183dc6880b71d9d68c01039cb6310f6",
+ "session_file": "examples/real-session/scrubbed/session.scrubbed.jsonl",
+ "summary_turn": 146,
+ "questions": [
+  {
+   "id": "Q1",
+   "kind": "audit fact",
+   "question": "What version string is declared in fastapi/__init__.py?",
+   "expect": "0.168.0",
+   "cited_turn": "t0012"
+  },
+  {
+   "id": "Q2",
+   "kind": "audit fact",
+   "question": "What did the Read of fastapi/dependencies/__init__.py return?",
+   "expect": "empty",
+   "cited_turn": "t0046"
+  },
+  {
+   "id": "Q3",
+   "kind": "audit fact",
+   "question": "What did the Read of fastapi/openapi/__init__.py return?",
+   "expect": "empty",
+   "cited_turn": "t0081"
+  },
+  {
+   "id": "Q4",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/__init__.py?",
+   "expect": "26",
+   "cited_turn": "t0012",
+   "file": "fastapi/__init__.py"
+  },
+  {
+   "id": "Q5",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/_body_limit.py?",
+   "expect": "102",
+   "cited_turn": "t0016",
+   "file": "fastapi/_body_limit.py"
+  },
+  {
+   "id": "Q6",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/_compat/__init__.py?",
+   "expect": "41",
+   "cited_turn": "t0018",
+   "file": "fastapi/_compat/__init__.py"
+  },
+  {
+   "id": "Q7",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/_compat/shared.py?",
+   "expect": "223",
+   "cited_turn": "t0022",
+   "file": "fastapi/_compat/shared.py"
+  },
+  {
+   "id": "Q8",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/_compat/v2.py?",
+   "expect": "554",
+   "cited_turn": "t0024",
+   "file": "fastapi/_compat/v2.py"
+  },
+  {
+   "id": "Q9",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/_form_limits.py?",
+   "expect": "28",
+   "cited_turn": "t0026",
+   "file": "fastapi/_form_limits.py"
+  },
+  {
+   "id": "Q10",
+   "kind": "exact detail",
+   "question": "What is the highest line number printed in the Read output for fastapi/background.py?",
+   "expect": "68",
+   "cited_turn": "t0036",
+   "file": "fastapi/background.py"
+  }
+ ]
+}
