@@ -8,7 +8,7 @@ Compaction makes long agent sessions forget exact details. The original session 
 
 ![Three-stage diagram: a conveyor of cards, a robot arm lifting one yellow card from a tower, a clipboard with the card clipped to a note](docs/cft-how.jpg)
 
-**On a public FastAPI coding session, 10 exact-detail questions, 3 runs each:** the agent after compaction answered 0 of 30; `cft recall`, reading the whole original session in one request, answered 21 of 30, with every quote checked by code against the cited turn.
+**On a public FastAPI coding session, 10 exact-detail questions, 3 runs each:** the agent after compaction answered 0 of 30; `cft recall`, reading the whole original session in one request, answered 21 of 30. Code checks every quote against the cited turn and flags any it cannot find.
 
 ## Who it is for
 
