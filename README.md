@@ -6,6 +6,8 @@ Context Fidelity Test (CFT) replays questions over your agent's real history, fi
 
 Paste the transcript into a chat and you get a guess. Context Fidelity Test removes the history piece by piece and replays the rest, so you get the turns the answer depends on and a fix that was re-run before you trust it.
 
+**Why the whole history in one request.** To blame one piece of the history, everything else has to stay in view while that piece is removed. So every replay sends the whole session to Savant in a single request (about 382,707 tokens for the real session below). A model that cannot hold the session has to summarize or search first, and that step is the thing under test.
+
 [Landing page](https://context-fidelity-test-production.up.railway.app/) · [Demo video](docs/demo/demo.mp4) · Built with SubQ Savant and Snap for the Contextmaxxing competition.
 
 ## Two things you can run today
