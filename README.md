@@ -1,6 +1,8 @@
 # Context Fidelity Test
 
-**Long-horizon agents compact their context and forget, and every memory workaround is something you must build and tune. recall asks the original session files, whole, in one request: nothing to build or tune: the original words are the memory, and code checks every quote.**
+**Long-horizon agents compact their context and forget. recall reads the whole original session in one request, so there is no index, no embeddings and no summary to build or keep fresh before you can ask, and the answer can come from any turn; in our test a 64K rival that builds notes and searches them scored the same (20 of 30 vs 21 of 30), so the gain is that nothing has to be set up, not higher accuracy.**
+
+**Why read everything in one request instead of searching first:** searching needs an index, embeddings or summary built and kept fresh before you can ask, and it can only find what the search surfaces; reading the whole original session needs none of that and lets any turn answer. It is a design choice with a cost (the whole session is sent each time), and the rival tie above shows it is not more accurate.
 
 ![Three-stage diagram: a conveyor of cards, a robot arm lifting one yellow card from a tower, a clipboard with the card clipped to a note](docs/cft-how.jpg)
 
@@ -42,7 +44,7 @@ The FastAPI audit session (1,448 turns, compacted once). Ten questions fixed bef
 | Timeouts or errors | 0 | 0 | 0 |
 | Requests | 30 | 30 | 90 (plus notes built once) |
 
-Plain reading: the agent's own view after compaction answered none of them; it abstained on all 30, which is the honest behavior of a summary that lacks the detail. **recall and the strong small-context rival tied (7 of 10 each).** We do not claim retrieval cannot match; for these questions it did. The case for recall is that there is nothing to build or tune, and every answer comes with quotes that code checks, not that it beats a well-built memory.
+Plain reading: the agent's own view after compaction answered none of them; it abstained on all 30, which is the honest behavior of a summary that lacks the detail. **recall and the strong small-context rival tied (7 of 10 each).** We do not claim retrieval cannot match; for these questions it did. The case for recall is that nothing has to be built, tuned or kept fresh before you ask (a design choice with a cost: the whole session is sent in one request), and every answer comes with quotes that code checks, not that it beats a well-built memory.
 
 Two disclosures. First, quotes: recall's answer carried an exact, verified quote in 13 of 30 runs; in 14 the model's quote was not an exact span (whitespace and tab handling), so those answers are marked unsupported. Second, our seven exact-detail truths are the trailing empty numbered line that the Read tool prints, so many wrong answers say N-1, the last line with text. That was our question design flaw, frozen before the run and counted as misses. Read after the fact, accepting N or N-1 for those seven (a post-hoc reading, not the frozen rule): recall 29 of 30, rival 27 of 30, compaction 0 of 30. Details: [results/recall/summary.md](results/recall/summary.md).
 
