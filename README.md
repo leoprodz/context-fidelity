@@ -1,14 +1,14 @@
 # Context Fidelity Test
 
-**Long-horizon agents compact their context and forget. recall reads the whole original session in one request: there is no index, no embeddings and no summary to build, any turn can answer, and every answer comes back with exact quotes that code checks.**
+**Long-horizon agents compact their context and forget. recall reads the whole original session in one request: there is no index, no embeddings and no summary to build, any turn can answer, and code checks every quote against the cited turn.**
 
-Compaction makes every long agent session forget. The original session files are the memory, and a 4M-token window can simply read them whole.
+Compaction makes long agent sessions forget exact details. The original session files are the memory, and a 4M-token window can simply read them whole.
 
-**Why read everything in one request instead of searching first:** a summary or a search index keeps only what someone guessed would matter, and the detail you need later can sit in any of the session's 1,448 turns. Reading the original whole throws nothing away before you ask.
+**Why read everything in one request instead of searching first:** a summary keeps only what someone guessed would matter, and an index has to be built before you can ask. The detail you need later can sit in any of the session's 1,448 turns, and reading the original whole throws nothing away.
 
 ![Three-stage diagram: a conveyor of cards, a robot arm lifting one yellow card from a tower, a clipboard with the card clipped to a note](docs/cft-how.jpg)
 
-**On a public FastAPI coding session, 10 exact-detail questions, 3 runs each:** the agent after compaction answered 0 of 30; `cft recall`, reading the whole original session in one request, answered 21 of 30, each answer with a quote that code checks against the cited turn.
+**On a public FastAPI coding session, 10 exact-detail questions, 3 runs each:** the agent after compaction answered 0 of 30; `cft recall`, reading the whole original session in one request, answered 21 of 30, with every quote checked by code against the cited turn.
 
 ## Who it is for
 
@@ -68,7 +68,7 @@ python3 -m cft audit --latest --require-free --propose-effort low --out audit-ou
 
 `--latest` picks the most recently modified session file under `~/.claude/projects/` (it only reads it and prints which file it chose). One request reads everything the compaction replaced and proposes facts the summary dropped. Code removes proposals whose quote is not in the cited turn and those whose answer the summary already holds. Each survivor is replayed two ways, with what the agent really had (summary plus later turns) and with the whole history in one request. Add `--restore-note restore.md` and the tool writes a short note to paste into your session ([example](docs/restore-note-example.md)). Details in [docs/audit.md](docs/audit.md).
 
-On the real 1,448-turn session (compacted by Claude Code from 373,091 to 14,167 tokens): 7 facts proposed, 4 dropped by code because the summary already held the answer, 3 confirmed lost and replayed: a version string (`0.168.0`) and two "empty file" warnings from file reads. Output: [docs/audit-example.txt](docs/audit-example.txt).
+On the real 1,448-turn session: 7 facts proposed, 4 dropped by code because the summary already held the answer, 3 confirmed lost and replayed: a version string (`0.168.0`) and two "empty file" warnings from file reads. Output: [docs/audit-example.txt](docs/audit-example.txt).
 
 **`cft locate`: which turn does this answer depend on?** For any agent history and a question with one right answer.
 
