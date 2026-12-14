@@ -1,12 +1,14 @@
 # Context Fidelity Test
 
-**When a long-running agent gets something wrong, you need to know whether it forgot or whether it never could. Those are two different repairs.**
+**Your AI session compacted and something is gone, and you cannot tell what. Context Fidelity Test shows what the compaction lost, proven by replay against the whole history, and gives it back as a note you can paste into your session.**
 
 ![A long ribbon of conversation turns with one turn lifted out](docs/hero-cft.jpg)
 
+This is for anyone running long Claude Code or other agent sessions. After a compaction, `cft audit` reads the whole session in one request, lists facts the summary dropped, proves each loss by replay and writes a note to paste back. It stores nothing; it is a check, not a memory layer. When a long-running agent gets something wrong, the same method also tells you whether it forgot or whether it never could, which are two different repairs.
+
 Context Fidelity Test (CFT) replays questions over your agent's real history, finds the turns the answer depends on, tells you which of them your memory setup dropped, and re-runs with those turns pinned.
 
-Paste the transcript into a chat and you get a guess. Context Fidelity Test removes the history piece by piece and replays the rest, so you get the turns the answer depends on and a fix that was re-run before you trust it.
+Paste the transcript into a chat and you get an answer from one reading of it. Context Fidelity Test runs the removals and the replays for you and counts the results, so you get the turns the answer depends on and a fix that was re-run before you trust it.
 
 **Why the whole history in one request.** To blame one piece of the history, everything else has to stay in view while that piece is removed. So every replay sends the whole session to Savant in a single request (about 382,707 tokens for the real session below). A model that cannot hold the session has to summarize or search first, and that step is the thing under test.
 
@@ -19,21 +21,24 @@ Paste the transcript into a chat and you get a guess. Context Fidelity Test remo
 ```bash
 export SUBQ_API_KEY=...        # your SubQ API key
 export PYTHONPATH=src
-python3 -m cft audit --session ~/.claude/projects/<project>/<session>.jsonl \
-  --require-free --propose-effort low --out audit-out
+python3 -m cft audit --latest --require-free --propose-effort low --out audit-out
 ```
+
+`--latest` picks the most recently modified session file under `~/.claude/projects/` (it only reads it, prints which file it chose and asks nothing). The audit then sends that whole session to the Savant API, as it always does, so check that you are comfortable with that. If that session was never compacted, the tool says so and stops; use `--session <file>` to pick another one.
+
+Add `--restore-note restore.md` and the tool also writes a short note to paste into your session: one line per confirmed-lost item (question, answer, exact quote and turn id), with the items whose pinned fix did not verify under their own heading ([example](docs/restore-note-example.md)). It works with `--rescore FOLDER`, which re-grades a saved run offline.
 
 One request reads everything the compaction replaced and proposes facts the summary dropped. Code removes proposals whose quote is not in the cited turn, and those whose answer the summary already holds. Each survivor is replayed two ways: with what the agent really had (summary plus later turns) and with the whole history in one request. Then the lost facts are pinned back and re-run. Details in [docs/audit.md](docs/audit.md).
 
-Real result, on a real 1,448-turn Claude Code session that was compacted from 373,091 to 14,167 tokens ([docs/audit-example.txt](docs/audit-example.txt)):
+Real result, on a real 1,448-turn Claude Code session that was compacted from 373,091 to 14,167 tokens (Claude Code's own counts of its context before and after; the 245,652 and 3,224 in [docs/audit-example.txt](docs/audit-example.txt) are our characters-divided-by-4 estimates of only the replaced turns and the summary text, so they are smaller on purpose):
 
 - 7 facts proposed. 4 were dropped by code because the summary already held the answer. 3 were left to replay.
-- 2 confirmed lost, 1 unstable (the whole history answered right 1 of 2 times).
-- Both confirmed items are small: a version string (`0.168.0`) and an "empty file" warning from a file read. This compaction lost almost nothing the audit could confirm. Your own sessions may differ.
-- Re-run with the lost turns pinned: the tool printed 2/2 for both. Reading the answers by hand, one is solid and the other passed 1 of 2: its first answer said it could not tell whether the file was empty, and the lenient answer matcher counted that as right.
-- 17 model calls, 4,252,805 input tokens, 248 seconds, 0 paid spend.
+- 3 confirmed lost, 0 unstable, as graded by the strict matcher. (The first run printed 2 confirmed and 1 unstable, because the old matcher missed one correct answer written in Spanish.)
+- All three confirmed items are small: a version string (`0.168.0`) and two "empty file" warnings from file reads. This compaction lost almost nothing the audit could confirm. Your own sessions may differ.
+- Re-run with the lost turns pinned (`cft audit --rescore`, strict matcher): the version string is solid, 2/2. One empty-file warning is 1/2: its first answer said it could not tell whether the file was empty, and the strict matcher no longer counts that as right. The other empty-file warning is 0/2: both pinned answers said they could not tell. So only one of the three repairs is verified.
+- 19 model calls (17 in the first run, 2 for the later pinned replay), 4,576,625 input tokens, 0 paid spend.
 
-Read it as a method that works on one session, not as a verdict on compaction. The list of proposals is incomplete by construction, the model that proposes the facts is the model that answers them, and the matcher is English only (it missed one correct answer written in Spanish). With the default reasoning effort the proposal request timed out twice, about 21 minutes, which is why the command uses `--propose-effort low`.
+Read it as a method that works on one session, not as a verdict on compaction. The list of proposals is incomplete by construction, the model that proposes the facts is the model that answers them, and the matcher is strict about abstentions but still simple (case and accent insensitive, English and Spanish for a few words, no paraphrase checking). With the default reasoning effort the proposal request timed out twice, about 21 minutes, which is why the command uses `--propose-effort low`.
 
 **2. "Which turn did my search or summary drop for this question, and does pinning it fix it?"** For any agent history and a question with one right answer.
 
@@ -102,17 +107,17 @@ The contest question is whether a short-context model with retrieval could do wh
 
 | Question (right answer) | Whole history | One-call summary (see note) | Rolling summary 64K | Keyword search 64K | Hybrid search 64K |
 |---|---|---|---|---|---|
-| p6: add 60 notes (1830) | 3/3 | 3/3 | 2/2 valid chains; a third timed out | 0/3 | 0/3 |
+| p6: add 60 notes (1830) | 3/3 | 3/3 | 2/3 (one run timed out; the other two chains were right) | 0/3 | 0/3 |
 | p8r: add 23 codes (13539) | 3/3 | 3/3 | 1/3 | 0/3 | 0/3 |
-| Real session: distinct files read (548) | 3/3 | 3/3 | 1/1 valid chain; 2 chains failed | 0/3 | 3/3 |
-| Real session: total routes (475) | 3/3 | 3/3 | 1/1 valid chain; 2 chains failed | 0/3 | 3/3 |
+| Real session: distinct files read (548) | 3/3 | 3/3 | 1/3 (two chains returned an empty summary; the third was right) | 0/3 | 3/3 |
+| Real session: total routes (475) | 3/3 | 3/3 | 1/3 (two chains returned an empty summary; the third was right) | 0/3 | 3/3 |
 
 Note on the "One-call summary" column: that arm reads the whole older history in one request and summarizes it, so it is itself a long-context call. It is not a short-context method. Its answer step is short, its summary step is not.
 
 Plain reading:
 
-- No short arm matched the whole history on every question. The whole history passed every question in every run.
-- Rolling summary matched on p6 (the two valid chains were right) and missed p8r in two of three runs (13019 and 12994 instead of 13539). A failed chain counts as "not run" above. If it is counted as a failure, rolling is 2/3, 1/3, 1/3 and 1/3.
+- No short arm matched the whole history on every question. In this four-question table the whole history passed every question in every run. Elsewhere in this README the whole history failed three questions (the model failed even with everything in view), so this sentence covers only these four.
+- Rolling summary was right on p6 in the two chains that finished (one run timed out) and missed p8r in two of three runs (13019 and 12994 instead of 13539). The table counts every run, so a timeout or an empty summary is not a pass: rolling is 2/3, 1/3, 1/3 and 1/3.
 - Hybrid search kept more of the planted facts than keyword search (31 of 60 notes against 17 of 60 on p6) but still gave wrong totals on p6 and p8r.
 - Hybrid search was right 3/3 on the two real-session questions. The reason is that the real session ends with the agent restating its own totals, and hybrid search kept the end of the history. That is reading a stated number, not adding up facts spread over the session. These two questions do not show a need for the whole history. The two planted questions, where the facts are spread out and never restated, are where the short arms failed most often.
 - Failed chains: on the real session, 2 of 3 rolling chains returned an empty summary (the 16,000-token output cap was spent on reasoning). On p6, one chain timed out. Only one real-session rolling chain gave an answer, so there is no spread estimate for it.
@@ -218,7 +223,7 @@ To re-run the fair short arms, see [docs/arms2.md](docs/arms2.md) and the comman
 - Removing text can change the meaning of what remains. The "pins alone" check partly guards against that.
 - Our summary, keyword search, rolling summary and hybrid search are simple versions, not your agent's real memory. Plug yours into `src/cft/arms.py`.
 - The bundled history is generated from the public FastAPI repository with planted values. It is a test fixture, not a production trace. The pinpoint rule was added by us.
-- Answers are checked by a lenient, English-only matcher.
+- Answers are checked by a simple string matcher. An abstention ("cannot determine", "no puedo decir") is a fail even if it mentions the expected value. It is case and accent insensitive, and it does not judge paraphrases.
 - Results here are from one real session and a few planted questions. No claim is made about how often real agents lose facts.
 
 ## Credits and license

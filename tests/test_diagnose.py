@@ -151,3 +151,21 @@ def test_empty_answers_are_their_own_outcome_and_budget_is_passed():
     assert r["verdict_key"] == "model" and r["max_tokens"] == 1234
     assert set(seen) == {1234}
     assert "empty: output budget" in d.render_table(r)
+
+
+def test_matches_abstention_containing_expected_value_fails():
+    from cft.diagnose import matches
+
+    assert not matches("I cannot determine the result; it might be 0.168.0 but I do not know.", "0.168.0", None)
+    assert not matches("Not enough information to say whether the file was empty.", "empty", None)
+    assert not matches("No puedo determinar con certeza si el archivo estaba vacío.", "empty", None)
+    assert not matches("The value is unknown (maybe 42).", "42", None)
+    assert matches("The version is 0.168.0.", "0.168.0", None)
+
+
+def test_matches_spanish_answer_and_accents_pass():
+    from cft.diagnose import matches
+
+    assert matches("Devolvió un aviso: el archivo existe pero está vacío.", "empty", None)
+    assert matches("La cadena de versión declarada es __version__ = \"0.168.0\".", "0.168.0", None)
+    assert matches("El ARCHIVO es Configuración.py", "configuracion.py", None)

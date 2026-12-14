@@ -234,7 +234,10 @@ class Lab:
         key = f"{kind}:{tag}:{digest}"
         with self.lock:
             if key in self.cache:
-                return self.cache[key]
+                rec = self.cache[key]
+                if expect is not None and not rec.get("error"):
+                    rec["pass"] = matches(rec["answer"], expect, None)  # re-grade with the current matcher
+                return rec
         rec: dict = {"key": key, "kind": kind, "item": item}
         try:
             response = self._invoke(messages, effort)
@@ -369,6 +372,9 @@ def render(result: dict, out: Path) -> str:
         lines.append("PIN THESE TURNS: " + ", ".join(it["pin"]["turn"] for it in confirmed))
         for it in confirmed:
             f = it["fix"]
+            if f is None:
+                lines.append(f"  {it['pin']['turn']}: \"{it['pin']['quote'][:140]}\"  FIX NOT RUN (no saved replay)")
+                continue
             state = "FIX VERIFIED" if it["fix_verified"] else "FIX NOT VERIFIED"
             lines.append(f"  {it['pin']['turn']}: \"{it['pin']['quote'][:140]}\"  {state} {f['passes']}/{f['repeats']}")
     else:
@@ -378,12 +384,90 @@ def render(result: dict, out: Path) -> str:
     return "\n".join(lines)
 
 
+def latest_session(root: Path | None = None) -> Path:
+    """Most recently modified Claude Code session file: <root>/<project>/<session>.jsonl. Read only."""
+    root = root or Path.home() / ".claude" / "projects"
+    files = [f for f in root.glob("*/*.jsonl") if f.is_file()] if root.is_dir() else []
+    if not files:
+        raise AuditError(f"no Claude Code session files found under {root}")
+    return max(files, key=lambda f: f.stat().st_mtime)
+
+
+def rescore(folder: Path) -> dict:
+    """Re-grade a saved run (audit.json + calls.jsonl) with the current strict matcher. No model calls.
+
+    Items that become CONFIRMED LOST with no saved pin replay are marked fix_verified=None (not run)."""
+    result = json.loads((folder / "audit.json").read_text())
+    runs: dict[tuple[int, str], dict[str, dict]] = {}
+    for line in (folder / "calls.jsonl").read_text().splitlines():
+        rec = json.loads(line)
+        if rec.get("item") is not None and rec.get("kind") in ("a", "b", "fix") and not rec.get("error"):
+            runs.setdefault((rec["item"], rec["kind"]), {})[rec["key"]] = rec
+    for i, item in enumerate(result["items"]):
+        def tally(kind: str, i: int = i, item: dict = item) -> dict | None:
+            recs = list(runs.get((i, kind), {}).values())
+            if not recs:
+                return None
+            ok = [matches(r["answer"], item["answer"], None) for r in recs]
+            return {"passes": sum(ok), "repeats": len(ok), "errors": 0,
+                    "answers": [" ".join(r["answer"].split())[:70] for r in recs]}
+        item["a"], item["b"] = tally("a") or item["a"], tally("b") or item["b"]
+        item["verdict"] = classify(item["a"], item["b"])
+        fix = tally("fix")
+        if item["verdict"] == "confirmed lost":
+            item["fix"] = fix
+            item["fix_verified"] = None if fix is None else fix["passes"] == fix["repeats"]
+            item["pin"] = {"turn": item["turn"], "quote": item["quote"]}
+        else:
+            for k in ("fix", "fix_verified", "pin"):
+                item.pop(k, None)
+    counts = {name: sum(it["verdict"] == name for it in result["items"])
+              for name in ("confirmed lost", "not lost", "not answerable", "unstable", "error")}
+    result["counts"] = {**counts, "fix_verified": sum(it.get("fix_verified") is True for it in result["items"])}
+    logged = [json.loads(x) for x in (folder / "calls.jsonl").read_text().splitlines() if x.strip()]
+    old = result.get("totals")
+    if old and len(logged) > old["model_calls"]:  # calls added by a later resume of the same folder
+        extra = logged[old["model_calls"]:]
+        result["totals"] = {**old, "model_calls": len(logged),
+                            "tokens_in": old["tokens_in"] + sum(r.get("tokens_in") or 0 for r in extra),
+                            "seconds": round(old["seconds"] + sum(r.get("seconds") or 0 for r in extra), 1)}
+    return result
+
+
+def restore_note(result: dict) -> str:
+    """A short markdown note to paste into the session after the compaction. Confirmed-lost items only."""
+    lost = [it for it in result["items"] if it["verdict"] == "confirmed lost"]
+    verified = [it for it in lost if it.get("fix_verified") is True]
+    unverified = [it for it in lost if it.get("fix_verified") is not True]
+
+    def line(it: dict) -> str:
+        return (f"- {it['question']} Answer: {it['answer']}. "
+                f"Exact quote from turn {it['turn']}: \"{it['quote']}\"")
+
+    out = ["# Facts the compaction lost, restored",
+           "",
+           "Produced by `cft audit`, by replay against the whole history: each fact below was answered correctly "
+           "from the whole history and wrongly from the compaction summary plus the later turns. "
+           "It lists only what the audit confirmed; other things may also be missing."]
+    if not lost:
+        out += ["", "Nothing to restore: the audit confirmed no lost facts."]
+    if verified:
+        out += ["", "## Lost, fix verified (pinning the turn made the answer right on every replay)", ""]
+        out += [line(it) for it in verified]
+    if unverified:
+        out += ["", "## Lost, fix not verified (pinning the turn did not make every replay right, or was not run)", ""]
+        out += [line(it) for it in unverified]
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="cft audit",
         description="What did the compaction of this real session drop? No prepared question needed.",
     )
     parser.add_argument("--session", type=Path, help="Claude Code session .jsonl that holds a compaction")
+    parser.add_argument("--latest", action="store_true",
+                        help="use the most recently modified session under ~/.claude/projects (read only)")
     parser.add_argument("--history", type=Path, help="flattened JSONL, one {role, content} per line (other agents)")
     parser.add_argument("--summary-turn", type=int, help="1-based turn that holds the summary (with --history)")
     parser.add_argument("--window", type=int, default=DEFAULT_WINDOW,
@@ -396,9 +480,32 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--require-free", action="store_true",
                         help="stop before every batch unless the public pricing page lists Savant as Free")
     parser.add_argument("--out", type=Path, default=None, help="folder for audit.json and calls.jsonl (resumable)")
+    parser.add_argument("--restore-note", type=Path, default=None, metavar="FILE",
+                        help="write a markdown note of the confirmed-lost facts to paste back into the session")
+    parser.add_argument("--rescore", type=Path, default=None, metavar="FOLDER",
+                        help="re-grade a saved audit folder with the strict matcher; no model calls")
     args = parser.parse_args(argv)
+    if args.rescore:
+        try:
+            rescored = rescore(args.rescore)
+            print(render(rescored, args.rescore))
+            if args.restore_note:
+                args.restore_note.write_text(restore_note(rescored))
+        except (OSError, KeyError, ValueError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        return 0
+    if args.latest:
+        if args.session or args.history:
+            parser.error("--latest cannot be combined with --session or --history")
+        try:
+            args.session = latest_session()
+        except AuditError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        print(f"--latest picked: {args.session}", flush=True)
     if bool(args.session) == bool(args.history):
-        parser.error("give --session or --history")
+        parser.error("give --session, --history or --latest")
     if args.history and args.summary_turn is None:
         parser.error("--history needs --summary-turn")
     if args.repeats < 1:
@@ -426,6 +533,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     (out / "audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
     print(render(result, out))
+    if args.restore_note:
+        args.restore_note.write_text(restore_note(result))
+        print(f"restore note written to {args.restore_note}")
     return 0
 
 

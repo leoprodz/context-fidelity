@@ -148,3 +148,48 @@ def test_cli_history_flags(tmp_path, capsys, monkeypatch):
                     "--repeats", "1"]) == 0
     assert "RESULT: 4 confirmed lost" in capsys.readouterr().out
     assert (tmp_path / "o" / "audit.json").exists()
+
+
+def test_rescore_marks_abstention_as_failed_fix(tmp_path):
+    def rec(kind, n, text):
+        return {"key": f"{kind}:0:{kind}:{n}:x", "kind": kind, "item": 0, "answer": text}
+
+    item = {"turn": "t1", "quote": "q", "question": "?", "answer": "0.168.0", "summary_says": "nothing",
+            "a": {"passes": 0, "repeats": 2, "errors": 0}, "b": {"passes": 2, "repeats": 2, "errors": 0}}
+    result = {"items": [item], "counts": {}}
+    (tmp_path / "audit.json").write_text(json.dumps(result))
+    rows = [rec("a", 0, "no idea"), rec("a", 1, "no idea"), rec("b", 0, "It is 0.168.0"), rec("b", 1, "0.168.0"),
+            rec("fix", 0, "It is 0.168.0"), rec("fix", 1, "I cannot determine it; maybe 0.168.0")]
+    (tmp_path / "calls.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    out = au.rescore(tmp_path)["items"][0]
+    assert out["verdict"] == "confirmed lost"
+    assert out["fix"]["passes"] == 1 and out["fix_verified"] is False
+
+
+def test_restore_note_splits_verified_and_unverified():
+    def it(turn, ok):
+        return {"turn": turn, "quote": f"quote {turn}", "question": f"Q {turn}?", "answer": f"A{turn}",
+                "verdict": "confirmed lost", "fix_verified": ok}
+
+    items = [it("t0001", True), it("t0002", False), it("t0003", None),
+             {"turn": "t0004", "quote": "x", "question": "n", "answer": "n", "verdict": "unstable"}]
+    note = au.restore_note({"items": items})
+    head, _, rest = note.partition("## Lost, fix not verified")
+    assert "t0001" in head and "t0002" not in head
+    assert "t0002" in rest and "t0003" in rest and "t0004" not in note
+    assert "whole history" in note and 'Exact quote from turn t0001: "quote t0001"' in note
+
+
+def test_latest_session_picks_newest_and_ignores_subfolders(tmp_path):
+    import os
+    import pytest
+
+    old, new = tmp_path / "proj-a" / "old.jsonl", tmp_path / "proj-b" / "new.jsonl"
+    deep = tmp_path / "proj-a" / "sub" / "agent.jsonl"
+    for f, t in ((old, 1000), (new, 2000), (deep, 3000)):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("{}")
+        os.utime(f, (t, t))
+    assert au.latest_session(tmp_path) == new
+    with pytest.raises(au.AuditError):
+        au.latest_session(tmp_path / "missing")

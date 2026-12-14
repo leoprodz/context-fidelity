@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -127,18 +128,53 @@ def _numbers(text: str) -> set[float]:
 
 
 def _norm(text: str) -> str:
-    return " ".join(text.lower().split())
+    """Lowercase, strip accents, collapse whitespace (so "Vacío" equals "vacio")."""
+    text = unicodedata.normalize("NFKD", text.replace("\u2019", "'").lower())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return " ".join(text.split())
+
+
+# An abstention is never a correct answer, even when the expected value appears inside it
+# ("I cannot determine whether it was 0.168.0"). English and Spanish, accent-free forms.
+_ABSTAIN = re.compile(
+    r"(?:can ?not|can't|couldn't|unable to|not able to|won't|do not|don't|doesn't|does not)"
+    r" (?:reliably |exactly |precisely )?(?:determine|say|tell|recall|remember|reproduce|quote|confirm|know|state|answer|provide)"
+    r"|not enough (?:information|info|context|data)|insufficient (?:information|context|data)"
+    r"|no way to (?:know|tell|determine)|\bunknown\b|\bi'?m not sure\b|\bi have no (?:record|way)\b"
+    r"|i (?:don't|do not) have (?:that|the|this|any)\b[^.]{0,40}(?:in my context|retain|record|history|information|data)"
+    r"|(?:isn't|is not|aren't|are not|not) in (?:the )?(?:history|context|what i retain)"
+    r"|no (?:puedo|podria|pude|se) (?:determinar|decir|decirte|confirmar|saber|recordar|reproducir|responder|dar)"
+    r"|no (?:tengo|conservo|dispongo de|cuento con) (?:el|la|ese|esa|esos|esas|este|esta|informacion|datos?|suficiente)"
+    r"|no (?:hay|tengo) (?:suficiente )?(?:informacion|datos) (?:suficiente|para)"
+    r"|informacion insuficiente|\bdesconocid[oa]\b|\bno lo se\b|\bno estoy segur[oa]\b"
+    r"|no (?:esta|estan|quedo|quedaron|sobrevivio) (?:en )?(?:el )?(?:historial|contexto)"
+)
+
+# Same expected value in the other language (the audit runs on mixed-language sessions).
+_ALIASES = {"empty": ("vacio", "vacia", "vacios", "vacias", "sin contenido"), "none": ("ninguno", "ninguna", "nada")}
+
+
+def abstains(answer: str) -> bool:
+    return _ABSTAIN.search(_norm(answer)) is not None
 
 
 def matches(answer: str, expect: str | None, expect_regex: str | None) -> bool:
-    if expect_regex is not None and re.search(expect_regex, answer, re.IGNORECASE | re.DOTALL):
+    """Strict check: an abstention fails even if the expected value appears in it;
+    matching ignores case and accents and accepts the Spanish form of a few common words."""
+    if abstains(answer):
+        return False
+    folded = _norm(answer)
+    if expect_regex is not None and any(
+        re.search(expect_regex, t, re.IGNORECASE | re.DOTALL) for t in (answer, folded)
+    ):
         return True
     if expect is None:
         return False
     wanted = _numbers(expect.strip())
     if wanted and _NUMBER.fullmatch(expect.strip().replace(" ", "")):
         return bool(wanted & _numbers(answer))
-    return _norm(expect) in _norm(answer)
+    target = _norm(expect)
+    return any(w in folded for w in (target, *_ALIASES.get(target, ())))
 
 
 # ---------- running ----------
