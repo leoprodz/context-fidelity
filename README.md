@@ -4,6 +4,8 @@
 
 Compaction makes every long agent session forget. The original session files are the memory, and a 4M-token window can simply read them whole.
 
+**Why read everything in one request instead of searching first:** a summary or a search index keeps only what someone guessed would matter, and the detail you need later can sit in any of the session's 1,448 turns. Reading the original whole throws nothing away before you ask.
+
 ![Three-stage diagram: a conveyor of cards, a robot arm lifting one yellow card from a tower, a clipboard with the card clipped to a note](docs/cft-how.jpg)
 
 **On a public FastAPI coding session, 10 exact-detail questions, 3 runs each:** the agent after compaction answered 0 of 30; `cft recall`, reading the whole original session in one request, answered 21 of 30, each answer with a quote that code checks against the cited turn.
